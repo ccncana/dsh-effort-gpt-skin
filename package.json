@@ -1,0 +1,69 @@
+{
+  "name": "dsh-effort-gpt-skin",
+  "version": "1.0.0",
+  "description": "GPT-style flashy reasoning-effort slider skin compatible with Claude Code-style DSH skins. Three switchable looks (GPT, Aurora, Nebula), light/dark theme support, animated lightning, flowing aurora curtains and a black-hole-swallowed nebula.",
+  "license": "MIT",
+  "author": "DeepSeek V4.1 Flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccncana/dsh-effort-gpt-skin.git"
+  },
+  "homepage": "https://github.com/ccncana/dsh-effort-gpt-skin#readme",
+  "bugs": {
+    "url": "https://github.com/ccncana/dsh-effort-gpt-skin/issues"
+  },
+  "contributors": [
+    {
+      "name": "GPT-6.3 Astra"
+    }
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-skin",
+    "claude-code",
+    "theme",
+    "slider",
+    "skin"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.body.js",
+    "styles.css",
+    "build.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "screenshots/*.png",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": "^0.3.0-rc.4"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}
