@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GPT-style flashy slider skin compatible with Claude Code-style UI skins",
+    "description": "Redraws the reasoning-effort popup of Claude Code-style DSH skins as a flashy GPT-style slider with three looks switchable from a sparkle button in the popup: GPT gradient stardust with full-width branching lightning, particle-free fast-flowing Aurora curtains, and a Nebula swallowed by a black hole on deep-space black. Cards follow the DSH light/dark theme. Enable alongside dsh-claude-style; the composer trigger is untouched and disabling the plugin restores the original skin."
+  }
+}
