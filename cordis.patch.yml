@@ -1,0 +1,5 @@
+- insert:
+    - id: effort-gpt-skin
+      name: dsh-effort-gpt-skin
+      config:
+        style: gpt
