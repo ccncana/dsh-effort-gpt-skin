@@ -1,4 +1,4 @@
-window.__DSH_EFFORT_GPT_SKIN_CSS__ = "/* dsh-effort-gpt-skin — overlay styles for the Claude-style reasoning effort popup.\n   Three looks (gpt / aurora / nebula), each with a dark and a light variant. */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover *{box-sizing:border-box;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#b9a4ff;--dg-accent-strong:#a78bfa;--dg-accent-glow:rgba(167,139,250,.60);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(147,112,255,.42);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 20px rgba(167,139,250,.85),0 0 42px rgba(124,58,237,.5);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 26px rgba(183,156,255,1),0 0 56px rgba(139,92,246,.75);\n  --dg-knob-pulse:dg-knob-pulse 1.5s ease-in-out infinite;\n  --dg-bolt-color:#c4b5fd;--dg-bolt-bg:linear-gradient(150deg,rgba(139,92,246,.30),rgba(76,29,149,.14));\n  --dg-bolt-border:rgba(167,139,250,.26);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(109,40,217,.24);\n  --dg-model-color:rgba(226,224,240,.60);--dg-value-glow:rgba(139,92,246,.50);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#3f8cff 0%,#5b7cff 28%,#7c5cff 55%,#a25cff 78%,#c06bff 100%);\n  --dg-fill-glow:0 0 12px rgba(110,104,255,.34),0 0 24px rgba(160,92,255,.16),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 2px rgba(30,20,90,.32);\n  --dg-fill-glow-apex:0 0 16px rgba(124,108,255,.55),0 0 32px rgba(176,92,255,.28),inset 0 1px 0 rgba(255,255,255,.55);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1c1b24 0%,#14131a 55%,#101017 100%);\n  --dg-card-border:rgba(255,255,255,.09);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.07);\n  --dg-track-bg:rgba(255,255,255,.075);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(59,130,246,.20) 0%,rgba(99,102,241,.22) 45%,rgba(168,85,247,.24) 100%);\n  --dg-reset-color:#8e8ca0;--dg-reset-hover:#e4e0f5;--dg-reset-bg:rgba(255,255,255,.09);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#9befff;--dg-accent-strong:#67e8f9;--dg-accent-glow:rgba(103,232,249,.62);\n  --dg-knob-ring:#f2feff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.60),0 0 16px rgba(103,232,249,.55);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 22px rgba(103,232,249,.92),0 0 44px rgba(52,211,153,.58);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 28px rgba(103,232,249,1),0 0 56px rgba(59,130,246,.72);\n  --dg-knob-pulse:dg-knob-pulse 1.3s ease-in-out infinite;\n  --dg-bolt-color:#a5f3fc;--dg-bolt-bg:linear-gradient(150deg,rgba(34,211,238,.26),rgba(8,145,178,.12));\n  --dg-bolt-border:rgba(103,232,249,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(8,145,178,.28);\n  --dg-model-color:rgba(214,240,248,.62);--dg-value-glow:rgba(34,211,238,.50);\n  --dg-sheen:rgba(214,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b82f6 26%,#8b5cf6 50%,#34d399 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 14px rgba(56,189,248,.48),0 0 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(8,47,73,.42);\n  --dg-fill-glow-apex:0 0 24px rgba(103,232,249,.80),0 0 46px rgba(52,211,153,.46),inset 0 1px 0 rgba(255,255,255,.56);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-card-bg:linear-gradient(155deg,#101c25 0%,#0d1520 55%,#0a1018 100%);\n  --dg-card-border:rgba(125,211,252,.14);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(165,243,252,.08);\n  --dg-track-bg:rgba(165,243,252,.07);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.58),inset 0 0 0 1px rgba(165,243,252,.09),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.17) 0%,rgba(59,130,246,.20) 42%,rgba(52,211,153,.17) 100%);\n  --dg-reset-color:#86aab6;--dg-reset-hover:#e0f8ff;--dg-reset-bg:rgba(125,211,252,.12);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#e4b8ff;--dg-accent-strong:#d8b4fe;--dg-accent-glow:rgba(216,180,254,.65);\n  --dg-knob-ring:#fff5ff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.58),0 0 16px rgba(232,121,249,.58);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(244,114,182,.92),0 0 46px rgba(168,85,247,.62);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 30px rgba(244,114,182,1),0 0 58px rgba(192,132,252,.8);\n  --dg-knob-pulse:dg-knob-pulse 1.4s ease-in-out infinite;\n  --dg-bolt-color:#f0abfc;--dg-bolt-bg:linear-gradient(150deg,rgba(217,70,239,.26),rgba(126,34,206,.14));\n  --dg-bolt-border:rgba(240,171,252,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(162,28,175,.30);\n  --dg-model-color:rgba(236,224,248,.62);--dg-value-glow:rgba(217,70,239,.52);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.20),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 14px rgba(192,132,252,.34),0 0 26px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1b1329 0%,#130e1f 55%,#0d0a16 100%);\n  --dg-card-border:rgba(216,180,254,.15);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.60),0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(243,232,255,.08);\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.18) 0%,rgba(236,72,153,.18) 48%,rgba(99,102,241,.20) 100%);\n  --dg-reset-color:#9d92b0;--dg-reset-hover:#fbeaff;--dg-reset-bg:rgba(240,171,252,.12);\n}\n\n/* Dark uses the same attribute DSH sets on <body>; light is the fallback. */\nbody[data-dg-effort-skin][data-ds-dark-theme] .dsh-claude-effort-popover.dsh-claude-popover-card{color-scheme:dark;}\n\n/* ===== light variants (system light, or DSH switched to light) ===== */\nbody[data-dg-effort-skin]:not([data-ds-dark-theme]) .dsh-claude-effort-popover.dsh-claude-popover-card{\n  color-scheme:light;\n  --dg-accent:#6d4df2;--dg-accent-strong:#5b3df0;--dg-accent-glow:rgba(109,77,242,.08);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(60,40,140,.22),0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(109,77,242,.12),0 0 14px rgba(124,108,255,.32);\n  --dg-knob-shadow-apex:0 3px 12px rgba(60,40,140,.28),0 0 0 1px rgba(255,255,255,.98),0 0 20px rgba(124,92,255,.62),0 0 40px rgba(160,92,255,.34);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(60,40,140,.28),0 0 0 1px #fff,0 0 26px rgba(139,92,246,.88),0 0 54px rgba(124,58,237,.48);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-bolt-color:#7c5cff;--dg-bolt-bg:linear-gradient(150deg,#efeaff,#e4dcff);\n  --dg-bolt-border:rgba(124,92,255,.24);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(109,77,242,.18);\n  --dg-model-color:rgba(28,25,44,.78);--dg-value-glow:rgba(124,92,255,.22);\n  --dg-sheen:rgba(255,255,255,.18);\n  --dg-fill-bg:linear-gradient(90deg,#4f8cff 0%,#6478ff 30%,#8b5cff 58%,#b463ff 82%,#cf7bff 100%);\n  --dg-fill-glow:0 0 10px rgba(110,104,255,.22),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(30,20,90,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(124,108,255,.42),0 0 26px rgba(176,92,255,.20),inset 0 1px 0 rgba(255,255,255,.58);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f7f5ff 58%,#f1effc 100%);\n  --dg-card-border:rgba(40,30,90,.10);\n  --dg-card-shadow:0 22px 48px rgba(40,30,90,.12),0 4px 12px rgba(40,30,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(40,30,90,.075);--dg-track-inset:inset 0 1px 3px rgba(40,30,90,.16),inset 0 0 0 1px rgba(40,30,90,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(79,140,255,.16) 0%,rgba(105,110,255,.16) 45%,rgba(168,92,255,.17) 100%);\n  --dg-reset-color:#5f5a73;--dg-reset-hover:#2a2540;--dg-reset-bg:rgba(40,30,90,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#0e7490;--dg-accent-strong:#0e7490;--dg-accent-glow:rgba(8,145,178,.08);\n  --dg-knob-shadow:0 2px 8px rgba(10,70,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(8,145,178,.14),0 0 14px rgba(34,211,238,.40);\n  --dg-knob-shadow-apex:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 20px rgba(34,211,238,.78),0 0 40px rgba(52,211,153,.42);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 26px rgba(34,211,238,.95),0 0 54px rgba(59,130,246,.55);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-bolt-color:#0e7490;--dg-bolt-bg:linear-gradient(150deg,#dffaff,#ccf5fb);\n  --dg-bolt-border:rgba(8,145,178,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(8,145,178,.16);\n  --dg-model-color:rgba(16,36,46,.80);--dg-value-glow:rgba(8,145,178,.22);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b9bf6 26%,#7c7cf8 50%,#2fd1a0 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 10px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 2px rgba(8,47,73,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(34,211,238,.36),0 0 26px rgba(52,211,153,.18),inset 0 1px 0 rgba(255,255,255,.62);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f1fbfd 58%,#ebf6fb 100%);\n  --dg-card-border:rgba(10,80,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(10,60,80,.12),0 4px 12px rgba(10,60,80,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(10,80,100,.075);--dg-track-inset:inset 0 1px 3px rgba(10,60,80,.17),inset 0 0 0 1px rgba(10,80,100,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.15) 0%,rgba(59,130,246,.15) 42%,rgba(52,211,153,.15) 100%);\n  --dg-reset-color:#4c6b78;--dg-reset-hover:#1e3a47;--dg-reset-bg:rgba(10,80,100,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#a21caf;--dg-accent-strong:#86198f;--dg-accent-glow:rgba(162,28,175,.09);\n  --dg-knob-shadow:0 2px 8px rgba(90,20,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(162,28,175,.14),0 0 14px rgba(232,121,249,.42);\n  --dg-knob-shadow-apex:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 20px rgba(236,72,153,.74),0 0 40px rgba(168,85,247,.46);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 26px rgba(236,72,153,.92),0 0 54px rgba(192,132,252,.62);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-bolt-color:#c026d3;--dg-bolt-bg:linear-gradient(150deg,#fce8ff,#f7d8fb);\n  --dg-bolt-border:rgba(192,38,211,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(162,28,175,.16);\n  --dg-model-color:rgba(38,22,52,.80);--dg-value-glow:rgba(162,28,175,.22);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 12px rgba(192,132,252,.30),0 0 22px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#fbf3ff 58%,#f5effc 100%);\n  --dg-card-border:rgba(70,30,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(60,20,90,.12),0 4px 12px rgba(60,20,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.14) 0%,rgba(236,72,153,.14) 48%,rgba(99,102,241,.15) 100%);\n  --dg-reset-color:#675577;--dg-reset-hover:#3b2448;--dg-reset-bg:rgba(70,30,100,.08);\n}\n\n/* ===== card ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  background:var(--dg-card-bg) !important;\n  border:1px solid var(--dg-card-border) !important;\n  border-radius:22px !important;\n  padding:14px 14px 13px !important;\n  min-width:min(348px,calc(100vw - 16px)) !important;\n  max-width:min(390px,calc(100vw - 16px)) !important;\n  box-shadow:var(--dg-card-shadow) !important;\n  -webkit-backdrop-filter:blur(18px) saturate(135%);\n  backdrop-filter:blur(18px) saturate(135%);\n}\n\n/* ===== structure ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-label,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ends,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ticks,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-matrix,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fx{\n  display:none !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort{\n  position:relative;\n  display:flex;\n  flex-direction:column;\n  gap:0;\n  padding:0;\n  min-width:0;\n  --dsh-claude-effort-knob-width:28px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-head{\n  position:relative;\n  display:block;\n  height:58px;\n  min-width:0;\n  padding:0 30px;\n  margin:0;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value-preview{\n  position:absolute;\n  left:0;\n  right:0;\n  top:0;\n  display:block;\n  text-align:center;\n  font-size:23px;\n  line-height:31px;\n  font-weight:650;\n  letter-spacing:.01em;\n  color:var(--dg-accent) !important;\n  text-shadow:0 0 22px var(--dg-value-glow);\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value-preview,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value-preview{\n  color:var(--dg-model-color) !important;\n  text-shadow:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model{\n  position:absolute;\n  left:0;\n  right:0;\n  top:36px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:3px;\n  min-width:0;\n  padding:0 30px;\n  font-size:12px;\n  line-height:18px;\n  font-weight:500;\n  letter-spacing:.01em;\n  color:var(--dg-model-color);\n  text-align:center;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model[hidden]{display:none !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model svg{flex:none;width:12px;height:12px;opacity:.55;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle{\n  position:absolute;\n  left:0;\n  top:1px;\n  width:30px;\n  height:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  padding:0;\n  border-radius:9px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:5;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:active{transform:scale(.94);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle svg{\n  display:block;\n  width:17px;\n  height:17px;\n  filter:drop-shadow(0 0 3px var(--dg-accent-glow));\n  transition:transform .3s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover svg{transform:rotate(18deg) scale(1.06);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]){\n  position:absolute;\n  right:0;\n  top:1px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:30px;\n  height:30px;\n  margin:0;\n  padding:0;\n  border:0 !important;\n  border-radius:50%;\n  background:transparent !important;\n  color:transparent !important;\n  font-size:0 !important;\n  line-height:0;\n  cursor:pointer;\n  transition:background-color .16s ease,transform .16s ease;\n  z-index:4;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden])::before{\n  content:\"\";\n  width:17px;\n  height:17px;\n  background-color:var(--dg-reset-color);\n  -webkit-mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  transition:background-color .16s ease,transform .35s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover{background:var(--dg-reset-bg) !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover::before{background-color:var(--dg-reset-hover);transform:rotate(-40deg);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):active{transform:scale(.92);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default[aria-pressed=\"true\"]:not([hidden])::before{background-color:var(--dg-accent-strong);}\n\n/* ===== track, fill, canvas, knob ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track{\n  position:relative;\n  height:32px;\n  margin-top:8px;\n  cursor:pointer;\n  touch-action:none;\n  border-radius:999px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track::before{\n  content:\"\";\n  position:absolute;\n  left:0;\n  right:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  background:var(--dg-track-bg) !important;\n  box-shadow:var(--dg-track-inset) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  overflow:hidden;\n  background:var(--dg-fill-bg) !important;\n  background-size:200% 100% !important;\n  box-shadow:var(--dg-fill-glow) !important;\n  animation:var(--dg-flow) !important;\n  will-change:background-position;\n  pointer-events:none;\n  z-index:1;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill{\n  opacity:1 !important;\n  background-size:220% 100% !important;\n  box-shadow:var(--dg-fill-glow-apex) !important;\n  animation:var(--dg-flow-apex) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:inherit;\n  pointer-events:none;\n  background:linear-gradient(105deg,transparent 18%,var(--dg-sheen) 42%,rgba(255,255,255,.06) 54%,transparent 74%);\n  background-size:260% 100%;\n  background-repeat:no-repeat;\n  animation:dg-sheen 1.9s linear infinite;\n  mix-blend-mode:screen;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-canvas{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  width:100%;\n  display:block;\n  border-radius:999px;\n  overflow:hidden;\n  pointer-events:none;\n  z-index:2;\n  transition:opacity .2s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dg-canvas,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dg-canvas{opacity:.25;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  position:absolute;\n  left:0;\n  top:50%;\n  width:28px !important;\n  height:28px !important;\n  margin-top:-14px !important;\n  border-radius:50% !important;\n  corner-shape:round;\n  background-color:var(--dg-knob-ring) !important;\n  box-shadow:var(--dg-knob-shadow);\n  z-index:3;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{\n  box-shadow:var(--dg-knob-shadow-apex);\n  animation:var(--dg-knob-pulse) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-knob{opacity:0;pointer-events:none;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-fill{opacity:0;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track:focus-visible{\n  outline:2px solid var(--dg-accent-strong) !important;\n  outline-offset:3px;\n  border-radius:999px;\n}\n\n@keyframes dg-flow-x{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}\n@keyframes dg-sheen{0%{background-position:220% 0;}100%{background-position:-120% 0;}}\n@keyframes dg-knob-pulse{0%,100%{box-shadow:var(--dg-knob-shadow-apex);}50%{box-shadow:var(--dg-knob-shadow-pulse);}}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n\n/* ===== themed knob skins ===== */\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #fbfaff 50%, #ede9ff 76%, #cdc2ff 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(124,92,255,.18),0 2px 6px rgba(30,20,80,.32),0 0 16px rgba(124,108,255,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #f5ffff 50%, #d2f7f0 76%, #9fe5df 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(8,145,178,.16),0 2px 6px rgba(10,60,70,.30),0 0 16px rgba(34,211,238,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:radial-gradient(circle at 50% 50%, #000000 0%, #000000 46%, #070210 58%, #180a2c 76%, #2a1145 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(236,72,153,.62),0 0 24px rgba(168,85,247,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  left:-9px;\n  right:-9px;\n  top:1px;\n  bottom:1px;\n  border-radius:50%;\n  pointer-events:none;\n  background:conic-gradient(from 205deg,rgba(255,255,255,0) 0deg,rgba(255,228,186,.92) 32deg,rgba(255,154,213,.98) 78deg,rgba(232,121,249,.96) 122deg,rgba(168,85,247,.92) 166deg,rgba(125,211,252,.8) 212deg,rgba(255,255,255,.08) 264deg,rgba(255,255,255,0) 312deg,rgba(255,255,255,0) 360deg);\n  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  transform:rotate(-14deg) scaleY(.4);\n  filter:blur(.25px) drop-shadow(0 0 3px rgba(236,72,153,.78));\n  opacity:.9;\n  z-index:-1;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  inset:4.6px;\n  border-radius:50%;\n  pointer-events:none;\n  border:1.15px solid rgba(255,236,255,.92);\n  box-shadow:0 0 5px rgba(244,114,182,.95),0 0 10px rgba(192,132,252,.65),inset 0 0 4px rgba(255,255,255,.4);\n  opacity:.9;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::before{\n  opacity:1;\n  filter:blur(.25px) drop-shadow(0 0 5px rgba(255,154,213,1));\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{\n  box-shadow:0 0 7px rgba(255,180,240,1),0 0 14px rgba(192,132,252,.8),inset 0 0 5px rgba(255,255,255,.5);\n  animation:dg-blackhole-pulse 2.6s ease-in-out infinite;\n}\n@keyframes dg-blackhole-pulse{\n  0%,100%{opacity:.82;}\n  50%{opacity:1;}\n}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n";
+window.__DSH_EFFORT_GPT_SKIN_CSS__ = "/* dsh-effort-gpt-skin — overlay styles for the Claude-style reasoning effort popup.\n   Three looks (gpt / aurora / nebula), each with a dark and a light variant. */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover *{box-sizing:border-box;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#b9a4ff;--dg-accent-strong:#a78bfa;--dg-accent-glow:rgba(167,139,250,.60);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(147,112,255,.42);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 20px rgba(167,139,250,.85),0 0 42px rgba(124,58,237,.5);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 26px rgba(183,156,255,1),0 0 56px rgba(139,92,246,.75);\n  --dg-knob-pulse:dg-knob-pulse 1.5s ease-in-out infinite;\n  --dg-bolt-color:#c4b5fd;--dg-bolt-bg:linear-gradient(150deg,rgba(139,92,246,.30),rgba(76,29,149,.14));\n  --dg-bolt-border:rgba(167,139,250,.26);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(109,40,217,.24);\n  --dg-model-color:rgba(226,224,240,.60);--dg-value-glow:rgba(139,92,246,.50);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#3f8cff 0%,#5b7cff 28%,#7c5cff 55%,#a25cff 78%,#c06bff 100%);\n  --dg-fill-glow:0 0 12px rgba(110,104,255,.34),0 0 24px rgba(160,92,255,.16),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 2px rgba(30,20,90,.32);\n  --dg-fill-glow-apex:0 0 16px rgba(124,108,255,.55),0 0 32px rgba(176,92,255,.28),inset 0 1px 0 rgba(255,255,255,.55);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1c1b24 0%,#14131a 55%,#101017 100%);\n  --dg-card-border:rgba(255,255,255,.09);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.07);\n  --dg-track-bg:rgba(255,255,255,.075);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(59,130,246,.20) 0%,rgba(99,102,241,.22) 45%,rgba(168,85,247,.24) 100%);\n  --dg-reset-color:#8e8ca0;--dg-reset-hover:#e4e0f5;--dg-reset-bg:rgba(255,255,255,.09);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#9befff;--dg-accent-strong:#67e8f9;--dg-accent-glow:rgba(103,232,249,.62);\n  --dg-knob-ring:#f2feff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.60),0 0 16px rgba(103,232,249,.55);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 22px rgba(103,232,249,.92),0 0 44px rgba(52,211,153,.58);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 28px rgba(103,232,249,1),0 0 56px rgba(59,130,246,.72);\n  --dg-knob-pulse:dg-knob-pulse 1.3s ease-in-out infinite;\n  --dg-bolt-color:#a5f3fc;--dg-bolt-bg:linear-gradient(150deg,rgba(34,211,238,.26),rgba(8,145,178,.12));\n  --dg-bolt-border:rgba(103,232,249,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(8,145,178,.28);\n  --dg-model-color:rgba(214,240,248,.62);--dg-value-glow:rgba(34,211,238,.50);\n  --dg-sheen:rgba(214,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b82f6 26%,#8b5cf6 50%,#34d399 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 14px rgba(56,189,248,.48),0 0 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(8,47,73,.42);\n  --dg-fill-glow-apex:0 0 24px rgba(103,232,249,.80),0 0 46px rgba(52,211,153,.46),inset 0 1px 0 rgba(255,255,255,.56);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-card-bg:linear-gradient(155deg,#101c25 0%,#0d1520 55%,#0a1018 100%);\n  --dg-card-border:rgba(125,211,252,.14);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(165,243,252,.08);\n  --dg-track-bg:rgba(165,243,252,.07);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.58),inset 0 0 0 1px rgba(165,243,252,.09),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.17) 0%,rgba(59,130,246,.20) 42%,rgba(52,211,153,.17) 100%);\n  --dg-reset-color:#86aab6;--dg-reset-hover:#e0f8ff;--dg-reset-bg:rgba(125,211,252,.12);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#e4b8ff;--dg-accent-strong:#d8b4fe;--dg-accent-glow:rgba(216,180,254,.65);\n  --dg-knob-ring:#fff5ff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.58),0 0 16px rgba(232,121,249,.58);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(244,114,182,.92),0 0 46px rgba(168,85,247,.62);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 30px rgba(244,114,182,1),0 0 58px rgba(192,132,252,.8);\n  --dg-knob-pulse:dg-knob-pulse 1.4s ease-in-out infinite;\n  --dg-bolt-color:#f0abfc;--dg-bolt-bg:linear-gradient(150deg,rgba(217,70,239,.26),rgba(126,34,206,.14));\n  --dg-bolt-border:rgba(240,171,252,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(162,28,175,.30);\n  --dg-model-color:rgba(236,224,248,.62);--dg-value-glow:rgba(217,70,239,.52);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.20),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 14px rgba(192,132,252,.34),0 0 26px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1b1329 0%,#130e1f 55%,#0d0a16 100%);\n  --dg-card-border:rgba(216,180,254,.15);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.60),0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(243,232,255,.08);\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.18) 0%,rgba(236,72,153,.18) 48%,rgba(99,102,241,.20) 100%);\n  --dg-reset-color:#9d92b0;--dg-reset-hover:#fbeaff;--dg-reset-bg:rgba(240,171,252,.12);\n}\n\n/* Dark uses the same attribute DSH sets on <body>; light is the fallback. */\nbody[data-dg-effort-skin][data-ds-dark-theme] .dsh-claude-effort-popover.dsh-claude-popover-card{color-scheme:dark;}\n\n/* ===== light variants (system light, or DSH switched to light) ===== */\nbody[data-dg-effort-skin]:not([data-ds-dark-theme]) .dsh-claude-effort-popover.dsh-claude-popover-card{\n  color-scheme:light;\n  --dg-accent:#6d4df2;--dg-accent-strong:#5b3df0;--dg-accent-glow:rgba(109,77,242,.08);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(60,40,140,.22),0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(109,77,242,.12),0 0 14px rgba(124,108,255,.32);\n  --dg-knob-shadow-apex:0 3px 12px rgba(60,40,140,.28),0 0 0 1px rgba(255,255,255,.98),0 0 20px rgba(124,92,255,.62),0 0 40px rgba(160,92,255,.34);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(60,40,140,.28),0 0 0 1px #fff,0 0 26px rgba(139,92,246,.88),0 0 54px rgba(124,58,237,.48);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-bolt-color:#7c5cff;--dg-bolt-bg:linear-gradient(150deg,#efeaff,#e4dcff);\n  --dg-bolt-border:rgba(124,92,255,.24);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(109,77,242,.18);\n  --dg-model-color:rgba(28,25,44,.78);--dg-value-glow:rgba(124,92,255,.22);\n  --dg-sheen:rgba(255,255,255,.18);\n  --dg-fill-bg:linear-gradient(90deg,#4f8cff 0%,#6478ff 30%,#8b5cff 58%,#b463ff 82%,#cf7bff 100%);\n  --dg-fill-glow:0 0 10px rgba(110,104,255,.22),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(30,20,90,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(124,108,255,.42),0 0 26px rgba(176,92,255,.20),inset 0 1px 0 rgba(255,255,255,.58);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f7f5ff 58%,#f1effc 100%);\n  --dg-card-border:rgba(40,30,90,.10);\n  --dg-card-shadow:0 22px 48px rgba(40,30,90,.12),0 4px 12px rgba(40,30,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(40,30,90,.075);--dg-track-inset:inset 0 1px 3px rgba(40,30,90,.16),inset 0 0 0 1px rgba(40,30,90,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(79,140,255,.16) 0%,rgba(105,110,255,.16) 45%,rgba(168,92,255,.17) 100%);\n  --dg-reset-color:#5f5a73;--dg-reset-hover:#2a2540;--dg-reset-bg:rgba(40,30,90,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#0e7490;--dg-accent-strong:#0e7490;--dg-accent-glow:rgba(8,145,178,.08);\n  --dg-knob-shadow:0 2px 8px rgba(10,70,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(8,145,178,.14),0 0 14px rgba(34,211,238,.40);\n  --dg-knob-shadow-apex:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 20px rgba(34,211,238,.78),0 0 40px rgba(52,211,153,.42);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 26px rgba(34,211,238,.95),0 0 54px rgba(59,130,246,.55);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-bolt-color:#0e7490;--dg-bolt-bg:linear-gradient(150deg,#dffaff,#ccf5fb);\n  --dg-bolt-border:rgba(8,145,178,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(8,145,178,.16);\n  --dg-model-color:rgba(16,36,46,.80);--dg-value-glow:rgba(8,145,178,.22);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b9bf6 26%,#7c7cf8 50%,#2fd1a0 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 10px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 2px rgba(8,47,73,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(34,211,238,.36),0 0 26px rgba(52,211,153,.18),inset 0 1px 0 rgba(255,255,255,.62);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f1fbfd 58%,#ebf6fb 100%);\n  --dg-card-border:rgba(10,80,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(10,60,80,.12),0 4px 12px rgba(10,60,80,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(10,80,100,.075);--dg-track-inset:inset 0 1px 3px rgba(10,60,80,.17),inset 0 0 0 1px rgba(10,80,100,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.15) 0%,rgba(59,130,246,.15) 42%,rgba(52,211,153,.15) 100%);\n  --dg-reset-color:#4c6b78;--dg-reset-hover:#1e3a47;--dg-reset-bg:rgba(10,80,100,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#a21caf;--dg-accent-strong:#86198f;--dg-accent-glow:rgba(162,28,175,.09);\n  --dg-knob-shadow:0 2px 8px rgba(90,20,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(162,28,175,.14),0 0 14px rgba(232,121,249,.42);\n  --dg-knob-shadow-apex:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 20px rgba(236,72,153,.74),0 0 40px rgba(168,85,247,.46);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 26px rgba(236,72,153,.92),0 0 54px rgba(192,132,252,.62);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-bolt-color:#c026d3;--dg-bolt-bg:linear-gradient(150deg,#fce8ff,#f7d8fb);\n  --dg-bolt-border:rgba(192,38,211,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(162,28,175,.16);\n  --dg-model-color:rgba(38,22,52,.80);--dg-value-glow:rgba(162,28,175,.22);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 12px rgba(192,132,252,.30),0 0 22px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#fbf3ff 58%,#f5effc 100%);\n  --dg-card-border:rgba(70,30,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(60,20,90,.12),0 4px 12px rgba(60,20,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.14) 0%,rgba(236,72,153,.14) 48%,rgba(99,102,241,.15) 100%);\n  --dg-reset-color:#675577;--dg-reset-hover:#3b2448;--dg-reset-bg:rgba(70,30,100,.08);\n}\n\n/* ===== card ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  background:var(--dg-card-bg) !important;\n  border:1px solid var(--dg-card-border) !important;\n  border-radius:22px !important;\n  padding:14px 14px 13px !important;\n  min-width:min(348px,calc(100vw - 16px)) !important;\n  max-width:min(390px,calc(100vw - 16px)) !important;\n  box-shadow:var(--dg-card-shadow) !important;\n  -webkit-backdrop-filter:blur(18px) saturate(135%);\n  backdrop-filter:blur(18px) saturate(135%);\n}\n\n/* ===== structure ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-label,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ends,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ticks,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-matrix,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fx{\n  display:none !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort{\n  position:relative;\n  display:flex;\n  flex-direction:column;\n  gap:0;\n  padding:0;\n  min-width:0;\n  --dsh-claude-effort-knob-width:28px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-head{\n  position:relative;\n  display:block;\n  height:58px;\n  min-width:0;\n  padding:0 30px;\n  margin:0;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value-preview{\n  position:absolute;\n  left:0;\n  right:0;\n  top:0;\n  display:block;\n  text-align:center;\n  font-size:23px;\n  line-height:31px;\n  font-weight:650;\n  letter-spacing:.01em;\n  color:var(--dg-accent) !important;\n  text-shadow:0 0 22px var(--dg-value-glow);\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value-preview,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value-preview{\n  color:var(--dg-model-color) !important;\n  text-shadow:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model{\n  position:absolute;\n  left:0;\n  right:0;\n  top:36px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:3px;\n  min-width:0;\n  padding:0 30px;\n  font-size:12px;\n  line-height:18px;\n  font-weight:500;\n  letter-spacing:.01em;\n  color:var(--dg-model-color);\n  text-align:center;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model[hidden]{display:none !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model svg{flex:none;width:12px;height:12px;opacity:.55;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle{\n  position:absolute;\n  left:0;\n  top:1px;\n  width:30px;\n  height:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  padding:0;\n  border-radius:9px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:5;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:active{transform:scale(.94);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle svg{\n  display:block;\n  width:17px;\n  height:17px;\n  filter:drop-shadow(0 0 3px var(--dg-accent-glow));\n  transition:transform .3s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover svg{transform:rotate(18deg) scale(1.06);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]){\n  position:absolute;\n  right:0;\n  top:1px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:30px;\n  height:30px;\n  margin:0;\n  padding:0;\n  border:0 !important;\n  border-radius:50%;\n  background:transparent !important;\n  color:transparent !important;\n  font-size:0 !important;\n  line-height:0;\n  cursor:pointer;\n  transition:background-color .16s ease,transform .16s ease;\n  z-index:4;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden])::before{\n  content:\"\";\n  width:17px;\n  height:17px;\n  background-color:var(--dg-reset-color);\n  -webkit-mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  transition:background-color .16s ease,transform .35s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover{background:var(--dg-reset-bg) !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover::before{background-color:var(--dg-reset-hover);transform:rotate(-40deg);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):active{transform:scale(.92);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default[aria-pressed=\"true\"]:not([hidden])::before{background-color:var(--dg-accent-strong);}\n\n/* ===== track, fill, canvas, knob ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track{\n  position:relative;\n  height:32px;\n  margin-top:8px;\n  cursor:pointer;\n  touch-action:none;\n  border-radius:999px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track::before{\n  content:\"\";\n  position:absolute;\n  left:0;\n  right:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  background:var(--dg-track-bg) !important;\n  box-shadow:var(--dg-track-inset) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  overflow:hidden;\n  background:var(--dg-fill-bg) !important;\n  background-size:200% 100% !important;\n  box-shadow:var(--dg-fill-glow) !important;\n  animation:var(--dg-flow) !important;\n  will-change:background-position;\n  pointer-events:none;\n  z-index:1;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill{\n  opacity:1 !important;\n  background-size:220% 100% !important;\n  box-shadow:var(--dg-fill-glow-apex) !important;\n  animation:var(--dg-flow-apex) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:inherit;\n  pointer-events:none;\n  background:linear-gradient(105deg,transparent 18%,var(--dg-sheen) 42%,rgba(255,255,255,.06) 54%,transparent 74%);\n  background-size:260% 100%;\n  background-repeat:no-repeat;\n  animation:dg-sheen 1.9s linear infinite;\n  mix-blend-mode:screen;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-canvas{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  width:100%;\n  display:block;\n  border-radius:999px;\n  overflow:hidden;\n  pointer-events:none;\n  z-index:2;\n  transition:opacity .2s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dg-canvas,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dg-canvas{opacity:.25;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  position:absolute;\n  left:0;\n  top:50%;\n  width:28px !important;\n  height:28px !important;\n  margin-top:-14px !important;\n  border-radius:50% !important;\n  corner-shape:round;\n  background-color:var(--dg-knob-ring) !important;\n  box-shadow:var(--dg-knob-shadow);\n  z-index:3;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{\n  box-shadow:var(--dg-knob-shadow-apex);\n  animation:var(--dg-knob-pulse) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-knob{opacity:0;pointer-events:none;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-fill{opacity:0;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track:focus-visible{\n  outline:2px solid var(--dg-accent-strong) !important;\n  outline-offset:3px;\n  border-radius:999px;\n}\n\n@keyframes dg-flow-x{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}\n@keyframes dg-sheen{0%{background-position:220% 0;}100%{background-position:-120% 0;}}\n@keyframes dg-knob-pulse{0%,100%{box-shadow:var(--dg-knob-shadow-apex);}50%{box-shadow:var(--dg-knob-shadow-pulse);}}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n\n/* ===== themed knob skins ===== */\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #fbfaff 50%, #ede9ff 76%, #cdc2ff 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(124,92,255,.18),0 2px 6px rgba(30,20,80,.32),0 0 16px rgba(124,108,255,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #f5ffff 50%, #d2f7f0 76%, #9fe5df 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(8,145,178,.16),0 2px 6px rgba(10,60,70,.30),0 0 16px rgba(34,211,238,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:radial-gradient(circle at 50% 50%, #000000 0%, #000000 46%, #070210 58%, #180a2c 76%, #2a1145 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(236,72,153,.62),0 0 24px rgba(168,85,247,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  left:-9px;\n  right:-9px;\n  top:1px;\n  bottom:1px;\n  border-radius:50%;\n  pointer-events:none;\n  background:conic-gradient(from 205deg,rgba(255,255,255,0) 0deg,rgba(255,228,186,.92) 32deg,rgba(255,154,213,.98) 78deg,rgba(232,121,249,.96) 122deg,rgba(168,85,247,.92) 166deg,rgba(125,211,252,.8) 212deg,rgba(255,255,255,.08) 264deg,rgba(255,255,255,0) 312deg,rgba(255,255,255,0) 360deg);\n  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  transform:rotate(-14deg) scaleY(.4);\n  filter:blur(.25px) drop-shadow(0 0 3px rgba(236,72,153,.78));\n  opacity:.9;\n  z-index:-1;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  inset:4.6px;\n  border-radius:50%;\n  pointer-events:none;\n  border:1.15px solid rgba(255,236,255,.92);\n  box-shadow:0 0 5px rgba(244,114,182,.95),0 0 10px rgba(192,132,252,.65),inset 0 0 4px rgba(255,255,255,.4);\n  opacity:.9;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::before{\n  opacity:1;\n  filter:blur(.25px) drop-shadow(0 0 5px rgba(255,154,213,1));\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{\n  box-shadow:0 0 7px rgba(255,180,240,1),0 0 14px rgba(192,132,252,.8),inset 0 0 5px rgba(255,255,255,.5);\n  animation:dg-blackhole-pulse 2.6s ease-in-out infinite;\n}\n@keyframes dg-blackhole-pulse{\n  0%,100%{opacity:.82;}\n  50%{opacity:1;}\n}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n\n/* ===== composer trigger: tint the effort label with the active style ===== */\nbody[data-dg-effort-skin]{\n  --dg-trigger-ink:linear-gradient(90deg,#2563eb 0%,#4f46e5 48%,#9333ea 100%);\n  --dg-trigger-glow:rgba(109,77,242,.30);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme]{\n  --dg-trigger-ink:linear-gradient(90deg,#7cc4ff 0%,#a79bff 48%,#e0a6ff 100%);\n  --dg-trigger-glow:rgba(167,139,250,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#0e7490 0%,#2563eb 48%,#047857 100%);\n  --dg-trigger-glow:rgba(8,145,178,.26);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#67e8f9 0%,#7dd3fc 48%,#6ee7b7 100%);\n  --dg-trigger-glow:rgba(103,232,249,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#be185d 0%,#a21caf 48%,#7c3aed 100%);\n  --dg-trigger-glow:rgba(162,28,175,.26);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#f9a8d4 0%,#e879f9 48%,#b69cff 100%);\n  --dg-trigger-glow:rgba(232,121,249,.44);\n}\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  body[data-dg-effort-skin] .dsh-claude-effort-btn .dsh-claude-effort-btn-label{\n    color:transparent;\n    -webkit-text-fill-color:transparent;\n    background-image:var(--dg-trigger-ink);\n    -webkit-background-clip:text;\n    background-clip:text;\n    background-repeat:no-repeat;\n    filter:drop-shadow(0 0 6px var(--dg-trigger-glow));\n  }\n}\n";
 window.__ModuleLoader__.load({
   id: 'dsh-effort-gpt-skin',
   factory(require) {
@@ -9,6 +9,7 @@ window.__ModuleLoader__.load({
     const STYLE_ATTR = 'data-dg-effort-style';
     const VALID = ['gpt', 'aurora', 'nebula'];
     const STYLE_NAMES = { gpt: 'GPT', aurora: 'Aurora', nebula: 'Nebula' };
+    const EFFORT_LABEL_SELECTOR = '.dsh-claude-effort-btn-label, .dsh-claude-effort-value, .dsh-claude-effort-value-preview';
     const STYLE_STORAGE_KEY = 'dsh-effort-gpt-skin:style';
     const CONFIG_STORAGE_KEY = 'dsh-effort-gpt-skin:config';
     const TAU = Math.PI * 2;
@@ -54,6 +55,181 @@ window.__ModuleLoader__.load({
 
     function normaliseStyle(value) {
       return VALID.includes(value) ? value : 'gpt';
+    }
+
+    // Higher priority wins a shared display label; other ids keep their source name.
+    const EFFORT_LABEL_RULES = {
+      minimal: { label: 'Low', priority: 1 },
+      light: { label: 'Low', priority: 2 },
+      low: { label: 'Low', priority: 3 },
+      medium: { label: 'Medium', priority: 1 },
+      on: { label: 'High', priority: 1 },
+      high: { label: 'High', priority: 2 },
+      xhigh: { label: 'Extra high', priority: 1 },
+      max: { label: 'Ultra', priority: 2 },
+      ultra: { label: 'Ultra', priority: 3 },
+    };
+
+    function buildEffortLabelMap(efforts) {
+      if (!Array.isArray(efforts) || efforts.length === 0) return null;
+      const entries = [];
+      for (const effort of efforts) {
+        if (!effort || typeof effort.id !== 'string' || typeof effort.name !== 'string' || effort.name === '') continue;
+        entries.push({
+          rule: EFFORT_LABEL_RULES[effort.id.trim().toLowerCase()] || null,
+          name: effort.name,
+          target: effort.name,
+        });
+      }
+      if (entries.length === 0) return null;
+      const winners = new Map();
+      for (const entry of entries) {
+        if (!entry.rule) continue;
+        const current = winners.get(entry.rule.label);
+        if (!current || entry.rule.priority > current.priority) winners.set(entry.rule.label, { priority: entry.rule.priority, entry });
+      }
+      for (const [label, winner] of winners) winner.entry.target = label;
+      const targetByName = new Map();
+      const ambiguous = new Set();
+      for (const entry of entries) {
+        if (targetByName.has(entry.name) && targetByName.get(entry.name) !== entry.target) ambiguous.add(entry.name);
+        else targetByName.set(entry.name, entry.target);
+      }
+      for (const entry of entries) entry.target = ambiguous.has(entry.name) ? entry.name : targetByName.get(entry.name);
+      // A mapped name must never collide with another gear's displayed name or original name.
+      let collided = true;
+      while (collided) {
+        collided = false;
+        const outputs = new Map();
+        for (const entry of entries) {
+          const group = outputs.get(entry.target);
+          if (group) group.push(entry);
+          else outputs.set(entry.target, [entry]);
+        }
+        for (const group of outputs.values()) {
+          if (group.length < 2) continue;
+          const first = group[0].name;
+          if (group.every((entry) => entry.name === first)) continue;
+          for (const entry of group) {
+            if (entry.target !== entry.name) {
+              entry.target = entry.name;
+              collided = true;
+            }
+          }
+        }
+      }
+      const map = new Map();
+      for (const entry of entries) {
+        if (entry.target !== entry.name) map.set(entry.name, entry.target);
+      }
+      return map.size > 0 ? map : null;
+    }
+
+    function createEffortBridge() {
+      let snapshot = null;
+      let lastSignature;
+      const listeners = new Set();
+      const publish = (next) => {
+        if (next === snapshot) return;
+        snapshot = next;
+        for (const listener of [...listeners]) {
+          try {
+            listener();
+          } catch {
+            // One failing listener must not stop the others.
+          }
+        }
+      };
+      return {
+        read() {
+          return snapshot;
+        },
+        subscribe(listener) {
+          if (typeof listener !== 'function') return () => {};
+          listeners.add(listener);
+          return () => { listeners.delete(listener); };
+        },
+        attach(scope) {
+          let directory = null;
+          let unsubscribeDirectory = null;
+          let unsubscribeSession = () => {};
+          let sessionId;
+          let detached = false;
+          const sync = () => {
+            if (detached) return;
+            let efforts = null;
+            try {
+              const state = directory ? directory.store.getSnapshot() : null;
+              const current = state && state.current;
+              if (current && Array.isArray(state.groups)) {
+                const group = state.groups.find((item) => item && item.id === current.provider);
+                const model = group && Array.isArray(group.models)
+                  ? group.models.find((item) => item && item.id === current.model)
+                  : null;
+                if (model && model.reasoning && Array.isArray(model.reasoning.efforts)) efforts = model.reasoning.efforts;
+              }
+            } catch {
+              efforts = null;
+            }
+            const signature = efforts
+              ? efforts.map((item) => (item && item.id) + '\u0000' + (item && item.name)).join('\u0001')
+              : '';
+            if (signature === lastSignature) return;
+            lastSignature = signature;
+            publish(efforts ? buildEffortLabelMap(efforts) : null);
+          };
+          const bind = () => {
+            if (detached) return;
+            let nextId;
+            try {
+              const current = scope.uiSession.adapter.current;
+              const binding = current ? current.getSnapshot() : null;
+              nextId = binding ? binding.key : undefined;
+            } catch {
+              nextId = undefined;
+            }
+            if (nextId === sessionId) return;
+            if (unsubscribeDirectory) {
+              try { unsubscribeDirectory(); } catch { /* already released */ }
+              unsubscribeDirectory = null;
+            }
+            directory = null;
+            sessionId = nextId;
+            lastSignature = undefined;
+            if (sessionId === undefined || sessionId === null) {
+              sync();
+              return;
+            }
+            try {
+              directory = scope.modelDirectories.directoryFor(sessionId);
+            } catch {
+              directory = null;
+            }
+            if (directory && directory.store && typeof directory.store.subscribe === 'function') {
+              unsubscribeDirectory = directory.store.subscribe(sync);
+            }
+            sync();
+          };
+          try {
+            unsubscribeSession = scope.uiSession.adapter.current.subscribe(bind);
+          } catch {
+            unsubscribeSession = () => {};
+          }
+          bind();
+          return () => {
+            detached = true;
+            try { unsubscribeSession(); } catch { /* already released */ }
+            if (unsubscribeDirectory) {
+              try { unsubscribeDirectory(); } catch { /* already released */ }
+              unsubscribeDirectory = null;
+            }
+            directory = null;
+            sessionId = undefined;
+            lastSignature = undefined;
+            publish(null);
+          };
+        },
+      };
     }
 
     function mixRgb(a, b, t) {
@@ -1108,7 +1284,7 @@ window.__ModuleLoader__.load({
       st.raf = requestAnimationFrame((time) => frame(st, time));
     }
 
-    function mount(readStyle, cycleStyle) {
+    function mount(readStyle, cycleStyle, effortBridge) {
       if (!document.head || !document.body) return { setStyle() {}, dispose() {} };
       let styleElement = document.getElementById(STYLE_ID);
       if (!styleElement) {
@@ -1124,6 +1300,131 @@ window.__ModuleLoader__.load({
       const controllers = new Map();
       let syncQueued = false;
       let disposed = false;
+
+      const nativeText = (() => {
+        let prototype = Object.getPrototypeOf(document.body);
+        while (prototype) {
+          const descriptor = Object.getOwnPropertyDescriptor(prototype, 'textContent');
+          if (descriptor && typeof descriptor.get === 'function' && typeof descriptor.set === 'function') return descriptor;
+          prototype = Object.getPrototypeOf(prototype);
+        }
+        return null;
+      })();
+      const patchedLabels = new Map();
+      const readEffortMap = () => {
+        try {
+          const map = effortBridge && typeof effortBridge.read === 'function' ? effortBridge.read() : null;
+          return map && typeof map.get === 'function' ? map : null;
+        } catch {
+          return null;
+        }
+      };
+      const resolveLabelText = (original) => {
+        const map = readEffortMap();
+        const mapped = map ? map.get(original) : undefined;
+        return mapped === undefined ? original : mapped;
+      };
+      const syncLabel = (element, state) => {
+        if (!state.active) return;
+        const target = resolveLabelText(state.original);
+        state.shown = target === state.original ? null : target;
+        try {
+          if (state.baseGet.call(element) !== target) state.baseSet.call(element, target);
+        } catch {
+          // A foreign accessor refused the write; leave its text untouched.
+        }
+      };
+      const releaseLabel = (element, state) => {
+        state.active = false;
+        try {
+          if (state.baseGet.call(element) !== state.original) state.baseSet.call(element, state.original);
+        } catch {
+          // Keep the foreign accessor's current text.
+        }
+        try {
+          const current = Object.getOwnPropertyDescriptor(element, 'textContent');
+          if (current && current.get === state.getter && current.set === state.setter) {
+            if (state.saved) Object.defineProperty(element, 'textContent', state.saved);
+            else delete element.textContent;
+          }
+        } catch {
+          // A wrapper installed after ours stays in place; our inactive accessor only passes through.
+        }
+      };
+      const patchLabel = (element) => {
+        if (!element || !nativeText || patchedLabels.has(element)) return;
+        const saved = Object.getOwnPropertyDescriptor(element, 'textContent') || null;
+        let baseGet = nativeText.get;
+        let baseSet = nativeText.set;
+        if (saved) {
+          if (!saved.configurable || typeof saved.get !== 'function' || typeof saved.set !== 'function') return;
+          baseGet = saved.get;
+          baseSet = saved.set;
+        }
+        let original;
+        try {
+          original = baseGet.call(element) || '';
+        } catch {
+          return;
+        }
+        const state = { original, shown: null, active: true, baseGet, baseSet, saved, getter: null, setter: null };
+        const getter = function () {
+          return state.original;
+        };
+        const setter = function (value) {
+          state.original = value === null || value === undefined ? '' : String(value);
+          if (state.active) {
+            syncLabel(element, state);
+            return;
+          }
+          try {
+            if (state.baseGet.call(element) !== state.original) state.baseSet.call(element, state.original);
+          } catch {
+            // The foreign accessor owns the text again.
+          }
+        };
+        state.getter = getter;
+        state.setter = setter;
+        try {
+          Object.defineProperty(element, 'textContent', {
+            configurable: true,
+            enumerable: saved ? saved.enumerable : false,
+            get: getter,
+            set: setter,
+          });
+        } catch {
+          return;
+        }
+        patchedLabels.set(element, state);
+        syncLabel(element, state);
+      };
+      const refreshLabels = () => {
+        if (disposed) return;
+        for (const [element, state] of patchedLabels) {
+          if (!element.isConnected) {
+            releaseLabel(element, state);
+            patchedLabels.delete(element);
+            continue;
+          }
+          syncLabel(element, state);
+        }
+      };
+      const patchLabelsIn = (node) => {
+        if (!node || node.nodeType !== 1) return;
+        if (typeof node.matches === 'function' && node.matches(EFFORT_LABEL_SELECTOR)) patchLabel(node);
+        if (typeof node.querySelectorAll === 'function') {
+          for (const element of node.querySelectorAll(EFFORT_LABEL_SELECTOR)) patchLabel(element);
+        }
+      };
+      let unsubscribeLabels = () => {};
+      if (effortBridge && typeof effortBridge.subscribe === 'function') {
+        try {
+          unsubscribeLabels = effortBridge.subscribe(refreshLabels) || (() => {});
+        } catch {
+          unsubscribeLabels = () => {};
+        }
+      }
+      for (const element of document.querySelectorAll(EFFORT_LABEL_SELECTOR)) patchLabel(element);
 
       const nextStyle = () => {
         const next = normaliseStyle(cycleStyle());
@@ -1176,21 +1477,21 @@ window.__ModuleLoader__.load({
         for (const mutation of mutations) {
           if (mutation.type === 'attributes') {
             relevant = true;
-            break;
+            continue;
           }
           if (mutation.type !== 'childList') continue;
           for (const node of mutation.addedNodes) {
             if (node.nodeType !== 1) continue;
+            patchLabelsIn(node);
+            if (relevant) continue;
             if (node.matches && (node.matches('.dsh-claude-effort-popover') || node.matches('.dsh-claude-effort'))) {
               relevant = true;
-              break;
+              continue;
             }
             if (node.querySelector && node.querySelector('.dsh-claude-effort-popover, .dsh-claude-effort')) {
               relevant = true;
-              break;
             }
           }
-          if (relevant) break;
         }
         if (relevant) queueSync();
       });
@@ -1236,7 +1537,10 @@ window.__ModuleLoader__.load({
         dispose() {
           if (disposed) return;
           disposed = true;
+          try { unsubscribeLabels(); } catch { /* already released */ }
           observer.disconnect();
+          for (const [element, state] of patchedLabels) releaseLabel(element, state);
+          patchedLabels.clear();
           if (motionQuery && motionQuery.removeEventListener) motionQuery.removeEventListener('change', onMotionChange);
           if (schemeQuery && schemeQuery.removeEventListener) schemeQuery.removeEventListener('change', onMotionChange);
           for (const st of controllers.values()) destroy(st);
@@ -1252,6 +1556,7 @@ window.__ModuleLoader__.load({
     return {
       inject: [],
       apply(ctx, config) {
+        const effortBridge = createEffortBridge();
         const ref = config && typeof config === 'object' ? config.style : undefined;
         const readConfigured = () => {
           try {
@@ -1286,7 +1591,7 @@ window.__ModuleLoader__.load({
         const boot = () => {
           let cleanup = () => {};
           const start = () => {
-            const api = mount(readStyle, cycleStyle);
+            const api = mount(readStyle, cycleStyle, effortBridge);
             let unsubscribe = () => {};
             try {
               if (ref && typeof ref.subscribe === 'function') {
@@ -1322,6 +1627,17 @@ window.__ModuleLoader__.load({
           start();
           return () => cleanup();
         };
+        if (ctx && typeof ctx.inject === 'function') {
+          try {
+            ctx.inject(['uiSession', 'modelDirectories'], (scope) => {
+              const attach = () => effortBridge.attach(scope);
+              if (scope && typeof scope.effect === 'function') scope.effect(attach, 'dsh-effort-gpt-skin: effort labels');
+              else attach();
+            });
+          } catch {
+            // Label mapping stays inactive when model selection services are unavailable.
+          }
+        }
         if (ctx && typeof ctx.effect === 'function') ctx.effect(boot, 'dsh-effort-gpt-skin: effort slider overlay');
         else boot();
       },

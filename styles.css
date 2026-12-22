@@ -469,3 +469,40 @@ body[data-dg-effort-skin][data-dg-effort-style="nebula"] .dsh-claude-effort-popo
   body[data-dg-effort-skin][data-dg-effort-style="nebula"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}
 }
 body[data-dg-effort-skin][data-dg-effort-style="nebula"][data-dsh-claude-motion="reduced"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}
+
+/* ===== composer trigger: tint the effort label with the active style ===== */
+body[data-dg-effort-skin]{
+  --dg-trigger-ink:linear-gradient(90deg,#2563eb 0%,#4f46e5 48%,#9333ea 100%);
+  --dg-trigger-glow:rgba(109,77,242,.30);
+}
+body[data-dg-effort-skin][data-ds-dark-theme]{
+  --dg-trigger-ink:linear-gradient(90deg,#7cc4ff 0%,#a79bff 48%,#e0a6ff 100%);
+  --dg-trigger-glow:rgba(167,139,250,.45);
+}
+body[data-dg-effort-skin][data-dg-effort-style="aurora"]{
+  --dg-trigger-ink:linear-gradient(90deg,#0e7490 0%,#2563eb 48%,#047857 100%);
+  --dg-trigger-glow:rgba(8,145,178,.26);
+}
+body[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style="aurora"]{
+  --dg-trigger-ink:linear-gradient(90deg,#67e8f9 0%,#7dd3fc 48%,#6ee7b7 100%);
+  --dg-trigger-glow:rgba(103,232,249,.42);
+}
+body[data-dg-effort-skin][data-dg-effort-style="nebula"]{
+  --dg-trigger-ink:linear-gradient(90deg,#be185d 0%,#a21caf 48%,#7c3aed 100%);
+  --dg-trigger-glow:rgba(162,28,175,.26);
+}
+body[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style="nebula"]{
+  --dg-trigger-ink:linear-gradient(90deg,#f9a8d4 0%,#e879f9 48%,#b69cff 100%);
+  --dg-trigger-glow:rgba(232,121,249,.44);
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  body[data-dg-effort-skin] .dsh-claude-effort-btn .dsh-claude-effort-btn-label{
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    background-image:var(--dg-trigger-ink);
+    -webkit-background-clip:text;
+    background-clip:text;
+    background-repeat:no-repeat;
+    filter:drop-shadow(0 0 6px var(--dg-trigger-glow));
+  }
+}

@@ -8,6 +8,7 @@ window.__ModuleLoader__.load({
     const STYLE_ATTR = 'data-dg-effort-style';
     const VALID = ['gpt', 'aurora', 'nebula'];
     const STYLE_NAMES = { gpt: 'GPT', aurora: 'Aurora', nebula: 'Nebula' };
+    const EFFORT_LABEL_SELECTOR = '.dsh-claude-effort-btn-label, .dsh-claude-effort-value, .dsh-claude-effort-value-preview';
     const STYLE_STORAGE_KEY = 'dsh-effort-gpt-skin:style';
     const CONFIG_STORAGE_KEY = 'dsh-effort-gpt-skin:config';
     const TAU = Math.PI * 2;
@@ -53,6 +54,181 @@ window.__ModuleLoader__.load({
 
     function normaliseStyle(value) {
       return VALID.includes(value) ? value : 'gpt';
+    }
+
+    // Higher priority wins a shared display label; other ids keep their source name.
+    const EFFORT_LABEL_RULES = {
+      minimal: { label: 'Low', priority: 1 },
+      light: { label: 'Low', priority: 2 },
+      low: { label: 'Low', priority: 3 },
+      medium: { label: 'Medium', priority: 1 },
+      on: { label: 'High', priority: 1 },
+      high: { label: 'High', priority: 2 },
+      xhigh: { label: 'Extra high', priority: 1 },
+      max: { label: 'Ultra', priority: 2 },
+      ultra: { label: 'Ultra', priority: 3 },
+    };
+
+    function buildEffortLabelMap(efforts) {
+      if (!Array.isArray(efforts) || efforts.length === 0) return null;
+      const entries = [];
+      for (const effort of efforts) {
+        if (!effort || typeof effort.id !== 'string' || typeof effort.name !== 'string' || effort.name === '') continue;
+        entries.push({
+          rule: EFFORT_LABEL_RULES[effort.id.trim().toLowerCase()] || null,
+          name: effort.name,
+          target: effort.name,
+        });
+      }
+      if (entries.length === 0) return null;
+      const winners = new Map();
+      for (const entry of entries) {
+        if (!entry.rule) continue;
+        const current = winners.get(entry.rule.label);
+        if (!current || entry.rule.priority > current.priority) winners.set(entry.rule.label, { priority: entry.rule.priority, entry });
+      }
+      for (const [label, winner] of winners) winner.entry.target = label;
+      const targetByName = new Map();
+      const ambiguous = new Set();
+      for (const entry of entries) {
+        if (targetByName.has(entry.name) && targetByName.get(entry.name) !== entry.target) ambiguous.add(entry.name);
+        else targetByName.set(entry.name, entry.target);
+      }
+      for (const entry of entries) entry.target = ambiguous.has(entry.name) ? entry.name : targetByName.get(entry.name);
+      // A mapped name must never collide with another gear's displayed name or original name.
+      let collided = true;
+      while (collided) {
+        collided = false;
+        const outputs = new Map();
+        for (const entry of entries) {
+          const group = outputs.get(entry.target);
+          if (group) group.push(entry);
+          else outputs.set(entry.target, [entry]);
+        }
+        for (const group of outputs.values()) {
+          if (group.length < 2) continue;
+          const first = group[0].name;
+          if (group.every((entry) => entry.name === first)) continue;
+          for (const entry of group) {
+            if (entry.target !== entry.name) {
+              entry.target = entry.name;
+              collided = true;
+            }
+          }
+        }
+      }
+      const map = new Map();
+      for (const entry of entries) {
+        if (entry.target !== entry.name) map.set(entry.name, entry.target);
+      }
+      return map.size > 0 ? map : null;
+    }
+
+    function createEffortBridge() {
+      let snapshot = null;
+      let lastSignature;
+      const listeners = new Set();
+      const publish = (next) => {
+        if (next === snapshot) return;
+        snapshot = next;
+        for (const listener of [...listeners]) {
+          try {
+            listener();
+          } catch {
+            // One failing listener must not stop the others.
+          }
+        }
+      };
+      return {
+        read() {
+          return snapshot;
+        },
+        subscribe(listener) {
+          if (typeof listener !== 'function') return () => {};
+          listeners.add(listener);
+          return () => { listeners.delete(listener); };
+        },
+        attach(scope) {
+          let directory = null;
+          let unsubscribeDirectory = null;
+          let unsubscribeSession = () => {};
+          let sessionId;
+          let detached = false;
+          const sync = () => {
+            if (detached) return;
+            let efforts = null;
+            try {
+              const state = directory ? directory.store.getSnapshot() : null;
+              const current = state && state.current;
+              if (current && Array.isArray(state.groups)) {
+                const group = state.groups.find((item) => item && item.id === current.provider);
+                const model = group && Array.isArray(group.models)
+                  ? group.models.find((item) => item && item.id === current.model)
+                  : null;
+                if (model && model.reasoning && Array.isArray(model.reasoning.efforts)) efforts = model.reasoning.efforts;
+              }
+            } catch {
+              efforts = null;
+            }
+            const signature = efforts
+              ? efforts.map((item) => (item && item.id) + '\u0000' + (item && item.name)).join('\u0001')
+              : '';
+            if (signature === lastSignature) return;
+            lastSignature = signature;
+            publish(efforts ? buildEffortLabelMap(efforts) : null);
+          };
+          const bind = () => {
+            if (detached) return;
+            let nextId;
+            try {
+              const current = scope.uiSession.adapter.current;
+              const binding = current ? current.getSnapshot() : null;
+              nextId = binding ? binding.key : undefined;
+            } catch {
+              nextId = undefined;
+            }
+            if (nextId === sessionId) return;
+            if (unsubscribeDirectory) {
+              try { unsubscribeDirectory(); } catch { /* already released */ }
+              unsubscribeDirectory = null;
+            }
+            directory = null;
+            sessionId = nextId;
+            lastSignature = undefined;
+            if (sessionId === undefined || sessionId === null) {
+              sync();
+              return;
+            }
+            try {
+              directory = scope.modelDirectories.directoryFor(sessionId);
+            } catch {
+              directory = null;
+            }
+            if (directory && directory.store && typeof directory.store.subscribe === 'function') {
+              unsubscribeDirectory = directory.store.subscribe(sync);
+            }
+            sync();
+          };
+          try {
+            unsubscribeSession = scope.uiSession.adapter.current.subscribe(bind);
+          } catch {
+            unsubscribeSession = () => {};
+          }
+          bind();
+          return () => {
+            detached = true;
+            try { unsubscribeSession(); } catch { /* already released */ }
+            if (unsubscribeDirectory) {
+              try { unsubscribeDirectory(); } catch { /* already released */ }
+              unsubscribeDirectory = null;
+            }
+            directory = null;
+            sessionId = undefined;
+            lastSignature = undefined;
+            publish(null);
+          };
+        },
+      };
     }
 
     function mixRgb(a, b, t) {
@@ -1107,7 +1283,7 @@ window.__ModuleLoader__.load({
       st.raf = requestAnimationFrame((time) => frame(st, time));
     }
 
-    function mount(readStyle, cycleStyle) {
+    function mount(readStyle, cycleStyle, effortBridge) {
       if (!document.head || !document.body) return { setStyle() {}, dispose() {} };
       let styleElement = document.getElementById(STYLE_ID);
       if (!styleElement) {
@@ -1123,6 +1299,131 @@ window.__ModuleLoader__.load({
       const controllers = new Map();
       let syncQueued = false;
       let disposed = false;
+
+      const nativeText = (() => {
+        let prototype = Object.getPrototypeOf(document.body);
+        while (prototype) {
+          const descriptor = Object.getOwnPropertyDescriptor(prototype, 'textContent');
+          if (descriptor && typeof descriptor.get === 'function' && typeof descriptor.set === 'function') return descriptor;
+          prototype = Object.getPrototypeOf(prototype);
+        }
+        return null;
+      })();
+      const patchedLabels = new Map();
+      const readEffortMap = () => {
+        try {
+          const map = effortBridge && typeof effortBridge.read === 'function' ? effortBridge.read() : null;
+          return map && typeof map.get === 'function' ? map : null;
+        } catch {
+          return null;
+        }
+      };
+      const resolveLabelText = (original) => {
+        const map = readEffortMap();
+        const mapped = map ? map.get(original) : undefined;
+        return mapped === undefined ? original : mapped;
+      };
+      const syncLabel = (element, state) => {
+        if (!state.active) return;
+        const target = resolveLabelText(state.original);
+        state.shown = target === state.original ? null : target;
+        try {
+          if (state.baseGet.call(element) !== target) state.baseSet.call(element, target);
+        } catch {
+          // A foreign accessor refused the write; leave its text untouched.
+        }
+      };
+      const releaseLabel = (element, state) => {
+        state.active = false;
+        try {
+          if (state.baseGet.call(element) !== state.original) state.baseSet.call(element, state.original);
+        } catch {
+          // Keep the foreign accessor's current text.
+        }
+        try {
+          const current = Object.getOwnPropertyDescriptor(element, 'textContent');
+          if (current && current.get === state.getter && current.set === state.setter) {
+            if (state.saved) Object.defineProperty(element, 'textContent', state.saved);
+            else delete element.textContent;
+          }
+        } catch {
+          // A wrapper installed after ours stays in place; our inactive accessor only passes through.
+        }
+      };
+      const patchLabel = (element) => {
+        if (!element || !nativeText || patchedLabels.has(element)) return;
+        const saved = Object.getOwnPropertyDescriptor(element, 'textContent') || null;
+        let baseGet = nativeText.get;
+        let baseSet = nativeText.set;
+        if (saved) {
+          if (!saved.configurable || typeof saved.get !== 'function' || typeof saved.set !== 'function') return;
+          baseGet = saved.get;
+          baseSet = saved.set;
+        }
+        let original;
+        try {
+          original = baseGet.call(element) || '';
+        } catch {
+          return;
+        }
+        const state = { original, shown: null, active: true, baseGet, baseSet, saved, getter: null, setter: null };
+        const getter = function () {
+          return state.original;
+        };
+        const setter = function (value) {
+          state.original = value === null || value === undefined ? '' : String(value);
+          if (state.active) {
+            syncLabel(element, state);
+            return;
+          }
+          try {
+            if (state.baseGet.call(element) !== state.original) state.baseSet.call(element, state.original);
+          } catch {
+            // The foreign accessor owns the text again.
+          }
+        };
+        state.getter = getter;
+        state.setter = setter;
+        try {
+          Object.defineProperty(element, 'textContent', {
+            configurable: true,
+            enumerable: saved ? saved.enumerable : false,
+            get: getter,
+            set: setter,
+          });
+        } catch {
+          return;
+        }
+        patchedLabels.set(element, state);
+        syncLabel(element, state);
+      };
+      const refreshLabels = () => {
+        if (disposed) return;
+        for (const [element, state] of patchedLabels) {
+          if (!element.isConnected) {
+            releaseLabel(element, state);
+            patchedLabels.delete(element);
+            continue;
+          }
+          syncLabel(element, state);
+        }
+      };
+      const patchLabelsIn = (node) => {
+        if (!node || node.nodeType !== 1) return;
+        if (typeof node.matches === 'function' && node.matches(EFFORT_LABEL_SELECTOR)) patchLabel(node);
+        if (typeof node.querySelectorAll === 'function') {
+          for (const element of node.querySelectorAll(EFFORT_LABEL_SELECTOR)) patchLabel(element);
+        }
+      };
+      let unsubscribeLabels = () => {};
+      if (effortBridge && typeof effortBridge.subscribe === 'function') {
+        try {
+          unsubscribeLabels = effortBridge.subscribe(refreshLabels) || (() => {});
+        } catch {
+          unsubscribeLabels = () => {};
+        }
+      }
+      for (const element of document.querySelectorAll(EFFORT_LABEL_SELECTOR)) patchLabel(element);
 
       const nextStyle = () => {
         const next = normaliseStyle(cycleStyle());
@@ -1175,21 +1476,21 @@ window.__ModuleLoader__.load({
         for (const mutation of mutations) {
           if (mutation.type === 'attributes') {
             relevant = true;
-            break;
+            continue;
           }
           if (mutation.type !== 'childList') continue;
           for (const node of mutation.addedNodes) {
             if (node.nodeType !== 1) continue;
+            patchLabelsIn(node);
+            if (relevant) continue;
             if (node.matches && (node.matches('.dsh-claude-effort-popover') || node.matches('.dsh-claude-effort'))) {
               relevant = true;
-              break;
+              continue;
             }
             if (node.querySelector && node.querySelector('.dsh-claude-effort-popover, .dsh-claude-effort')) {
               relevant = true;
-              break;
             }
           }
-          if (relevant) break;
         }
         if (relevant) queueSync();
       });
@@ -1235,7 +1536,10 @@ window.__ModuleLoader__.load({
         dispose() {
           if (disposed) return;
           disposed = true;
+          try { unsubscribeLabels(); } catch { /* already released */ }
           observer.disconnect();
+          for (const [element, state] of patchedLabels) releaseLabel(element, state);
+          patchedLabels.clear();
           if (motionQuery && motionQuery.removeEventListener) motionQuery.removeEventListener('change', onMotionChange);
           if (schemeQuery && schemeQuery.removeEventListener) schemeQuery.removeEventListener('change', onMotionChange);
           for (const st of controllers.values()) destroy(st);
@@ -1251,6 +1555,7 @@ window.__ModuleLoader__.load({
     return {
       inject: [],
       apply(ctx, config) {
+        const effortBridge = createEffortBridge();
         const ref = config && typeof config === 'object' ? config.style : undefined;
         const readConfigured = () => {
           try {
@@ -1285,7 +1590,7 @@ window.__ModuleLoader__.load({
         const boot = () => {
           let cleanup = () => {};
           const start = () => {
-            const api = mount(readStyle, cycleStyle);
+            const api = mount(readStyle, cycleStyle, effortBridge);
             let unsubscribe = () => {};
             try {
               if (ref && typeof ref.subscribe === 'function') {
@@ -1321,6 +1626,17 @@ window.__ModuleLoader__.load({
           start();
           return () => cleanup();
         };
+        if (ctx && typeof ctx.inject === 'function') {
+          try {
+            ctx.inject(['uiSession', 'modelDirectories'], (scope) => {
+              const attach = () => effortBridge.attach(scope);
+              if (scope && typeof scope.effect === 'function') scope.effect(attach, 'dsh-effort-gpt-skin: effort labels');
+              else attach();
+            });
+          } catch {
+            // Label mapping stays inactive when model selection services are unavailable.
+          }
+        }
         if (ctx && typeof ctx.effect === 'function') ctx.effect(boot, 'dsh-effort-gpt-skin: effort slider overlay');
         else boot();
       },

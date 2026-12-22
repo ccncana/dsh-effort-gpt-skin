@@ -1,7 +1,7 @@
 {
   "name": "dsh-effort-gpt-skin",
-  "version": "1.0.0",
-  "description": "GPT-style flashy reasoning-effort slider skin compatible with Claude Code-style DSH skins. Three switchable looks (GPT, Aurora, Nebula), light/dark theme support, animated lightning, flowing aurora curtains and a black-hole-swallowed nebula.",
+  "version": "1.1.0",
+  "description": "GPT-style flashy reasoning-effort slider skin for Claude Code-style DSH skins. Three switchable looks (GPT, Aurora, Nebula), light/dark theme support, themed composer trigger gradient and GPT-style effort labels such as Max to Ultra.",
   "license": "MIT",
   "author": "DeepSeek V4.1 Flash",
   "repository": {
