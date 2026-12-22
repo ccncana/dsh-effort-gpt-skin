@@ -1,0 +1,1330 @@
+window.__DSH_EFFORT_GPT_SKIN_CSS__ = "/* dsh-effort-gpt-skin — overlay styles for the Claude-style reasoning effort popup.\n   Three looks (gpt / aurora / nebula), each with a dark and a light variant. */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover *{box-sizing:border-box;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#b9a4ff;--dg-accent-strong:#a78bfa;--dg-accent-glow:rgba(167,139,250,.60);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(147,112,255,.42);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 20px rgba(167,139,250,.85),0 0 42px rgba(124,58,237,.5);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 26px rgba(183,156,255,1),0 0 56px rgba(139,92,246,.75);\n  --dg-knob-pulse:dg-knob-pulse 1.5s ease-in-out infinite;\n  --dg-bolt-color:#c4b5fd;--dg-bolt-bg:linear-gradient(150deg,rgba(139,92,246,.30),rgba(76,29,149,.14));\n  --dg-bolt-border:rgba(167,139,250,.26);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(109,40,217,.24);\n  --dg-model-color:rgba(226,224,240,.60);--dg-value-glow:rgba(139,92,246,.50);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#3f8cff 0%,#5b7cff 28%,#7c5cff 55%,#a25cff 78%,#c06bff 100%);\n  --dg-fill-glow:0 0 12px rgba(110,104,255,.34),0 0 24px rgba(160,92,255,.16),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 2px rgba(30,20,90,.32);\n  --dg-fill-glow-apex:0 0 16px rgba(124,108,255,.55),0 0 32px rgba(176,92,255,.28),inset 0 1px 0 rgba(255,255,255,.55);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1c1b24 0%,#14131a 55%,#101017 100%);\n  --dg-card-border:rgba(255,255,255,.09);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.07);\n  --dg-track-bg:rgba(255,255,255,.075);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(59,130,246,.20) 0%,rgba(99,102,241,.22) 45%,rgba(168,85,247,.24) 100%);\n  --dg-reset-color:#8e8ca0;--dg-reset-hover:#e4e0f5;--dg-reset-bg:rgba(255,255,255,.09);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#9befff;--dg-accent-strong:#67e8f9;--dg-accent-glow:rgba(103,232,249,.62);\n  --dg-knob-ring:#f2feff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.60),0 0 16px rgba(103,232,249,.55);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 22px rgba(103,232,249,.92),0 0 44px rgba(52,211,153,.58);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 28px rgba(103,232,249,1),0 0 56px rgba(59,130,246,.72);\n  --dg-knob-pulse:dg-knob-pulse 1.3s ease-in-out infinite;\n  --dg-bolt-color:#a5f3fc;--dg-bolt-bg:linear-gradient(150deg,rgba(34,211,238,.26),rgba(8,145,178,.12));\n  --dg-bolt-border:rgba(103,232,249,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(8,145,178,.28);\n  --dg-model-color:rgba(214,240,248,.62);--dg-value-glow:rgba(34,211,238,.50);\n  --dg-sheen:rgba(214,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b82f6 26%,#8b5cf6 50%,#34d399 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 14px rgba(56,189,248,.48),0 0 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(8,47,73,.42);\n  --dg-fill-glow-apex:0 0 24px rgba(103,232,249,.80),0 0 46px rgba(52,211,153,.46),inset 0 1px 0 rgba(255,255,255,.56);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-card-bg:linear-gradient(155deg,#101c25 0%,#0d1520 55%,#0a1018 100%);\n  --dg-card-border:rgba(125,211,252,.14);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(165,243,252,.08);\n  --dg-track-bg:rgba(165,243,252,.07);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.58),inset 0 0 0 1px rgba(165,243,252,.09),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.17) 0%,rgba(59,130,246,.20) 42%,rgba(52,211,153,.17) 100%);\n  --dg-reset-color:#86aab6;--dg-reset-hover:#e0f8ff;--dg-reset-bg:rgba(125,211,252,.12);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#e4b8ff;--dg-accent-strong:#d8b4fe;--dg-accent-glow:rgba(216,180,254,.65);\n  --dg-knob-ring:#fff5ff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.58),0 0 16px rgba(232,121,249,.58);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(244,114,182,.92),0 0 46px rgba(168,85,247,.62);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 30px rgba(244,114,182,1),0 0 58px rgba(192,132,252,.8);\n  --dg-knob-pulse:dg-knob-pulse 1.4s ease-in-out infinite;\n  --dg-bolt-color:#f0abfc;--dg-bolt-bg:linear-gradient(150deg,rgba(217,70,239,.26),rgba(126,34,206,.14));\n  --dg-bolt-border:rgba(240,171,252,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(162,28,175,.30);\n  --dg-model-color:rgba(236,224,248,.62);--dg-value-glow:rgba(217,70,239,.52);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.20),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 14px rgba(192,132,252,.34),0 0 26px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1b1329 0%,#130e1f 55%,#0d0a16 100%);\n  --dg-card-border:rgba(216,180,254,.15);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.60),0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(243,232,255,.08);\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.18) 0%,rgba(236,72,153,.18) 48%,rgba(99,102,241,.20) 100%);\n  --dg-reset-color:#9d92b0;--dg-reset-hover:#fbeaff;--dg-reset-bg:rgba(240,171,252,.12);\n}\n\n/* Dark uses the same attribute DSH sets on <body>; light is the fallback. */\nbody[data-dg-effort-skin][data-ds-dark-theme] .dsh-claude-effort-popover.dsh-claude-popover-card{color-scheme:dark;}\n\n/* ===== light variants (system light, or DSH switched to light) ===== */\nbody[data-dg-effort-skin]:not([data-ds-dark-theme]) .dsh-claude-effort-popover.dsh-claude-popover-card{\n  color-scheme:light;\n  --dg-accent:#6d4df2;--dg-accent-strong:#5b3df0;--dg-accent-glow:rgba(109,77,242,.08);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(60,40,140,.22),0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(109,77,242,.12),0 0 14px rgba(124,108,255,.32);\n  --dg-knob-shadow-apex:0 3px 12px rgba(60,40,140,.28),0 0 0 1px rgba(255,255,255,.98),0 0 20px rgba(124,92,255,.62),0 0 40px rgba(160,92,255,.34);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(60,40,140,.28),0 0 0 1px #fff,0 0 26px rgba(139,92,246,.88),0 0 54px rgba(124,58,237,.48);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-bolt-color:#7c5cff;--dg-bolt-bg:linear-gradient(150deg,#efeaff,#e4dcff);\n  --dg-bolt-border:rgba(124,92,255,.24);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(109,77,242,.18);\n  --dg-model-color:rgba(28,25,44,.78);--dg-value-glow:rgba(124,92,255,.22);\n  --dg-sheen:rgba(255,255,255,.18);\n  --dg-fill-bg:linear-gradient(90deg,#4f8cff 0%,#6478ff 30%,#8b5cff 58%,#b463ff 82%,#cf7bff 100%);\n  --dg-fill-glow:0 0 10px rgba(110,104,255,.22),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(30,20,90,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(124,108,255,.42),0 0 26px rgba(176,92,255,.20),inset 0 1px 0 rgba(255,255,255,.58);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f7f5ff 58%,#f1effc 100%);\n  --dg-card-border:rgba(40,30,90,.10);\n  --dg-card-shadow:0 22px 48px rgba(40,30,90,.12),0 4px 12px rgba(40,30,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(40,30,90,.075);--dg-track-inset:inset 0 1px 3px rgba(40,30,90,.16),inset 0 0 0 1px rgba(40,30,90,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(79,140,255,.16) 0%,rgba(105,110,255,.16) 45%,rgba(168,92,255,.17) 100%);\n  --dg-reset-color:#5f5a73;--dg-reset-hover:#2a2540;--dg-reset-bg:rgba(40,30,90,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#0e7490;--dg-accent-strong:#0e7490;--dg-accent-glow:rgba(8,145,178,.08);\n  --dg-knob-shadow:0 2px 8px rgba(10,70,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(8,145,178,.14),0 0 14px rgba(34,211,238,.40);\n  --dg-knob-shadow-apex:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 20px rgba(34,211,238,.78),0 0 40px rgba(52,211,153,.42);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 26px rgba(34,211,238,.95),0 0 54px rgba(59,130,246,.55);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-bolt-color:#0e7490;--dg-bolt-bg:linear-gradient(150deg,#dffaff,#ccf5fb);\n  --dg-bolt-border:rgba(8,145,178,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(8,145,178,.16);\n  --dg-model-color:rgba(16,36,46,.80);--dg-value-glow:rgba(8,145,178,.22);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b9bf6 26%,#7c7cf8 50%,#2fd1a0 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 10px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 2px rgba(8,47,73,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(34,211,238,.36),0 0 26px rgba(52,211,153,.18),inset 0 1px 0 rgba(255,255,255,.62);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f1fbfd 58%,#ebf6fb 100%);\n  --dg-card-border:rgba(10,80,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(10,60,80,.12),0 4px 12px rgba(10,60,80,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(10,80,100,.075);--dg-track-inset:inset 0 1px 3px rgba(10,60,80,.17),inset 0 0 0 1px rgba(10,80,100,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.15) 0%,rgba(59,130,246,.15) 42%,rgba(52,211,153,.15) 100%);\n  --dg-reset-color:#4c6b78;--dg-reset-hover:#1e3a47;--dg-reset-bg:rgba(10,80,100,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#a21caf;--dg-accent-strong:#86198f;--dg-accent-glow:rgba(162,28,175,.09);\n  --dg-knob-shadow:0 2px 8px rgba(90,20,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(162,28,175,.14),0 0 14px rgba(232,121,249,.42);\n  --dg-knob-shadow-apex:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 20px rgba(236,72,153,.74),0 0 40px rgba(168,85,247,.46);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 26px rgba(236,72,153,.92),0 0 54px rgba(192,132,252,.62);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-bolt-color:#c026d3;--dg-bolt-bg:linear-gradient(150deg,#fce8ff,#f7d8fb);\n  --dg-bolt-border:rgba(192,38,211,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(162,28,175,.16);\n  --dg-model-color:rgba(38,22,52,.80);--dg-value-glow:rgba(162,28,175,.22);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 12px rgba(192,132,252,.30),0 0 22px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#fbf3ff 58%,#f5effc 100%);\n  --dg-card-border:rgba(70,30,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(60,20,90,.12),0 4px 12px rgba(60,20,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.14) 0%,rgba(236,72,153,.14) 48%,rgba(99,102,241,.15) 100%);\n  --dg-reset-color:#675577;--dg-reset-hover:#3b2448;--dg-reset-bg:rgba(70,30,100,.08);\n}\n\n/* ===== card ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  background:var(--dg-card-bg) !important;\n  border:1px solid var(--dg-card-border) !important;\n  border-radius:22px !important;\n  padding:14px 14px 13px !important;\n  min-width:min(348px,calc(100vw - 16px)) !important;\n  max-width:min(390px,calc(100vw - 16px)) !important;\n  box-shadow:var(--dg-card-shadow) !important;\n  -webkit-backdrop-filter:blur(18px) saturate(135%);\n  backdrop-filter:blur(18px) saturate(135%);\n}\n\n/* ===== structure ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-label,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ends,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ticks,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-matrix,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fx{\n  display:none !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort{\n  position:relative;\n  display:flex;\n  flex-direction:column;\n  gap:0;\n  padding:0;\n  min-width:0;\n  --dsh-claude-effort-knob-width:28px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-head{\n  position:relative;\n  display:block;\n  height:58px;\n  min-width:0;\n  padding:0 30px;\n  margin:0;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value-preview{\n  position:absolute;\n  left:0;\n  right:0;\n  top:0;\n  display:block;\n  text-align:center;\n  font-size:23px;\n  line-height:31px;\n  font-weight:650;\n  letter-spacing:.01em;\n  color:var(--dg-accent) !important;\n  text-shadow:0 0 22px var(--dg-value-glow);\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value-preview,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value-preview{\n  color:var(--dg-model-color) !important;\n  text-shadow:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model{\n  position:absolute;\n  left:0;\n  right:0;\n  top:36px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:3px;\n  min-width:0;\n  padding:0 30px;\n  font-size:12px;\n  line-height:18px;\n  font-weight:500;\n  letter-spacing:.01em;\n  color:var(--dg-model-color);\n  text-align:center;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model[hidden]{display:none !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model svg{flex:none;width:12px;height:12px;opacity:.55;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle{\n  position:absolute;\n  left:0;\n  top:1px;\n  width:30px;\n  height:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  padding:0;\n  border-radius:9px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:5;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:active{transform:scale(.94);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle svg{\n  display:block;\n  width:17px;\n  height:17px;\n  filter:drop-shadow(0 0 3px var(--dg-accent-glow));\n  transition:transform .3s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover svg{transform:rotate(18deg) scale(1.06);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]){\n  position:absolute;\n  right:0;\n  top:1px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:30px;\n  height:30px;\n  margin:0;\n  padding:0;\n  border:0 !important;\n  border-radius:50%;\n  background:transparent !important;\n  color:transparent !important;\n  font-size:0 !important;\n  line-height:0;\n  cursor:pointer;\n  transition:background-color .16s ease,transform .16s ease;\n  z-index:4;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden])::before{\n  content:\"\";\n  width:17px;\n  height:17px;\n  background-color:var(--dg-reset-color);\n  -webkit-mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  transition:background-color .16s ease,transform .35s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover{background:var(--dg-reset-bg) !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover::before{background-color:var(--dg-reset-hover);transform:rotate(-40deg);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):active{transform:scale(.92);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default[aria-pressed=\"true\"]:not([hidden])::before{background-color:var(--dg-accent-strong);}\n\n/* ===== track, fill, canvas, knob ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track{\n  position:relative;\n  height:32px;\n  margin-top:8px;\n  cursor:pointer;\n  touch-action:none;\n  border-radius:999px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track::before{\n  content:\"\";\n  position:absolute;\n  left:0;\n  right:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  background:var(--dg-track-bg) !important;\n  box-shadow:var(--dg-track-inset) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  overflow:hidden;\n  background:var(--dg-fill-bg) !important;\n  background-size:200% 100% !important;\n  box-shadow:var(--dg-fill-glow) !important;\n  animation:var(--dg-flow) !important;\n  will-change:background-position;\n  pointer-events:none;\n  z-index:1;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill{\n  opacity:1 !important;\n  background-size:220% 100% !important;\n  box-shadow:var(--dg-fill-glow-apex) !important;\n  animation:var(--dg-flow-apex) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:inherit;\n  pointer-events:none;\n  background:linear-gradient(105deg,transparent 18%,var(--dg-sheen) 42%,rgba(255,255,255,.06) 54%,transparent 74%);\n  background-size:260% 100%;\n  background-repeat:no-repeat;\n  animation:dg-sheen 1.9s linear infinite;\n  mix-blend-mode:screen;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-canvas{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  width:100%;\n  display:block;\n  border-radius:999px;\n  overflow:hidden;\n  pointer-events:none;\n  z-index:2;\n  transition:opacity .2s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dg-canvas,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dg-canvas{opacity:.25;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  position:absolute;\n  left:0;\n  top:50%;\n  width:28px !important;\n  height:28px !important;\n  margin-top:-14px !important;\n  border-radius:50% !important;\n  corner-shape:round;\n  background-color:var(--dg-knob-ring) !important;\n  box-shadow:var(--dg-knob-shadow);\n  z-index:3;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{\n  box-shadow:var(--dg-knob-shadow-apex);\n  animation:var(--dg-knob-pulse) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-knob{opacity:0;pointer-events:none;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-fill{opacity:0;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track:focus-visible{\n  outline:2px solid var(--dg-accent-strong) !important;\n  outline-offset:3px;\n  border-radius:999px;\n}\n\n@keyframes dg-flow-x{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}\n@keyframes dg-sheen{0%{background-position:220% 0;}100%{background-position:-120% 0;}}\n@keyframes dg-knob-pulse{0%,100%{box-shadow:var(--dg-knob-shadow-apex);}50%{box-shadow:var(--dg-knob-shadow-pulse);}}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n\n/* ===== themed knob skins ===== */\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #fbfaff 50%, #ede9ff 76%, #cdc2ff 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(124,92,255,.18),0 2px 6px rgba(30,20,80,.32),0 0 16px rgba(124,108,255,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #f5ffff 50%, #d2f7f0 76%, #9fe5df 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(8,145,178,.16),0 2px 6px rgba(10,60,70,.30),0 0 16px rgba(34,211,238,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:radial-gradient(circle at 50% 50%, #000000 0%, #000000 46%, #070210 58%, #180a2c 76%, #2a1145 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(236,72,153,.62),0 0 24px rgba(168,85,247,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  left:-9px;\n  right:-9px;\n  top:1px;\n  bottom:1px;\n  border-radius:50%;\n  pointer-events:none;\n  background:conic-gradient(from 205deg,rgba(255,255,255,0) 0deg,rgba(255,228,186,.92) 32deg,rgba(255,154,213,.98) 78deg,rgba(232,121,249,.96) 122deg,rgba(168,85,247,.92) 166deg,rgba(125,211,252,.8) 212deg,rgba(255,255,255,.08) 264deg,rgba(255,255,255,0) 312deg,rgba(255,255,255,0) 360deg);\n  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  transform:rotate(-14deg) scaleY(.4);\n  filter:blur(.25px) drop-shadow(0 0 3px rgba(236,72,153,.78));\n  opacity:.9;\n  z-index:-1;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  inset:4.6px;\n  border-radius:50%;\n  pointer-events:none;\n  border:1.15px solid rgba(255,236,255,.92);\n  box-shadow:0 0 5px rgba(244,114,182,.95),0 0 10px rgba(192,132,252,.65),inset 0 0 4px rgba(255,255,255,.4);\n  opacity:.9;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::before{\n  opacity:1;\n  filter:blur(.25px) drop-shadow(0 0 5px rgba(255,154,213,1));\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{\n  box-shadow:0 0 7px rgba(255,180,240,1),0 0 14px rgba(192,132,252,.8),inset 0 0 5px rgba(255,255,255,.5);\n  animation:dg-blackhole-pulse 2.6s ease-in-out infinite;\n}\n@keyframes dg-blackhole-pulse{\n  0%,100%{opacity:.82;}\n  50%{opacity:1;}\n}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n";
+window.__ModuleLoader__.load({
+  id: 'dsh-effort-gpt-skin',
+  factory(require) {
+    'use strict';
+
+    const STYLE_ID = 'dsh-effort-gpt-skin-style';
+    const BODY_ATTR = 'data-dg-effort-skin';
+    const STYLE_ATTR = 'data-dg-effort-style';
+    const VALID = ['gpt', 'aurora', 'nebula'];
+    const STYLE_NAMES = { gpt: 'GPT', aurora: 'Aurora', nebula: 'Nebula' };
+    const STYLE_STORAGE_KEY = 'dsh-effort-gpt-skin:style';
+    const CONFIG_STORAGE_KEY = 'dsh-effort-gpt-skin:config';
+    const TAU = Math.PI * 2;
+    const HEIGHT = 26;
+    const RESET_MASK = typeof window.__DSH_EFFORT_GPT_SKIN_CSS__ === 'string' && window.__DSH_EFFORT_GPT_SKIN_CSS__
+      ? window.__DSH_EFFORT_GPT_SKIN_CSS__
+      : '';
+    const cssText = RESET_MASK.replace(/__RESET_MASK__/g, 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDEgMS0yLjY0LTYuMzYiLz48cGF0aCBkPSJNMjEgM3Y2aC02Ii8+PC9zdmc+');
+
+    const GPT_RAMP = {
+      dark: [[124, 200, 255], [143, 170, 255], [168, 148, 255], [198, 148, 255], [228, 170, 255]],
+      light: [[164, 218, 255], [158, 192, 255], [178, 168, 255], [204, 156, 255], [232, 170, 255]],
+    };
+
+    const NEBULA_CLOUD_COLORS = [[168, 85, 247], [232, 121, 249], [99, 102, 241], [217, 70, 239], [124, 58, 237], [56, 189, 248], [236, 72, 153], [139, 92, 246], [192, 38, 211]];
+
+    const PALETTES = {
+      gpt: {
+        dark: { dust: ['#bfe0ff', '#c3c8ff', '#d6bfff', '#e8c4ff'], spark: ['#d7f0ff', '#d6e2ff', '#e4d8ff', '#f4e2ff'], ring: ['rgba(163,190,255,', 'rgba(214,170,255,'] },
+        light: { dust: ['#a4daff', '#9ec0ff', '#b2a8ff', '#cc9cff', '#e8aaff'], spark: ['#e8f6ff', '#e3ecff', '#efe4ff', '#fbe6ff'], ring: ['rgba(255,255,255,', 'rgba(232,204,255,'] },
+      },
+      aurora: {
+        dark: { dust: ['#bff3ff', '#8fe3ff', '#9ff0cf', '#cfc4ff', '#ffffff'], spark: ['#9feadf', '#a5d8ff', '#c4b5fd', '#ffffff'], ring: ['rgba(103,232,249,', 'rgba(110,231,183,'] },
+        light: { dust: ['#ffffff', '#e8fbff', '#e9fff6', '#f1ecff'], spark: ['#0891b2', '#0d9488', '#6366f1', '#ffffff'], ring: ['rgba(8,145,178,', 'rgba(79,70,229,'] },
+      },
+      nebula: {
+        dark: { dust: ['#ffffff', '#f5d0fe', '#e9d5ff', '#c4b5fd', '#bae6fd'], spark: ['#ffffff', '#f9a8d4', '#e879f9', '#c4b5fd', '#fef08a'], ring: ['rgba(232,121,249,', 'rgba(129,140,248,'] },
+        light: { dust: ['#ffffff', '#f5d0fe', '#e9d5ff', '#c4b5fd', '#bae6fd'], spark: ['#ffffff', '#f9a8d4', '#e879f9', '#c4b5fd', '#fef08a'], ring: ['rgba(232,121,249,', 'rgba(129,140,248,'] },
+      },
+    };
+
+    function clamp(value, low, high) {
+      return Math.max(low, Math.min(high, value));
+    }
+
+    function rand(low, high) {
+      return low + Math.random() * (high - low);
+    }
+
+    function pick(list) {
+      return list[(Math.random() * list.length) | 0];
+    }
+
+    function normaliseStyle(value) {
+      return VALID.includes(value) ? value : 'gpt';
+    }
+
+    function mixRgb(a, b, t) {
+      return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
+    }
+
+    function rgbString(color, alpha) {
+      return alpha === undefined
+        ? 'rgb(' + color[0] + ',' + color[1] + ',' + color[2] + ')'
+        : 'rgba(' + color[0] + ',' + color[1] + ',' + color[2] + ',' + alpha + ')';
+    }
+
+    function buildRamp(stops, count) {
+      const out = [];
+      for (let i = 0; i < count; i += 1) {
+        const pos = (i / (count - 1)) * (stops.length - 1);
+        const index = Math.min(stops.length - 2, Math.floor(pos));
+        out.push(rgbString(mixRgb(stops[index], stops[index + 1], pos - index)));
+      }
+      return out;
+    }
+
+    function rampAt(st, x) {
+      if (!st.ramp || st.ramp.length === 0) return '#ffffff';
+      const t = clamp(x / Math.max(1, st.width), 0, 1);
+      return st.ramp[Math.min(st.ramp.length - 1, Math.floor(t * st.ramp.length))];
+    }
+
+    function svgNode(tag, attributes) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const key of Object.keys(attributes)) node.setAttribute(key, attributes[key]);
+      return node;
+    }
+
+    function buildStyleToggle() {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'dg-style-toggle';
+      const svg = svgNode('svg', { viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true' });
+      svg.appendChild(svgNode('path', {
+        d: 'M10.6 3.1c.5 4.2 2.6 6.3 6.8 6.8-4.2.5-6.3 2.6-6.8 6.8-.5-4.2-2.6-6.3-6.8-6.8 4.2-.5 6.3-2.6 6.8-6.8Z',
+        fill: 'currentColor',
+      }));
+      svg.appendChild(svgNode('path', {
+        d: 'M17.8 14.2c.2 1.7 1.1 2.6 2.8 2.8-1.7.2-2.6 1.1-2.8 2.8-.2-1.7-1.1-2.6-2.8-2.8 1.7-.2 2.6-1.1 2.8-2.8Z',
+        fill: 'currentColor',
+        opacity: '.75',
+      }));
+      button.appendChild(svg);
+      return button;
+    }
+
+    function labelToggle(st, style) {
+      if (!st.toggle) return;
+      const name = STYLE_NAMES[normaliseStyle(style)] || STYLE_NAMES.gpt;
+      st.toggle.title = 'Effort slider style: ' + name + ' - click to switch';
+      st.toggle.setAttribute('aria-label', 'Switch effort slider style, current ' + name);
+    }
+
+    function buildModel() {
+      const wrap = document.createElement('span');
+      wrap.className = 'dg-model';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.hidden = true;
+      const name = document.createElement('span');
+      name.className = 'dg-model-name';
+      const chevron = svgNode('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      chevron.appendChild(svgNode('path', { d: 'm9 6 6 6-6 6' }));
+      wrap.appendChild(name);
+      wrap.appendChild(chevron);
+      return wrap;
+    }
+
+    function visible(node) {
+      return node.getClientRects().length > 0 && getComputedStyle(node).visibility !== 'hidden';
+    }
+
+    function readModelName() {
+      const triggers = document.querySelectorAll('.dsh-claude-effort-btn');
+      for (const trigger of triggers) {
+        if (!visible(trigger)) continue;
+        const seat = trigger.closest('.dsh-claude-model-seat');
+        const label = seat ? seat.querySelector('.dsh-claude-model-btn-label') : null;
+        if (label) {
+          const text = (label.dataset.text || label.textContent || '').trim();
+          if (text) return text;
+        }
+      }
+      for (const label of document.querySelectorAll('.dsh-claude-model-btn-label')) {
+        if (!visible(label)) continue;
+        const text = (label.dataset.text || label.textContent || '').trim();
+        if (text) return text;
+      }
+      return '';
+    }
+
+    function isReducedMotion() {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+      } catch {
+        // Fall through to the theme preference below.
+      }
+      return document.body.getAttribute('data-dsh-claude-motion') === 'reduced';
+    }
+
+    function isDarkTheme() {
+      return document.body.hasAttribute('data-ds-dark-theme');
+    }
+
+    function createController(popover, readStyle, cycleStyle) {
+      const root = popover.querySelector('.dsh-claude-effort');
+      const track = popover.querySelector('.dsh-claude-effort-track');
+      if (!root || !track) return null;
+      for (const stale of root.querySelectorAll('.dg-bolt, .dg-style-toggle, .dg-model')) stale.remove();
+      for (const stale of track.querySelectorAll('.dg-canvas')) stale.remove();
+      const toggle = buildStyleToggle();
+      const model = buildModel();
+      const canvas = document.createElement('canvas');
+      canvas.className = 'dg-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      root.appendChild(toggle);
+      root.appendChild(model);
+      track.appendChild(canvas);
+      const st = {
+        popover, root, track, canvas, toggle, readStyle,
+        observed: false,
+        ctx: canvas.getContext('2d'),
+        model,
+        modelName: model.querySelector('.dg-model-name'),
+        style: normaliseStyle(readStyle()),
+        dark: isDarkTheme(),
+        raf: 0, last: 0, time: 0,
+        width: 0, height: HEIGHT, dpr: 1, sizeKey: '',
+        particles: [], meteors: [], sparks: [], rings: [], ramp: [], clouds: [], arcs: [], arcClock: 0,
+        meteorClock: 0, sparkClock: 0, ringClock: 0,
+        tick: 0, intensity: 0.2, apex: false, dragging: false,
+        fill: null, knob: null, modelNameText: '',
+        warned: false, disposed: false,
+      };
+      labelToggle(st, st.style);
+      toggle.addEventListener('pointerdown', (event) => event.stopPropagation());
+      toggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        cycleStyle();
+      });
+      return st;
+    }
+
+    function paletteOf(st) {
+      return (PALETTES[st.style] || PALETTES.gpt)[st.dark ? 'dark' : 'light'];
+    }
+
+    function configureNebulaCloud(st, cloud, scatter) {
+      const w = st.width;
+      const h = st.height;
+      cloud.x = scatter ? (0.03 + Math.random() * 0.86) * w : -rand(7, 18);
+      cloud.y = h / 2 + rand(-7, 7);
+      cloud.originR = rand(15, 26);
+      cloud.r = cloud.originR;
+      cloud.alpha = rand(0.32, 0.48);
+      cloud.color = pick(NEBULA_CLOUD_COLORS);
+      cloud.phase = rand(0, TAU);
+      cloud.speed = rand(0.55, 1.15);
+      cloud.wobble = rand(1.8, 4.2);
+      cloud.baseSpeed = rand(20, 34);
+    }
+
+    function initParticles(st) {
+      const w = st.width;
+      const h = st.height;
+      const palette = paletteOf(st);
+      st.particles = [];
+      st.meteors = [];
+      st.sparks = [];
+      st.rings = [];
+      st.arcs = [];
+      st.arcClock = 0;
+      st.clouds = [];
+      st.ramp = st.style === 'gpt' ? buildRamp(GPT_RAMP[st.dark ? 'dark' : 'light'], 48) : [];
+      if (st.style === 'nebula') {
+        for (let i = 0; i < 44; i += 1) {
+          st.particles.push({
+            kind: 'swirl',
+            theta: Math.random() * TAU,
+            radius: rand(3, 34),
+            ry: rand(2.5, 10.5),
+            speed: rand(0.6, 2.1) * (Math.random() < 0.82 ? 1 : -1),
+            size: rand(0.5, 1.45),
+            color: pick(palette.dust),
+            alpha: rand(0.35, 0.85),
+            phase: Math.random() * TAU,
+            drift: rand(0.4, 1.4),
+          });
+        }
+        for (let i = 0; i < 76; i += 1) {
+          st.particles.push({
+            kind: 'star',
+            x: Math.random() * w,
+            y: rand(2.5, h - 2.5),
+            size: rand(0.45, 1.35),
+            color: pick(palette.dust),
+            alpha: rand(0.4, 0.95),
+            phase: Math.random() * TAU,
+            twinkle: rand(0.6, 2.6),
+            vx: rand(-2, 2),
+          });
+        }
+        const cloudCount = 14;
+        for (let i = 0; i < cloudCount; i += 1) {
+          const cloud = {};
+          configureNebulaCloud(st, cloud, true);
+          st.clouds.push(cloud);
+        }
+      } else {
+        const aurora = st.style === 'aurora';
+        const count = aurora ? 0 : 52;
+        for (let i = 0; i < count; i += 1) {
+          const baseY = rand(5, h - 5);
+          st.particles.push({
+            kind: 'dust',
+            x: Math.random() * w,
+            y: baseY,
+            baseY,
+            vx: aurora ? rand(3, 10) : rand(2.5, 9),
+            vy: rand(-1.2, 1.2),
+            size: rand(0.45, aurora ? 1.05 : 1.4),
+            color: pick(palette.dust),
+            alpha: rand(0.32, aurora ? 0.75 : 0.82),
+            phase: Math.random() * TAU,
+            twinkle: rand(0.6, 2.2),
+            waveAmp: rand(0.4, aurora ? 1.6 : 2.1),
+            waveSpeed: rand(0.6, 1.8),
+          });
+        }
+      }
+      st.meteorClock = 0;
+      st.sparkClock = 0;
+      st.ringClock = 0;
+      st.tick = 0;
+    }
+
+    function resize(st) {
+      const rect = st.track.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width));
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const key = width + '@' + dpr;
+      if (key === st.sizeKey) return;
+      st.sizeKey = key;
+      st.width = width;
+      st.dpr = dpr;
+      st.canvas.width = Math.round(width * dpr);
+      st.canvas.height = Math.round(st.height * dpr);
+      if (st.ctx) st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initParticles(st);
+    }
+
+    function refreshModel(st) {
+      const name = readModelName();
+      if (name === st.modelNameText) return;
+      st.modelNameText = name;
+      st.modelName.textContent = name;
+      st.model.hidden = name === '';
+    }
+
+    function stopAnimating(st) {
+      if (st.raf) {
+        cancelAnimationFrame(st.raf);
+        st.raf = 0;
+      }
+      st.last = 0;
+      if (st.ctx) st.ctx.clearRect(0, 0, st.width, st.height);
+    }
+
+    function startAnimating(st) {
+      if (st.disposed || st.raf) return;
+      refreshModel(st);
+      st.last = 0;
+      st.raf = requestAnimationFrame((time) => frame(st, time));
+    }
+
+    function destroy(st) {
+      if (st.disposed) return;
+      st.disposed = true;
+      if (st.raf) {
+        cancelAnimationFrame(st.raf);
+        st.raf = 0;
+      }
+      if (st.ctx) st.ctx.clearRect(0, 0, st.width, st.height);
+      if (st.toggle) st.toggle.remove();
+      if (st.model) st.model.remove();
+      if (st.canvas) st.canvas.remove();
+    }
+
+    function knobCenter(st) {
+      let x = st.width - 14;
+      if (!st.knob || !st.knob.isConnected) st.knob = st.root.querySelector('.dsh-claude-effort-knob');
+      if (st.knob) {
+        const moved = parseFloat(st.knob.style.translate);
+        if (Number.isFinite(moved)) x = moved + 14;
+      }
+      return { x, y: st.height / 2 };
+    }
+
+    function emitSparks(st, dt, kx, ky, colors, every, speedMin, speedMax) {
+      st.sparkClock += dt;
+      const interval = st.dragging ? every * 0.6 : every;
+      let guard = 0;
+      while (st.sparkClock > interval && guard < 4 && st.sparks.length < 60) {
+        st.sparkClock -= interval;
+        guard += 1;
+        const angle = rand(0, TAU);
+        const speed = rand(speedMin, speedMax) * (st.dragging ? 1.2 : 1);
+        st.sparks.push({
+          x: kx + Math.cos(angle) * 7,
+          y: ky + Math.sin(angle) * 4,
+          vx: Math.cos(angle) * speed - rand(6, 26),
+          vy: Math.sin(angle) * speed * 0.55,
+          life: 0,
+          max: rand(0.4, 0.85),
+          size: rand(0.55, 1.25),
+          color: pick(colors),
+        });
+      }
+    }
+
+    function drawSparks(st, ctx, dt) {
+      for (let i = st.sparks.length - 1; i >= 0; i -= 1) {
+        const spark = st.sparks[i];
+        spark.life += dt;
+        if (spark.life >= spark.max) {
+          st.sparks.splice(i, 1);
+          continue;
+        }
+        spark.x += spark.vx * dt;
+        spark.y += spark.vy * dt;
+        spark.vx *= 0.98;
+        spark.vy *= 0.98;
+        const fade = 1 - spark.life / spark.max;
+        const size = spark.size * (0.55 + fade * 0.55);
+        ctx.globalAlpha = clamp(fade * 0.78, 0, 1);
+        ctx.fillStyle = spark.color;
+        ctx.beginPath();
+        ctx.arc(spark.x, spark.y, size, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function emitRings(st, dt, kx, ky, colors, interval) {
+      st.ringClock += dt;
+      if (st.ringClock > (st.dragging ? interval * 0.65 : interval) && st.rings.length < 8) {
+        st.ringClock = 0;
+        st.rings.push({ x: kx, y: ky, r: 6, life: 0, max: 0.82, color: pick(colors) });
+        if (Math.random() < 0.45) st.rings.push({ x: kx, y: ky, r: 2, life: -0.14, max: 0.94, color: pick(colors) });
+      }
+    }
+
+    function drawRings(st, ctx, dt, reach) {
+      for (let i = st.rings.length - 1; i >= 0; i -= 1) {
+        const ring = st.rings[i];
+        ring.life += dt;
+        if (ring.life >= ring.max) {
+          st.rings.splice(i, 1);
+          continue;
+        }
+        if (ring.life < 0) continue;
+        const k = ring.life / ring.max;
+        const radius = ring.r + k * reach;
+        ctx.globalAlpha = clamp((1 - k) * 0.5, 0, 1);
+        ctx.strokeStyle = ring.color + ((1 - k) * 0.75) + ')';
+        ctx.lineWidth = 1.3 * (1 - k) + 0.4;
+        ctx.beginPath();
+        ctx.ellipse(ring.x, ring.y, radius * 0.86, radius * 0.44, 0, 0, TAU);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawGlints(ctx, w, h, t, palette, count = 3, scale = 1) {
+      for (let i = 0; i < count; i += 1) {
+        const twinkle = Math.max(0, Math.sin(t * (1.4 + i * 0.5) + i * 1.9 + 0.4));
+        if (twinkle < 0.36) continue;
+        const x = w * (0.2 + i * 0.28) + Math.sin(t * 0.55 + i * 1.3) * 9;
+        const y = h / 2 + Math.sin(t * 0.9 + i * 2.1) * (h * 0.22);
+        const size = 3.4 * scale * twinkle;
+        ctx.globalAlpha = clamp(0.72 * twinkle, 0, 1);
+        ctx.strokeStyle = palette.spark[i % palette.spark.length];
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(x - size, y);
+        ctx.lineTo(x + size, y);
+        ctx.moveTo(x, y - size * 0.72);
+        ctx.lineTo(x, y + size * 0.72);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = clamp(0.5 * twinkle, 0, 1);
+        ctx.beginPath();
+        ctx.arc(x, y, size * 0.26, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawDust(st, ctx, dt, palette, o) {
+      const visibleCount = Math.round(st.particles.length * (0.5 + 0.5 * st.intensity));
+      for (let i = 0; i < visibleCount; i += 1) {
+        const p = st.particles[i];
+        p.x += p.vx * o.boost * dt;
+        if (p.x > st.width + 5) p.x = -5;
+        p.y = clamp(p.baseY + Math.sin(st.time * p.waveSpeed + p.phase) * p.waveAmp * (st.apex ? 1.25 : 1), 4, st.height - 4);
+        const twinkle = 0.62 + 0.38 * Math.sin(st.time * p.twinkle * (st.apex ? 1.6 : 1) + p.phase);
+        const alpha = clamp(p.alpha * twinkle * (o.gain + (1 - o.gain) * st.intensity), 0, 1);
+        const color = o.ramp ? rampAt(st, p.x) : p.color;
+        ctx.fillStyle = color;
+        if (o.halo > 0) {
+          ctx.globalAlpha = alpha * o.halo;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * (st.apex ? o.haloRadiusApex : o.haloRadius), 0, TAU);
+          ctx.fill();
+        }
+        ctx.globalAlpha = clamp(alpha * o.alpha, 0, 1);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * (st.apex ? 1.12 : 1) * o.scale, 0, TAU);
+        ctx.fill();
+        if (o.ramp) {
+          ctx.fillStyle = '#ffffff';
+          ctx.globalAlpha = clamp(alpha * 0.85, 0, 1);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.35, p.size * 0.45), 0, TAU);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function makeLightningBranch(w, h, origin, dirX, dirY, length, depth) {
+      const count = Math.max(2, Math.round(length / rand(5.5, 8)));
+      const pts = [{ x: origin.x, y: origin.y }];
+      let x = origin.x;
+      let y = origin.y;
+      for (let i = 1; i <= count; i += 1) {
+        x += (length / count) * dirX * rand(0.6, 1.15) + rand(-1.3, 1.3);
+        y += (length / count) * dirY * rand(0.6, 1.25) + rand(-2.2, 2.2);
+        pts.push({ x: clamp(x, 1.5, w - 1.5), y: clamp(y, 4, h - 4) });
+      }
+      return { pts, depth };
+    }
+
+    function addLightningForks(st, branches, pts, w, h, originY, primaryMin, primaryMax) {
+      const center = h / 2;
+      const count = primaryMin + ((Math.random() * (primaryMax - primaryMin + 1)) | 0);
+      for (let f = 0; f < count; f += 1) {
+        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((0.08 + Math.random() * 0.84) * (pts.length - 1))));
+        const origin = pts[idx];
+        const vertical = origin.y < originY ? -1 : 1;
+        const dirY = Math.random() < 0.72 ? vertical : -vertical;
+        const dirX = Math.random() < 0.5 ? -1 : 1;
+        const length = rand(9, 23);
+        const branch = makeLightningBranch(w, h, origin, dirX, dirY, length, 1);
+        branches.push(branch);
+        const forkAt = branch.pts[1 + ((Math.random() * Math.max(1, branch.pts.length - 2)) | 0)] || branch.pts[branch.pts.length - 1];
+        const secondary = makeLightningBranch(w, h, forkAt, dirX * rand(0.3, 0.95), -dirY * rand(0.2, 0.7), length * rand(0.42, 0.66), 2);
+        branches.push(secondary);
+        if (secondary.pts.length > 2 && Math.random() < 0.6) {
+          const twigAt = secondary.pts[1 + ((Math.random() * Math.max(1, secondary.pts.length - 2)) | 0)] || secondary.pts[secondary.pts.length - 1];
+          branches.push(makeLightningBranch(w, h, twigAt, dirX * rand(-0.4, 0.8), dirY * rand(0.35, 0.95), length * rand(0.22, 0.4), 3));
+        }
+        if (Math.random() < 0.55) {
+          const fork2 = branch.pts[Math.max(1, Math.min(branch.pts.length - 1, 1 + ((Math.random() * Math.max(1, branch.pts.length - 1)) | 0)))] || forkAt;
+          branches.push(makeLightningBranch(w, h, fork2, dirX * rand(-0.35, 0.75), dirY * rand(0.35, 0.95), length * rand(0.3, 0.52), 2));
+        }
+      }
+      return center;
+    }
+
+    function spawnTrunkArc(st) {
+      const w = st.width;
+      const h = st.height;
+      const x0 = rand(1, 4);
+      const x1 = w - rand(1, 4);
+      const span = x1 - x0;
+      const count = Math.max(14, Math.round(span / rand(6.5, 9)));
+      const center = h / 2;
+      const swing = rand(4.2, 5.8);
+      const curve = rand(1.8, 3.1);
+      const twists = rand(1.4, 1.8);
+      const p1 = rand(0, TAU);
+      const p2 = rand(0, TAU);
+      const lean = rand(-1.6, 1.6);
+      let drift = 0;
+      const pts = [];
+      for (let i = 0; i <= count; i += 1) {
+        const k = i / count;
+        const envelope = 0.36 + 0.64 * Math.sin(k * Math.PI);
+        const twist = Math.sin(k * TAU * twists + p1) * swing + Math.sin(k * TAU * 3 + p2) * curve;
+        drift = clamp(drift + rand(-2.5, 2.5), -3.6, 3.6);
+        const y = clamp(center + (twist + drift + lean * (k - 0.5)) * envelope * 0.95 + rand(-0.8, 0.8), 4.2, h - 4.2);
+        pts.push({ x: x0 + span * k, y });
+      }
+      const branches = [];
+      addLightningForks(st, branches, pts, w, h, center, 5, 7);
+      st.arcs.push({ kind: 'trunk', pts, branches, life: 0, max: rand(0.2, 0.29), seed: rand(0, TAU) });
+    }
+
+    function spawnBoltArc(st) {
+      const w = st.width;
+      const h = st.height;
+      const span = Math.min(rand(55, 130), w - 46);
+      const x0 = rand(8, Math.max(9, w - 40 - span));
+      const x1 = x0 + span;
+      const count = Math.max(8, Math.round(span / rand(6, 9)));
+      const center = h / 2;
+      const baseY = rand(8, h - 8);
+      const swing = rand(2.2, 4.3);
+      const p1 = rand(0, TAU);
+      const p2 = rand(0, TAU);
+      let drift = 0;
+      const pts = [];
+      for (let i = 0; i <= count; i += 1) {
+        const k = i / count;
+        const envelope = 0.28 + 0.72 * Math.sin(k * Math.PI);
+        drift = clamp(drift + rand(-2.4, 2.4), -3.2, 3.2);
+        const y = clamp(baseY + (Math.sin(k * TAU * rand(0.9, 1.35) + p1) * swing + Math.sin(k * TAU * 2.4 + p2) * 1.4 + drift) * envelope, 4.2, h - 4.2);
+        pts.push({ x: x0 + span * k, y });
+      }
+      const branches = [];
+      addLightningForks(st, branches, pts, w, h, baseY, 2, 4);
+      st.arcs.push({ kind: 'bolt', pts, branches, life: 0, max: rand(0.15, 0.23), seed: rand(0, TAU) });
+    }
+
+    function spawnAuraArc(st) {
+      const w = st.width;
+      const h = st.height;
+      const aroundKnob = Math.random() < 0.62;
+      let x;
+      let y;
+      let angle;
+      if (aroundKnob) {
+        const knobX = w - 14;
+        angle = rand(1.75, 4.55);
+        const start = rand(9, 14);
+        x = clamp(knobX + Math.cos(angle) * start, 4, w - 4);
+        y = clamp(h / 2 + Math.sin(angle) * start, 4.5, h - 4.5);
+      } else {
+        x = rand(10, Math.max(12, w - 44));
+        y = Math.random() < 0.5 ? rand(5, 8) : h - rand(5, 8);
+        angle = (y < h / 2 ? 1 : -1) * rand(0.4, 1.2) + (Math.random() < 0.5 ? 0 : Math.PI);
+      }
+      const length = rand(12, 28);
+      const steps = Math.max(3, Math.round(length / rand(4, 6)));
+      const stepLength = length / steps;
+      const pts = [{ x, y }];
+      let cx = x;
+      let cy = y;
+      let heading = angle;
+      for (let i = 1; i <= steps; i += 1) {
+        heading += rand(-0.95, 0.95);
+        cx += Math.cos(heading) * stepLength;
+        cy += Math.sin(heading) * stepLength * 0.8;
+        const px = clamp(cx, 2, w - 2);
+        const py = clamp(cy, 4.2, h - 4.2);
+        pts.push({ x: px, y: py });
+      }
+      const branches = [];
+      if (pts.length > 2) {
+        const at = pts[1 + ((Math.random() * (pts.length - 2)) | 0)];
+        branches.push(makeLightningBranch(w, h, at, Math.random() < 0.5 ? -1 : 1, Math.random() < 0.5 ? -1 : 1, rand(4, 9), 2));
+      }
+      st.arcs.push({ kind: 'aura', pts, branches, life: 0, max: rand(0.1, 0.18), seed: rand(0, TAU) });
+    }
+
+    function spawnDartArc(st) {
+      const w = st.width;
+      const h = st.height;
+      const x0 = rand(w * 0.08, w * 0.9);
+      const y0 = rand(h * 0.36, h * 0.64);
+      const up = Math.random() < 0.5;
+      let heading = (up ? -Math.PI / 2 : Math.PI / 2) + rand(-0.82, 0.82);
+      const steps = 3 + ((Math.random() * 3) | 0);
+      const segLength = rand(3.4, 6.2);
+      const pts = [{ x: x0, y: y0 }];
+      let cx = x0;
+      let cy = y0;
+      for (let i = 0; i < steps; i += 1) {
+        heading += rand(-0.5, 0.5);
+        cx += Math.cos(heading) * segLength;
+        cy += Math.sin(heading) * segLength;
+        pts.push({ x: clamp(cx, 2, w - 2), y: clamp(cy, 4, h - 4) });
+      }
+      const branches = [];
+      if (pts.length > 2 && Math.random() < 0.6) {
+        const origin = pts[1 + ((Math.random() * (pts.length - 2)) | 0)];
+        branches.push(makeLightningBranch(w, h, origin, Math.random() < 0.5 ? -1 : 1, up ? -1 : 1, rand(4, 8.5), 2));
+      }
+      st.arcs.push({ kind: 'dart', pts, branches, life: 0, max: rand(0.08, 0.16), seed: rand(0, TAU) });
+    }
+
+    function drawGptLightning(st, ctx, dt) {
+      st.arcClock += dt;
+      const interval = st.dragging ? 0.1 : 0.15;
+      let guard = 0;
+      while (st.arcClock > interval && guard < 3 && st.arcs.length < 9) {
+        st.arcClock -= interval;
+        guard += 1;
+        const trunks = st.arcs.filter((arc) => arc.kind === 'trunk').length;
+        const darts = st.arcs.filter((arc) => arc.kind === 'dart').length;
+        const roll = Math.random();
+        if (trunks === 0 && roll < 0.58) spawnTrunkArc(st);
+        else if (darts < 2 && roll < 0.84) spawnDartArc(st);
+        else if (roll < 0.92) spawnBoltArc(st);
+        else spawnAuraArc(st);
+      }
+      if (st.arcs.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let i = st.arcs.length - 1; i >= 0; i -= 1) {
+        const arc = st.arcs[i];
+        arc.life += dt;
+        if (arc.life >= arc.max) {
+          st.arcs.splice(i, 1);
+          continue;
+        }
+        const flicker = 0.72 + 0.28 * Math.sin(arc.life * 88 + arc.seed);
+        const fade = Math.sin(Math.min(1, arc.life / arc.max) * Math.PI) * flicker;
+        if (fade <= 0.005) continue;
+        const xs = arc.pts.map((p) => p.x);
+        const x0 = Math.min(...xs);
+        const x1 = Math.max(...xs);
+        const gradient = ctx.createLinearGradient(x0, 0, x1, 0);
+        gradient.addColorStop(0, rampAt(st, x0));
+        gradient.addColorStop(0.5, rampAt(st, (x0 + x1) / 2));
+        gradient.addColorStop(1, rampAt(st, x1));
+        ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+        const traceWhole = (points) => {
+          ctx.beginPath();
+          points.forEach((point, index) => {
+            if (index === 0) ctx.moveTo(point.x, point.y);
+            else ctx.lineTo(point.x, point.y);
+          });
+          ctx.stroke();
+        };
+        if (arc.kind === 'trunk') {
+          ctx.strokeStyle = gradient;
+          ctx.globalAlpha = 0.24 * fade;
+          ctx.lineWidth = 5.4;
+          traceWhole(arc.pts);
+          ctx.globalAlpha = 0.46 * fade;
+          ctx.lineWidth = 2.9;
+          traceWhole(arc.pts);
+          ctx.strokeStyle = '#ffffff';
+          ctx.globalAlpha = 0.96 * fade;
+          ctx.lineWidth = 1.55;
+          traceWhole(arc.pts);
+        } else {
+          const base = arc.kind === 'bolt' ? 1.15 : arc.kind === 'dart' ? 0.82 : 0.85;
+          const tip = arc.kind === 'bolt' ? 0.5 : arc.kind === 'dart' ? 0.1 : 0.18;
+          const total = arc.pts.length - 1;
+          for (let j = 0; j < total; j += 1) {
+            const mid = (j + 0.5) / total;
+            const width = base + (tip - base) * mid;
+            ctx.strokeStyle = gradient;
+            ctx.globalAlpha = 0.26 * fade;
+            ctx.lineWidth = width * 2.7 + 1.2;
+            ctx.beginPath();
+            ctx.moveTo(arc.pts[j].x, arc.pts[j].y);
+            ctx.lineTo(arc.pts[j + 1].x, arc.pts[j + 1].y);
+            ctx.stroke();
+            ctx.strokeStyle = '#ffffff';
+            ctx.globalAlpha = 0.88 * fade;
+            ctx.lineWidth = Math.max(0.2, width);
+            ctx.beginPath();
+            ctx.moveTo(arc.pts[j].x, arc.pts[j].y);
+            ctx.lineTo(arc.pts[j + 1].x, arc.pts[j + 1].y);
+            ctx.stroke();
+          }
+        }
+        for (const branch of arc.branches) {
+          const base = branch.depth === 1 ? 1.05 : branch.depth === 2 ? 0.7 : 0.45;
+          const tip = branch.depth === 1 ? 0.22 : branch.depth === 2 ? 0.16 : 0.1;
+          const glow = branch.depth === 1 ? 0.28 : branch.depth === 2 ? 0.22 : 0.16;
+          const core = branch.depth === 1 ? 0.86 : branch.depth === 2 ? 0.74 : 0.58;
+          const total = branch.pts.length - 1;
+          for (let j = 0; j < total; j += 1) {
+            const mid = (j + 0.5) / total;
+            const width = base + (tip - base) * mid;
+            ctx.strokeStyle = gradient;
+            ctx.globalAlpha = glow * fade;
+            ctx.lineWidth = width * 2.6 + 1.1;
+            ctx.beginPath();
+            ctx.moveTo(branch.pts[j].x, branch.pts[j].y);
+            ctx.lineTo(branch.pts[j + 1].x, branch.pts[j + 1].y);
+            ctx.stroke();
+            ctx.strokeStyle = '#ffffff';
+            ctx.globalAlpha = core * fade;
+            ctx.lineWidth = Math.max(0.16, width);
+            ctx.beginPath();
+            ctx.moveTo(branch.pts[j].x, branch.pts[j].y);
+            ctx.lineTo(branch.pts[j + 1].x, branch.pts[j + 1].y);
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function stepGpt(st, ctx, dt, palette) {
+      const w = st.width;
+      const h = st.height;
+      const apex = st.apex;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,' + (apex ? 0.26 : 0.4) + ')';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+
+      drawDust(st, ctx, dt, palette, {
+        boost: (0.45 + st.intensity * 0.7) * (st.dragging ? 1.3 : 1),
+        gain: 0.68,
+        scale: 1.05,
+        alpha: 1,
+        halo: 0.24,
+        haloRadius: 2.8,
+        haloRadiusApex: 3.4,
+        ramp: true,
+      });
+
+      if (!apex) return;
+      st.meteorClock += dt;
+      const spawnEvery = st.dragging ? 0.24 : 0.42;
+      let guard = 0;
+      while (st.meteorClock > spawnEvery && guard < 2 && st.meteors.length < 4) {
+        st.meteorClock -= spawnEvery;
+        guard += 1;
+        st.meteors.push({
+          x: w + rand(0, 24),
+          y: rand(6, h - 6),
+          vx: -rand(80, 170),
+          len: rand(8, 20),
+          size: rand(0.55, 0.95),
+          color: pick(palette.spark),
+        });
+      }
+      ctx.lineCap = 'round';
+      for (let i = st.meteors.length - 1; i >= 0; i -= 1) {
+        const meteor = st.meteors[i];
+        meteor.x += meteor.vx * dt;
+        if (meteor.x < -meteor.len - 10) {
+          st.meteors.splice(i, 1);
+          continue;
+        }
+        const gradient = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x + meteor.len, meteor.y);
+        gradient.addColorStop(0, 'rgba(255,255,255,0.62)');
+        gradient.addColorStop(0.3, meteor.color);
+        gradient.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = 0.58;
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = meteor.size;
+        ctx.beginPath();
+        ctx.moveTo(meteor.x, meteor.y);
+        ctx.lineTo(meteor.x + meteor.len, meteor.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      drawGptLightning(st, ctx, dt);
+
+      const k = knobCenter(st);
+      emitSparks(st, dt, k.x, k.y, palette.spark, 0.18, 14, 60);
+      drawSparks(st, ctx, dt);
+      emitRings(st, dt, k.x, k.y, palette.ring, 1.15);
+      drawRings(st, ctx, dt, 30);
+      drawGlints(ctx, w, h, st.time, palette, 2, 0.9);
+    }
+
+    function drawAuroraCurtains(st, ctx, t, w, h) {
+      const specs = st.dark ? [
+        { base: h * 0.40, amp: 2.2, amp2: 0.62, freq: 0.044, speed: 2.35, off: 0.4, half: h * 0.62, alpha: 0.84, layers: 31, c0: [52, 214, 208], c1: [94, 238, 164] },
+        { base: h * 0.60, amp: 1.8, amp2: 0.55, freq: 0.052, speed: 1.75, off: 2.3, half: h * 0.62, alpha: 0.80, layers: 29, c0: [84, 128, 250], c1: [188, 120, 255] },
+      ] : [
+        { base: h * 0.40, amp: 2.2, amp2: 0.62, freq: 0.044, speed: 2.35, off: 0.4, half: h * 0.62, alpha: 0.95, layers: 31, c0: [0, 112, 104], c1: [14, 140, 88] },
+        { base: h * 0.60, amp: 1.8, amp2: 0.55, freq: 0.052, speed: 1.75, off: 2.3, half: h * 0.62, alpha: 0.91, layers: 29, c0: [58, 62, 196], c1: [132, 56, 196] },
+      ];
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      ctx.lineCap = 'round';
+      for (const s of specs) {
+        const middle = (s.layers - 1) / 2;
+        const order = [];
+        for (let i = 0; i < s.layers; i += 1) order.push(i);
+        order.sort((a, b) => Math.abs(b - middle) - Math.abs(a - middle));
+        const average = mixRgb(s.c0, s.c1, 0.5);
+        const light = mixRgb(average, [255, 255, 255], st.dark ? 0.62 : 0.58);
+        for (const i of order) {
+          const d = (i - middle) / middle;
+          const ad = Math.abs(d);
+          const colorMix = Math.pow(ad, 1.3);
+          const col0 = mixRgb(s.c0, light, colorMix);
+          const col1 = mixRgb(s.c1, light, colorMix);
+          const alpha = s.alpha * Math.pow(1 - ad, 1.36);
+          if (alpha < 0.012) continue;
+          const gradient = ctx.createLinearGradient(0, 0, w, 0);
+          const segments = 20;
+          for (let seg = 0; seg <= segments; seg += 1) {
+            const pos = seg / segments;
+            const shimmer = 0.56 + 0.44 * Math.pow(0.5 + 0.5 * Math.sin(pos * TAU * 3.2 - t * 3.4 + s.off * 1.7), 1.35);
+            gradient.addColorStop(pos, rgbString(mixRgb(col0, col1, pos), alpha * shimmer));
+          }
+          ctx.strokeStyle = gradient;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let x = -2; x <= w + 2; x += 4) {
+            const phase = t * s.speed + s.off + Math.sin(x * 0.018 + t * 0.75 + s.off) * 0.7;
+            const centerY = s.base + Math.sin(x * s.freq + phase) * s.amp + Math.sin(x * s.freq * 2.17 - t * s.speed * 0.6 + s.off) * s.amp2;
+            const y = centerY + d * s.half;
+            if (x === -2) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    }
+
+    function stepAurora(st, ctx, dt, palette) {
+      const w = st.width;
+      const h = st.height;
+      const t = st.time;
+      const apex = st.apex;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,' + (apex ? 0.36 : 0.48) + ')';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      if (!apex) return;
+      drawAuroraCurtains(st, ctx, t, w, h);
+    }
+
+    function drawNebulaClouds(st, ctx, t, w, h, dt) {
+      const hole = knobCenter(st);
+      const hx = hole.x;
+      const hy = hole.y;
+      ctx.globalCompositeOperation = 'lighter';
+      for (const cloud of st.clouds) {
+        if (dt > 0) {
+          let dx = hx - cloud.x;
+          let dy = hy - cloud.y;
+          let dist = Math.hypot(dx, dy);
+          if (dist < 10) {
+            configureNebulaCloud(st, cloud, false);
+            dx = hx - cloud.x;
+            dy = hy - cloud.y;
+            dist = Math.hypot(dx, dy);
+          }
+          const closeness = 1 - clamp(dist / Math.max(1, hx), 0, 1);
+          const pull = 1 + closeness * closeness * 2.4;
+          cloud.x += (dx / dist) * cloud.baseSpeed * pull * dt;
+          cloud.y += (dy / dist) * cloud.baseSpeed * pull * 0.85 * dt + Math.sin(t * cloud.speed + cloud.phase) * cloud.wobble * dt;
+          cloud.y = clamp(cloud.y, 4, h - 4);
+        }
+        const distNow = Math.hypot(hx - cloud.x, hy - cloud.y);
+        const shrink = Math.pow(clamp(distNow / Math.max(1, hx), 0, 1), 0.72);
+        const radius = cloud.originR * (0.14 + 0.86 * shrink);
+        const fade = dt > 0 ? clamp((distNow - 7) / 24, 0, 1) : 1;
+        const alpha = cloud.alpha * fade;
+        if (alpha <= 0.01) continue;
+        const c = cloud.color;
+        const g = ctx.createRadialGradient(cloud.x, cloud.y, 0, cloud.x, cloud.y, radius);
+        g.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + alpha + ')');
+        g.addColorStop(0.42, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (alpha * 0.55) + ')');
+        g.addColorStop(1, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cloud.x, cloud.y, radius, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    }
+
+    function stepNebula(st, ctx, dt, palette) {
+      const w = st.width;
+      const h = st.height;
+      const t = st.time;
+      const apex = st.apex;
+      const k = knobCenter(st);
+      const speed = (0.42 + st.intensity * 1.35) * (st.dragging ? 1.4 : 1);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,' + (apex ? 0.28 : 0.4) + ')';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+
+      if (apex) drawNebulaClouds(st, ctx, t, w, h, dt);
+
+      for (const p of st.particles) {
+        if (p.kind === 'star') {
+          p.x += p.vx * dt;
+          if (p.x > w + 2) p.x = -2;
+          else if (p.x < -2) p.x = w + 2;
+          const twinkle = 0.55 + 0.45 * Math.sin(t * p.twinkle + p.phase);
+          ctx.globalAlpha = clamp(p.alpha * (0.7 + 0.3 * st.intensity) * twinkle, 0, 1);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, TAU);
+          ctx.fill();
+          if (apex && p.size > 0.85 && twinkle > 0.75) {
+            ctx.globalAlpha = clamp(0.35 * twinkle, 0, 1);
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(p.x - 2.2, p.y);
+            ctx.lineTo(p.x + 2.2, p.y);
+            ctx.moveTo(p.x, p.y - 2.2);
+            ctx.lineTo(p.x, p.y + 2.2);
+            ctx.stroke();
+          }
+          continue;
+        }
+        p.theta += p.speed * speed * dt;
+        const breathe = 1 + Math.sin(t * p.drift + p.phase) * (apex ? 0.14 : 0.07);
+        const rx = p.radius * (apex ? 1.15 : 1) * breathe;
+        const x = k.x + Math.cos(p.theta) * rx;
+        const y = clamp(k.y + Math.sin(p.theta) * p.ry * breathe, 4, h - 4);
+        const alpha = clamp(p.alpha * (0.45 + 0.55 * st.intensity), 0, 1);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = alpha * 0.1;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * (apex ? 2.8 : 2.2), 0, TAU);
+        ctx.fill();
+        ctx.globalAlpha = alpha * 0.92;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * (apex ? 1.08 : 0.95), 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (!apex) return;
+      emitSparks(st, dt, k.x, k.y, palette.spark, 0.2, 14, 58);
+      drawSparks(st, ctx, dt);
+      emitRings(st, dt, k.x, k.y, palette.ring, 1.0);
+      drawRings(st, ctx, dt, 38);
+
+      const rayPhase = (t * 0.82) % 1;
+      const rayAlpha = Math.sin(Math.min(1, rayPhase * 2.4) * Math.PI) * 0.42;
+      if (rayAlpha > 0.01) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = clamp(rayAlpha, 0, 1);
+        ctx.strokeStyle = 'rgba(244,171,255,0.85)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 6; i += 1) {
+          const angle = i * (TAU / 6) + t * 0.28;
+          const inner = 10;
+          const outer = 22 + Math.sin(t * 2.4 + i) * 4;
+          ctx.beginPath();
+          ctx.moveTo(k.x + Math.cos(angle) * inner, k.y + Math.sin(angle) * inner * 0.62);
+          ctx.lineTo(k.x + Math.cos(angle) * outer, k.y + Math.sin(angle) * outer * 0.62);
+          ctx.stroke();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+      }
+      drawGlints(ctx, w, h, t, palette, 3, 0.9);
+    }
+
+    function drawStatic(st) {
+      const ctx = st.ctx;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, st.width, st.height);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      const palette = paletteOf(st);
+      if (st.style === 'aurora') {
+        if (st.apex) drawAuroraCurtains(st, ctx, 0, st.width, st.height);
+        return;
+      }
+      if (st.apex && st.style === 'nebula') drawNebulaClouds(st, ctx, 0, st.width, st.height, 0);
+      for (let i = 0; i < 22; i += 1) {
+        const x = ((i * 37 + 13) % 97) / 97 * st.width;
+        const y = 5 + ((i * 53 + 7) % 89) / 89 * (st.height - 10);
+        ctx.globalAlpha = 0.6 + (i % 4) * 0.1;
+        ctx.fillStyle = st.style === 'gpt' ? rampAt(st, x) : palette.dust[i % palette.dust.length];
+        ctx.beginPath();
+        ctx.arc(x, y, 0.8 + (i % 3) * 0.35, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      drawGlints(ctx, st.width, st.height, 0.9, palette, 2, 0.85);
+    }
+
+    function frame(st, now) {
+      st.raf = 0;
+      if (st.disposed) return;
+      if (!st.popover.isConnected || st.popover.getAttribute('data-open') !== 'true') {
+        stopAnimating(st);
+        return;
+      }
+      const dt = st.last === 0 ? 0.016 : clamp((now - st.last) / 1000, 0.001, 0.05);
+      st.last = now;
+      st.time += dt;
+      st.tick += 1;
+
+      const styleNow = normaliseStyle(st.readStyle());
+      const darkNow = isDarkTheme();
+      if (styleNow !== st.style || darkNow !== st.dark) {
+        if (styleNow !== st.style) st.style = styleNow;
+        st.dark = darkNow;
+        st.sizeKey = '';
+      }
+      resize(st);
+
+      const root = st.root;
+      st.apex = root.hasAttribute('data-apex');
+      st.dragging = root.hasAttribute('data-dragging');
+      const isDefault = root.hasAttribute('data-default');
+      const isEmpty = root.hasAttribute('data-empty');
+      const tier = root.getAttribute('data-effort-tier') || 'rest';
+      if (!st.fill || !st.fill.isConnected) st.fill = root.querySelector('.dsh-claude-effort-fill');
+      let progress = 0;
+      if (st.fill) {
+        const fillWidth = parseFloat(st.fill.style.width);
+        const trackWidth = st.track.clientWidth;
+        if (Number.isFinite(fillWidth) && trackWidth > 0) progress = clamp(fillWidth / trackWidth, 0, 1);
+      }
+      const tierBoost = tier === 'apex' ? 1 : tier === 'surge' ? 0.85 : tier === 'pulse' ? 0.62 : tier === 'spark' ? 0.36 : 0.16;
+      let intensity = Math.max(progress, tierBoost);
+      if (st.apex) intensity = 1;
+      if (isDefault || isEmpty) intensity = Math.min(intensity, 0.22);
+      st.intensity = intensity;
+
+      if (st.tick % 10 === 0) refreshModel(st);
+
+      const ctx = st.ctx;
+      if (!ctx) return;
+      const palette = paletteOf(st);
+      try {
+        if (isReducedMotion()) {
+          drawStatic(st);
+          return;
+        }
+        if (st.style === 'aurora') stepAurora(st, ctx, dt, palette);
+        else if (st.style === 'nebula') stepNebula(st, ctx, dt, palette);
+        else stepGpt(st, ctx, dt, palette);
+      } catch (err) {
+        if (!st.warned) {
+          st.warned = true;
+          console.warn('[dsh-effort-gpt-skin] particle frame failed:', err);
+        }
+        return;
+      }
+      st.raf = requestAnimationFrame((time) => frame(st, time));
+    }
+
+    function mount(readStyle, cycleStyle) {
+      if (!document.head || !document.body) return { setStyle() {}, dispose() {} };
+      let styleElement = document.getElementById(STYLE_ID);
+      if (!styleElement) {
+        styleElement = document.createElement('style');
+        styleElement.id = STYLE_ID;
+        styleElement.setAttribute('data-plugin', 'dsh-effort-gpt-skin');
+        document.head.appendChild(styleElement);
+      }
+      if (styleElement.textContent !== cssText) styleElement.textContent = cssText;
+      document.body.setAttribute(BODY_ATTR, 'on');
+      document.body.setAttribute(STYLE_ATTR, normaliseStyle(readStyle()));
+
+      const controllers = new Map();
+      let syncQueued = false;
+      let disposed = false;
+
+      const nextStyle = () => {
+        const next = normaliseStyle(cycleStyle());
+        for (const st of controllers.values()) {
+          st.sizeKey = '';
+          labelToggle(st, next);
+          if (st.popover.getAttribute('data-open') === 'true') {
+            stopAnimating(st);
+            startAnimating(st);
+          }
+        }
+        return next;
+      };
+
+      function sync() {
+        syncQueued = false;
+        if (disposed) return;
+        const styleNow = normaliseStyle(readStyle());
+        if (document.body.getAttribute(STYLE_ATTR) !== styleNow) document.body.setAttribute(STYLE_ATTR, styleNow);
+        for (const [popover, st] of controllers) {
+          if (!popover.isConnected) {
+            destroy(st);
+            controllers.delete(popover);
+          }
+        }
+        for (const popover of document.querySelectorAll('.dsh-claude-effort-popover')) {
+          let st = controllers.get(popover);
+          if (!st) {
+            st = createController(popover, readStyle, nextStyle);
+            if (!st) continue;
+            controllers.set(popover, st);
+          }
+          if (popover.getAttribute('data-open') === 'true') startAnimating(st);
+          else stopAnimating(st);
+          if (!st.observed) {
+            observer.observe(popover, { attributes: true, attributeFilter: ['data-open'] });
+            st.observed = true;
+          }
+        }
+      }
+
+      function queueSync() {
+        if (syncQueued || disposed) return;
+        syncQueued = true;
+        requestAnimationFrame(sync);
+      }
+
+      const observer = new MutationObserver((mutations) => {
+        let relevant = false;
+        for (const mutation of mutations) {
+          if (mutation.type === 'attributes') {
+            relevant = true;
+            break;
+          }
+          if (mutation.type !== 'childList') continue;
+          for (const node of mutation.addedNodes) {
+            if (node.nodeType !== 1) continue;
+            if (node.matches && (node.matches('.dsh-claude-effort-popover') || node.matches('.dsh-claude-effort'))) {
+              relevant = true;
+              break;
+            }
+            if (node.querySelector && node.querySelector('.dsh-claude-effort-popover, .dsh-claude-effort')) {
+              relevant = true;
+              break;
+            }
+          }
+          if (relevant) break;
+        }
+        if (relevant) queueSync();
+      });
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-ds-dark-theme', 'data-dsh-claude-motion'],
+      });
+
+      let motionQuery = null;
+      let schemeQuery = null;
+      const onMotionChange = () => {
+        for (const st of controllers.values()) {
+          if (st.popover.getAttribute('data-open') === 'true') {
+            stopAnimating(st);
+            startAnimating(st);
+          }
+        }
+      };
+      try {
+        motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+      } catch {
+        motionQuery = null;
+      }
+      try {
+        schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (schemeQuery.addEventListener) schemeQuery.addEventListener('change', onMotionChange);
+      } catch {
+        schemeQuery = null;
+      }
+
+      sync();
+
+      return {
+        setStyle() {
+          if (disposed) return;
+          const styleNow = normaliseStyle(readStyle());
+          if (document.body.getAttribute(STYLE_ATTR) !== styleNow) document.body.setAttribute(STYLE_ATTR, styleNow);
+          for (const st of controllers.values()) labelToggle(st, styleNow);
+        },
+        dispose() {
+          if (disposed) return;
+          disposed = true;
+          observer.disconnect();
+          if (motionQuery && motionQuery.removeEventListener) motionQuery.removeEventListener('change', onMotionChange);
+          if (schemeQuery && schemeQuery.removeEventListener) schemeQuery.removeEventListener('change', onMotionChange);
+          for (const st of controllers.values()) destroy(st);
+          controllers.clear();
+          for (const node of document.querySelectorAll('.dsh-claude-effort-popover .dg-bolt, .dsh-claude-effort-popover .dg-style-toggle, .dsh-claude-effort-popover .dg-model, .dsh-claude-effort-popover .dg-canvas')) node.remove();
+          if (styleElement && styleElement.parentNode) styleElement.parentNode.removeChild(styleElement);
+          if (document.body.getAttribute(BODY_ATTR) === 'on') document.body.removeAttribute(BODY_ATTR);
+          document.body.removeAttribute(STYLE_ATTR);
+        },
+      };
+    }
+
+    return {
+      inject: [],
+      apply(ctx, config) {
+        const ref = config && typeof config === 'object' ? config.style : undefined;
+        const readConfigured = () => {
+          try {
+            if (ref && typeof ref.get === 'function') return normaliseStyle(ref.get());
+            if (typeof ref === 'string') return normaliseStyle(ref);
+          } catch {
+            // A missing synced reference falls back to the default look.
+          }
+          return 'gpt';
+        };
+        let configured = readConfigured();
+        let override = null;
+        try {
+          const stored = window.localStorage.getItem(STYLE_STORAGE_KEY);
+          const lastConfig = window.localStorage.getItem(CONFIG_STORAGE_KEY);
+          override = VALID.includes(stored) ? stored : null;
+          if (override !== null && lastConfig !== null && lastConfig !== configured) override = null;
+          if (override === null) window.localStorage.removeItem(STYLE_STORAGE_KEY);
+          window.localStorage.setItem(CONFIG_STORAGE_KEY, configured);
+        } catch {
+          override = null;
+        }
+        const readStyle = () => normaliseStyle(override !== null ? override : configured);
+        const cycleStyle = () => {
+          const current = readStyle();
+          const next = VALID[(VALID.indexOf(current) + 1) % VALID.length];
+          override = next;
+          try { window.localStorage.setItem(STYLE_STORAGE_KEY, next); } catch { /* storage is optional */ }
+          document.body.setAttribute(STYLE_ATTR, next);
+          return next;
+        };
+        const boot = () => {
+          let cleanup = () => {};
+          const start = () => {
+            const api = mount(readStyle, cycleStyle);
+            let unsubscribe = () => {};
+            try {
+              if (ref && typeof ref.subscribe === 'function') {
+                unsubscribe = ref.subscribe(() => {
+                  configured = readConfigured();
+                  override = null;
+                  try {
+                    window.localStorage.removeItem(STYLE_STORAGE_KEY);
+                    window.localStorage.setItem(CONFIG_STORAGE_KEY, configured);
+                  } catch { /* storage is optional */ }
+                  api.setStyle();
+                });
+              }
+            } catch {
+              unsubscribe = () => {};
+            }
+            cleanup = () => {
+              try { unsubscribe(); } catch { /* already released */ }
+              api.dispose();
+            };
+          };
+          if (!document.body) {
+            const onReady = () => {
+              document.removeEventListener('DOMContentLoaded', onReady);
+              start();
+            };
+            document.addEventListener('DOMContentLoaded', onReady, { once: true });
+            return () => {
+              document.removeEventListener('DOMContentLoaded', onReady);
+              cleanup();
+            };
+          }
+          start();
+          return () => cleanup();
+        };
+        if (ctx && typeof ctx.effect === 'function') ctx.effect(boot, 'dsh-effort-gpt-skin: effort slider overlay');
+        else boot();
+      },
+    };
+  },
+});
