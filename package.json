@@ -1,9 +1,9 @@
 {
   "name": "dsh-effort-gpt-skin",
-  "version": "1.1.0",
-  "description": "GPT-style flashy reasoning-effort slider skin for Claude Code-style DSH skins. Three switchable looks (GPT, Aurora, Nebula), light/dark theme support, themed composer trigger gradient and GPT-style effort labels such as Max to Ultra.",
-  "license": "MIT",
-  "author": "DeepSeek V4.1 Flash",
+  "version": "2.0.0-beta.1",
+  "description": "DSH reasoning-effort skin with a standalone Effort entry, draft-preview and explicit confirm flow, shared per-session write safety, and three switchable looks (GPT, Aurora, Nebula). Also keeps the original gradient trigger and GPT-style effort labels when dsh-claude-style is active.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "the dsh-effort-gpt-skin authors",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ccncana/dsh-effort-gpt-skin.git"
@@ -14,7 +14,13 @@
   },
   "contributors": [
     {
-      "name": "GPT-6.3 Astra"
+      "name": "ccncana"
+    },
+    {
+      "name": "DeepSeek V4.1 Flash"
+    },
+    {
+      "name": "GPT (ChatGPT / OpenAI; formerly GPT-6.3 Astra)"
     }
   ],
   "keywords": [

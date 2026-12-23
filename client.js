@@ -1,4 +1,4 @@
-window.__DSH_EFFORT_GPT_SKIN_CSS__ = "/* dsh-effort-gpt-skin — overlay styles for the Claude-style reasoning effort popup.\n   Three looks (gpt / aurora / nebula), each with a dark and a light variant. */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover *{box-sizing:border-box;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#b9a4ff;--dg-accent-strong:#a78bfa;--dg-accent-glow:rgba(167,139,250,.60);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(147,112,255,.42);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 20px rgba(167,139,250,.85),0 0 42px rgba(124,58,237,.5);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 26px rgba(183,156,255,1),0 0 56px rgba(139,92,246,.75);\n  --dg-knob-pulse:dg-knob-pulse 1.5s ease-in-out infinite;\n  --dg-bolt-color:#c4b5fd;--dg-bolt-bg:linear-gradient(150deg,rgba(139,92,246,.30),rgba(76,29,149,.14));\n  --dg-bolt-border:rgba(167,139,250,.26);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(109,40,217,.24);\n  --dg-model-color:rgba(226,224,240,.60);--dg-value-glow:rgba(139,92,246,.50);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#3f8cff 0%,#5b7cff 28%,#7c5cff 55%,#a25cff 78%,#c06bff 100%);\n  --dg-fill-glow:0 0 12px rgba(110,104,255,.34),0 0 24px rgba(160,92,255,.16),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 2px rgba(30,20,90,.32);\n  --dg-fill-glow-apex:0 0 16px rgba(124,108,255,.55),0 0 32px rgba(176,92,255,.28),inset 0 1px 0 rgba(255,255,255,.55);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1c1b24 0%,#14131a 55%,#101017 100%);\n  --dg-card-border:rgba(255,255,255,.09);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.07);\n  --dg-track-bg:rgba(255,255,255,.075);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(59,130,246,.20) 0%,rgba(99,102,241,.22) 45%,rgba(168,85,247,.24) 100%);\n  --dg-reset-color:#8e8ca0;--dg-reset-hover:#e4e0f5;--dg-reset-bg:rgba(255,255,255,.09);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#9befff;--dg-accent-strong:#67e8f9;--dg-accent-glow:rgba(103,232,249,.62);\n  --dg-knob-ring:#f2feff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.60),0 0 16px rgba(103,232,249,.55);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 22px rgba(103,232,249,.92),0 0 44px rgba(52,211,153,.58);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 28px rgba(103,232,249,1),0 0 56px rgba(59,130,246,.72);\n  --dg-knob-pulse:dg-knob-pulse 1.3s ease-in-out infinite;\n  --dg-bolt-color:#a5f3fc;--dg-bolt-bg:linear-gradient(150deg,rgba(34,211,238,.26),rgba(8,145,178,.12));\n  --dg-bolt-border:rgba(103,232,249,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(8,145,178,.28);\n  --dg-model-color:rgba(214,240,248,.62);--dg-value-glow:rgba(34,211,238,.50);\n  --dg-sheen:rgba(214,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b82f6 26%,#8b5cf6 50%,#34d399 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 14px rgba(56,189,248,.48),0 0 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(8,47,73,.42);\n  --dg-fill-glow-apex:0 0 24px rgba(103,232,249,.80),0 0 46px rgba(52,211,153,.46),inset 0 1px 0 rgba(255,255,255,.56);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-card-bg:linear-gradient(155deg,#101c25 0%,#0d1520 55%,#0a1018 100%);\n  --dg-card-border:rgba(125,211,252,.14);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(165,243,252,.08);\n  --dg-track-bg:rgba(165,243,252,.07);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.58),inset 0 0 0 1px rgba(165,243,252,.09),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.17) 0%,rgba(59,130,246,.20) 42%,rgba(52,211,153,.17) 100%);\n  --dg-reset-color:#86aab6;--dg-reset-hover:#e0f8ff;--dg-reset-bg:rgba(125,211,252,.12);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#e4b8ff;--dg-accent-strong:#d8b4fe;--dg-accent-glow:rgba(216,180,254,.65);\n  --dg-knob-ring:#fff5ff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.58),0 0 16px rgba(232,121,249,.58);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(244,114,182,.92),0 0 46px rgba(168,85,247,.62);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 30px rgba(244,114,182,1),0 0 58px rgba(192,132,252,.8);\n  --dg-knob-pulse:dg-knob-pulse 1.4s ease-in-out infinite;\n  --dg-bolt-color:#f0abfc;--dg-bolt-bg:linear-gradient(150deg,rgba(217,70,239,.26),rgba(126,34,206,.14));\n  --dg-bolt-border:rgba(240,171,252,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(162,28,175,.30);\n  --dg-model-color:rgba(236,224,248,.62);--dg-value-glow:rgba(217,70,239,.52);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.20),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 14px rgba(192,132,252,.34),0 0 26px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1b1329 0%,#130e1f 55%,#0d0a16 100%);\n  --dg-card-border:rgba(216,180,254,.15);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.60),0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(243,232,255,.08);\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.18) 0%,rgba(236,72,153,.18) 48%,rgba(99,102,241,.20) 100%);\n  --dg-reset-color:#9d92b0;--dg-reset-hover:#fbeaff;--dg-reset-bg:rgba(240,171,252,.12);\n}\n\n/* Dark uses the same attribute DSH sets on <body>; light is the fallback. */\nbody[data-dg-effort-skin][data-ds-dark-theme] .dsh-claude-effort-popover.dsh-claude-popover-card{color-scheme:dark;}\n\n/* ===== light variants (system light, or DSH switched to light) ===== */\nbody[data-dg-effort-skin]:not([data-ds-dark-theme]) .dsh-claude-effort-popover.dsh-claude-popover-card{\n  color-scheme:light;\n  --dg-accent:#6d4df2;--dg-accent-strong:#5b3df0;--dg-accent-glow:rgba(109,77,242,.08);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(60,40,140,.22),0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(109,77,242,.12),0 0 14px rgba(124,108,255,.32);\n  --dg-knob-shadow-apex:0 3px 12px rgba(60,40,140,.28),0 0 0 1px rgba(255,255,255,.98),0 0 20px rgba(124,92,255,.62),0 0 40px rgba(160,92,255,.34);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(60,40,140,.28),0 0 0 1px #fff,0 0 26px rgba(139,92,246,.88),0 0 54px rgba(124,58,237,.48);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-bolt-color:#7c5cff;--dg-bolt-bg:linear-gradient(150deg,#efeaff,#e4dcff);\n  --dg-bolt-border:rgba(124,92,255,.24);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(109,77,242,.18);\n  --dg-model-color:rgba(28,25,44,.78);--dg-value-glow:rgba(124,92,255,.22);\n  --dg-sheen:rgba(255,255,255,.18);\n  --dg-fill-bg:linear-gradient(90deg,#4f8cff 0%,#6478ff 30%,#8b5cff 58%,#b463ff 82%,#cf7bff 100%);\n  --dg-fill-glow:0 0 10px rgba(110,104,255,.22),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(30,20,90,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(124,108,255,.42),0 0 26px rgba(176,92,255,.20),inset 0 1px 0 rgba(255,255,255,.58);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f7f5ff 58%,#f1effc 100%);\n  --dg-card-border:rgba(40,30,90,.10);\n  --dg-card-shadow:0 22px 48px rgba(40,30,90,.12),0 4px 12px rgba(40,30,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(40,30,90,.075);--dg-track-inset:inset 0 1px 3px rgba(40,30,90,.16),inset 0 0 0 1px rgba(40,30,90,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(79,140,255,.16) 0%,rgba(105,110,255,.16) 45%,rgba(168,92,255,.17) 100%);\n  --dg-reset-color:#5f5a73;--dg-reset-hover:#2a2540;--dg-reset-bg:rgba(40,30,90,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#0e7490;--dg-accent-strong:#0e7490;--dg-accent-glow:rgba(8,145,178,.08);\n  --dg-knob-shadow:0 2px 8px rgba(10,70,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(8,145,178,.14),0 0 14px rgba(34,211,238,.40);\n  --dg-knob-shadow-apex:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 20px rgba(34,211,238,.78),0 0 40px rgba(52,211,153,.42);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 26px rgba(34,211,238,.95),0 0 54px rgba(59,130,246,.55);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-bolt-color:#0e7490;--dg-bolt-bg:linear-gradient(150deg,#dffaff,#ccf5fb);\n  --dg-bolt-border:rgba(8,145,178,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(8,145,178,.16);\n  --dg-model-color:rgba(16,36,46,.80);--dg-value-glow:rgba(8,145,178,.22);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b9bf6 26%,#7c7cf8 50%,#2fd1a0 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 10px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 2px rgba(8,47,73,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(34,211,238,.36),0 0 26px rgba(52,211,153,.18),inset 0 1px 0 rgba(255,255,255,.62);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f1fbfd 58%,#ebf6fb 100%);\n  --dg-card-border:rgba(10,80,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(10,60,80,.12),0 4px 12px rgba(10,60,80,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(10,80,100,.075);--dg-track-inset:inset 0 1px 3px rgba(10,60,80,.17),inset 0 0 0 1px rgba(10,80,100,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.15) 0%,rgba(59,130,246,.15) 42%,rgba(52,211,153,.15) 100%);\n  --dg-reset-color:#4c6b78;--dg-reset-hover:#1e3a47;--dg-reset-bg:rgba(10,80,100,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#a21caf;--dg-accent-strong:#86198f;--dg-accent-glow:rgba(162,28,175,.09);\n  --dg-knob-shadow:0 2px 8px rgba(90,20,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(162,28,175,.14),0 0 14px rgba(232,121,249,.42);\n  --dg-knob-shadow-apex:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 20px rgba(236,72,153,.74),0 0 40px rgba(168,85,247,.46);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 26px rgba(236,72,153,.92),0 0 54px rgba(192,132,252,.62);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-bolt-color:#c026d3;--dg-bolt-bg:linear-gradient(150deg,#fce8ff,#f7d8fb);\n  --dg-bolt-border:rgba(192,38,211,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(162,28,175,.16);\n  --dg-model-color:rgba(38,22,52,.80);--dg-value-glow:rgba(162,28,175,.22);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 12px rgba(192,132,252,.30),0 0 22px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#fbf3ff 58%,#f5effc 100%);\n  --dg-card-border:rgba(70,30,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(60,20,90,.12),0 4px 12px rgba(60,20,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.14) 0%,rgba(236,72,153,.14) 48%,rgba(99,102,241,.15) 100%);\n  --dg-reset-color:#675577;--dg-reset-hover:#3b2448;--dg-reset-bg:rgba(70,30,100,.08);\n}\n\n/* ===== card ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  background:var(--dg-card-bg) !important;\n  border:1px solid var(--dg-card-border) !important;\n  border-radius:22px !important;\n  padding:14px 14px 13px !important;\n  min-width:min(348px,calc(100vw - 16px)) !important;\n  max-width:min(390px,calc(100vw - 16px)) !important;\n  box-shadow:var(--dg-card-shadow) !important;\n  -webkit-backdrop-filter:blur(18px) saturate(135%);\n  backdrop-filter:blur(18px) saturate(135%);\n}\n\n/* ===== structure ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-label,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ends,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ticks,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-matrix,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fx{\n  display:none !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort{\n  position:relative;\n  display:flex;\n  flex-direction:column;\n  gap:0;\n  padding:0;\n  min-width:0;\n  --dsh-claude-effort-knob-width:28px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-head{\n  position:relative;\n  display:block;\n  height:58px;\n  min-width:0;\n  padding:0 30px;\n  margin:0;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value-preview{\n  position:absolute;\n  left:0;\n  right:0;\n  top:0;\n  display:block;\n  text-align:center;\n  font-size:23px;\n  line-height:31px;\n  font-weight:650;\n  letter-spacing:.01em;\n  color:var(--dg-accent) !important;\n  text-shadow:0 0 22px var(--dg-value-glow);\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value-preview,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value-preview{\n  color:var(--dg-model-color) !important;\n  text-shadow:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model{\n  position:absolute;\n  left:0;\n  right:0;\n  top:36px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:3px;\n  min-width:0;\n  padding:0 30px;\n  font-size:12px;\n  line-height:18px;\n  font-weight:500;\n  letter-spacing:.01em;\n  color:var(--dg-model-color);\n  text-align:center;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model[hidden]{display:none !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model svg{flex:none;width:12px;height:12px;opacity:.55;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle{\n  position:absolute;\n  left:0;\n  top:1px;\n  width:30px;\n  height:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  padding:0;\n  border-radius:9px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:5;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:active{transform:scale(.94);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle svg{\n  display:block;\n  width:17px;\n  height:17px;\n  filter:drop-shadow(0 0 3px var(--dg-accent-glow));\n  transition:transform .3s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover svg{transform:rotate(18deg) scale(1.06);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]){\n  position:absolute;\n  right:0;\n  top:1px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:30px;\n  height:30px;\n  margin:0;\n  padding:0;\n  border:0 !important;\n  border-radius:50%;\n  background:transparent !important;\n  color:transparent !important;\n  font-size:0 !important;\n  line-height:0;\n  cursor:pointer;\n  transition:background-color .16s ease,transform .16s ease;\n  z-index:4;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden])::before{\n  content:\"\";\n  width:17px;\n  height:17px;\n  background-color:var(--dg-reset-color);\n  -webkit-mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  transition:background-color .16s ease,transform .35s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover{background:var(--dg-reset-bg) !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover::before{background-color:var(--dg-reset-hover);transform:rotate(-40deg);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):active{transform:scale(.92);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default[aria-pressed=\"true\"]:not([hidden])::before{background-color:var(--dg-accent-strong);}\n\n/* ===== track, fill, canvas, knob ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track{\n  position:relative;\n  height:32px;\n  margin-top:8px;\n  cursor:pointer;\n  touch-action:none;\n  border-radius:999px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track::before{\n  content:\"\";\n  position:absolute;\n  left:0;\n  right:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  background:var(--dg-track-bg) !important;\n  box-shadow:var(--dg-track-inset) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  overflow:hidden;\n  background:var(--dg-fill-bg) !important;\n  background-size:200% 100% !important;\n  box-shadow:var(--dg-fill-glow) !important;\n  animation:var(--dg-flow) !important;\n  will-change:background-position;\n  pointer-events:none;\n  z-index:1;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill{\n  opacity:1 !important;\n  background-size:220% 100% !important;\n  box-shadow:var(--dg-fill-glow-apex) !important;\n  animation:var(--dg-flow-apex) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:inherit;\n  pointer-events:none;\n  background:linear-gradient(105deg,transparent 18%,var(--dg-sheen) 42%,rgba(255,255,255,.06) 54%,transparent 74%);\n  background-size:260% 100%;\n  background-repeat:no-repeat;\n  animation:dg-sheen 1.9s linear infinite;\n  mix-blend-mode:screen;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-canvas{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  width:100%;\n  display:block;\n  border-radius:999px;\n  overflow:hidden;\n  pointer-events:none;\n  z-index:2;\n  transition:opacity .2s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dg-canvas,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dg-canvas{opacity:.25;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  position:absolute;\n  left:0;\n  top:50%;\n  width:28px !important;\n  height:28px !important;\n  margin-top:-14px !important;\n  border-radius:50% !important;\n  corner-shape:round;\n  background-color:var(--dg-knob-ring) !important;\n  box-shadow:var(--dg-knob-shadow);\n  z-index:3;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{\n  box-shadow:var(--dg-knob-shadow-apex);\n  animation:var(--dg-knob-pulse) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-knob{opacity:0;pointer-events:none;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-fill{opacity:0;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track:focus-visible{\n  outline:2px solid var(--dg-accent-strong) !important;\n  outline-offset:3px;\n  border-radius:999px;\n}\n\n@keyframes dg-flow-x{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}\n@keyframes dg-sheen{0%{background-position:220% 0;}100%{background-position:-120% 0;}}\n@keyframes dg-knob-pulse{0%,100%{box-shadow:var(--dg-knob-shadow-apex);}50%{box-shadow:var(--dg-knob-shadow-pulse);}}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n\n/* ===== themed knob skins ===== */\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #fbfaff 50%, #ede9ff 76%, #cdc2ff 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(124,92,255,.18),0 2px 6px rgba(30,20,80,.32),0 0 16px rgba(124,108,255,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #f5ffff 50%, #d2f7f0 76%, #9fe5df 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(8,145,178,.16),0 2px 6px rgba(10,60,70,.30),0 0 16px rgba(34,211,238,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:radial-gradient(circle at 50% 50%, #000000 0%, #000000 46%, #070210 58%, #180a2c 76%, #2a1145 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(236,72,153,.62),0 0 24px rgba(168,85,247,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  left:-9px;\n  right:-9px;\n  top:1px;\n  bottom:1px;\n  border-radius:50%;\n  pointer-events:none;\n  background:conic-gradient(from 205deg,rgba(255,255,255,0) 0deg,rgba(255,228,186,.92) 32deg,rgba(255,154,213,.98) 78deg,rgba(232,121,249,.96) 122deg,rgba(168,85,247,.92) 166deg,rgba(125,211,252,.8) 212deg,rgba(255,255,255,.08) 264deg,rgba(255,255,255,0) 312deg,rgba(255,255,255,0) 360deg);\n  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  transform:rotate(-14deg) scaleY(.4);\n  filter:blur(.25px) drop-shadow(0 0 3px rgba(236,72,153,.78));\n  opacity:.9;\n  z-index:-1;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  inset:4.6px;\n  border-radius:50%;\n  pointer-events:none;\n  border:1.15px solid rgba(255,236,255,.92);\n  box-shadow:0 0 5px rgba(244,114,182,.95),0 0 10px rgba(192,132,252,.65),inset 0 0 4px rgba(255,255,255,.4);\n  opacity:.9;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::before{\n  opacity:1;\n  filter:blur(.25px) drop-shadow(0 0 5px rgba(255,154,213,1));\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{\n  box-shadow:0 0 7px rgba(255,180,240,1),0 0 14px rgba(192,132,252,.8),inset 0 0 5px rgba(255,255,255,.5);\n  animation:dg-blackhole-pulse 2.6s ease-in-out infinite;\n}\n@keyframes dg-blackhole-pulse{\n  0%,100%{opacity:.82;}\n  50%{opacity:1;}\n}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n\n/* ===== composer trigger: tint the effort label with the active style ===== */\nbody[data-dg-effort-skin]{\n  --dg-trigger-ink:linear-gradient(90deg,#2563eb 0%,#4f46e5 48%,#9333ea 100%);\n  --dg-trigger-glow:rgba(109,77,242,.30);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme]{\n  --dg-trigger-ink:linear-gradient(90deg,#7cc4ff 0%,#a79bff 48%,#e0a6ff 100%);\n  --dg-trigger-glow:rgba(167,139,250,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#0e7490 0%,#2563eb 48%,#047857 100%);\n  --dg-trigger-glow:rgba(8,145,178,.26);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#67e8f9 0%,#7dd3fc 48%,#6ee7b7 100%);\n  --dg-trigger-glow:rgba(103,232,249,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#be185d 0%,#a21caf 48%,#7c3aed 100%);\n  --dg-trigger-glow:rgba(162,28,175,.26);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#f9a8d4 0%,#e879f9 48%,#b69cff 100%);\n  --dg-trigger-glow:rgba(232,121,249,.44);\n}\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  body[data-dg-effort-skin] .dsh-claude-effort-btn .dsh-claude-effort-btn-label{\n    color:transparent;\n    -webkit-text-fill-color:transparent;\n    background-image:var(--dg-trigger-ink);\n    -webkit-background-clip:text;\n    background-clip:text;\n    background-repeat:no-repeat;\n    filter:drop-shadow(0 0 6px var(--dg-trigger-glow));\n  }\n}\n";
+window.__DSH_EFFORT_GPT_SKIN_CSS__ = "/* dsh-effort-gpt-skin — overlay styles for the Claude-style reasoning effort popup.\n   Three looks (gpt / aurora / nebula), each with a dark and a light variant. */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover *{box-sizing:border-box;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#b9a4ff;--dg-accent-strong:#a78bfa;--dg-accent-glow:rgba(167,139,250,.60);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(147,112,255,.42);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 20px rgba(167,139,250,.85),0 0 42px rgba(124,58,237,.5);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 26px rgba(183,156,255,1),0 0 56px rgba(139,92,246,.75);\n  --dg-knob-pulse:dg-knob-pulse 1.5s ease-in-out infinite;\n  --dg-bolt-color:#c4b5fd;--dg-bolt-bg:linear-gradient(150deg,rgba(139,92,246,.30),rgba(76,29,149,.14));\n  --dg-bolt-border:rgba(167,139,250,.26);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(109,40,217,.24);\n  --dg-model-color:rgba(226,224,240,.60);--dg-value-glow:rgba(139,92,246,.50);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#3f8cff 0%,#5b7cff 28%,#7c5cff 55%,#a25cff 78%,#c06bff 100%);\n  --dg-fill-glow:0 0 12px rgba(110,104,255,.34),0 0 24px rgba(160,92,255,.16),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 2px rgba(30,20,90,.32);\n  --dg-fill-glow-apex:0 0 16px rgba(124,108,255,.55),0 0 32px rgba(176,92,255,.28),inset 0 1px 0 rgba(255,255,255,.55);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1c1b24 0%,#14131a 55%,#101017 100%);\n  --dg-card-border:rgba(255,255,255,.09);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.07);\n  --dg-track-bg:rgba(255,255,255,.075);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(59,130,246,.20) 0%,rgba(99,102,241,.22) 45%,rgba(168,85,247,.24) 100%);\n  --dg-reset-color:#8e8ca0;--dg-reset-hover:#e4e0f5;--dg-reset-bg:rgba(255,255,255,.09);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#9befff;--dg-accent-strong:#67e8f9;--dg-accent-glow:rgba(103,232,249,.62);\n  --dg-knob-ring:#f2feff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.60),0 0 16px rgba(103,232,249,.55);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 22px rgba(103,232,249,.92),0 0 44px rgba(52,211,153,.58);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 28px rgba(103,232,249,1),0 0 56px rgba(59,130,246,.72);\n  --dg-knob-pulse:dg-knob-pulse 1.3s ease-in-out infinite;\n  --dg-bolt-color:#a5f3fc;--dg-bolt-bg:linear-gradient(150deg,rgba(34,211,238,.26),rgba(8,145,178,.12));\n  --dg-bolt-border:rgba(103,232,249,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(8,145,178,.28);\n  --dg-model-color:rgba(214,240,248,.62);--dg-value-glow:rgba(34,211,238,.50);\n  --dg-sheen:rgba(214,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b82f6 26%,#8b5cf6 50%,#34d399 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 14px rgba(56,189,248,.48),0 0 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(8,47,73,.42);\n  --dg-fill-glow-apex:0 0 24px rgba(103,232,249,.80),0 0 46px rgba(52,211,153,.46),inset 0 1px 0 rgba(255,255,255,.56);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-card-bg:linear-gradient(155deg,#101c25 0%,#0d1520 55%,#0a1018 100%);\n  --dg-card-border:rgba(125,211,252,.14);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(165,243,252,.08);\n  --dg-track-bg:rgba(165,243,252,.07);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.58),inset 0 0 0 1px rgba(165,243,252,.09),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.17) 0%,rgba(59,130,246,.20) 42%,rgba(52,211,153,.17) 100%);\n  --dg-reset-color:#86aab6;--dg-reset-hover:#e0f8ff;--dg-reset-bg:rgba(125,211,252,.12);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#e4b8ff;--dg-accent-strong:#d8b4fe;--dg-accent-glow:rgba(216,180,254,.65);\n  --dg-knob-ring:#fff5ff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.58),0 0 16px rgba(232,121,249,.58);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(244,114,182,.92),0 0 46px rgba(168,85,247,.62);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 30px rgba(244,114,182,1),0 0 58px rgba(192,132,252,.8);\n  --dg-knob-pulse:dg-knob-pulse 1.4s ease-in-out infinite;\n  --dg-bolt-color:#f0abfc;--dg-bolt-bg:linear-gradient(150deg,rgba(217,70,239,.26),rgba(126,34,206,.14));\n  --dg-bolt-border:rgba(240,171,252,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(162,28,175,.30);\n  --dg-model-color:rgba(236,224,248,.62);--dg-value-glow:rgba(217,70,239,.52);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.20),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 14px rgba(192,132,252,.34),0 0 26px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1b1329 0%,#130e1f 55%,#0d0a16 100%);\n  --dg-card-border:rgba(216,180,254,.15);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.60),0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(243,232,255,.08);\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.18) 0%,rgba(236,72,153,.18) 48%,rgba(99,102,241,.20) 100%);\n  --dg-reset-color:#9d92b0;--dg-reset-hover:#fbeaff;--dg-reset-bg:rgba(240,171,252,.12);\n}\n\n/* Dark uses the same attribute DSH sets on <body>; light is the fallback. */\nbody[data-dg-effort-skin][data-ds-dark-theme] .dsh-claude-effort-popover.dsh-claude-popover-card{color-scheme:dark;}\n\n/* ===== light variants (system light, or DSH switched to light) ===== */\nbody[data-dg-effort-skin]:not([data-ds-dark-theme]) .dsh-claude-effort-popover.dsh-claude-popover-card{\n  color-scheme:light;\n  --dg-accent:#6d4df2;--dg-accent-strong:#5b3df0;--dg-accent-glow:rgba(109,77,242,.08);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(60,40,140,.22),0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(109,77,242,.12),0 0 14px rgba(124,108,255,.32);\n  --dg-knob-shadow-apex:0 3px 12px rgba(60,40,140,.28),0 0 0 1px rgba(255,255,255,.98),0 0 20px rgba(124,92,255,.62),0 0 40px rgba(160,92,255,.34);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(60,40,140,.28),0 0 0 1px #fff,0 0 26px rgba(139,92,246,.88),0 0 54px rgba(124,58,237,.48);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-bolt-color:#7c5cff;--dg-bolt-bg:linear-gradient(150deg,#efeaff,#e4dcff);\n  --dg-bolt-border:rgba(124,92,255,.24);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(109,77,242,.18);\n  --dg-model-color:rgba(28,25,44,.78);--dg-value-glow:rgba(124,92,255,.22);\n  --dg-sheen:rgba(255,255,255,.18);\n  --dg-fill-bg:linear-gradient(90deg,#4f8cff 0%,#6478ff 30%,#8b5cff 58%,#b463ff 82%,#cf7bff 100%);\n  --dg-fill-glow:0 0 10px rgba(110,104,255,.22),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(30,20,90,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(124,108,255,.42),0 0 26px rgba(176,92,255,.20),inset 0 1px 0 rgba(255,255,255,.58);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f7f5ff 58%,#f1effc 100%);\n  --dg-card-border:rgba(40,30,90,.10);\n  --dg-card-shadow:0 22px 48px rgba(40,30,90,.12),0 4px 12px rgba(40,30,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(40,30,90,.075);--dg-track-inset:inset 0 1px 3px rgba(40,30,90,.16),inset 0 0 0 1px rgba(40,30,90,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(79,140,255,.16) 0%,rgba(105,110,255,.16) 45%,rgba(168,92,255,.17) 100%);\n  --dg-reset-color:#5f5a73;--dg-reset-hover:#2a2540;--dg-reset-bg:rgba(40,30,90,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#0e7490;--dg-accent-strong:#0e7490;--dg-accent-glow:rgba(8,145,178,.08);\n  --dg-knob-shadow:0 2px 8px rgba(10,70,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(8,145,178,.14),0 0 14px rgba(34,211,238,.40);\n  --dg-knob-shadow-apex:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 20px rgba(34,211,238,.78),0 0 40px rgba(52,211,153,.42);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 26px rgba(34,211,238,.95),0 0 54px rgba(59,130,246,.55);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-bolt-color:#0e7490;--dg-bolt-bg:linear-gradient(150deg,#dffaff,#ccf5fb);\n  --dg-bolt-border:rgba(8,145,178,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(8,145,178,.16);\n  --dg-model-color:rgba(16,36,46,.80);--dg-value-glow:rgba(8,145,178,.22);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b9bf6 26%,#7c7cf8 50%,#2fd1a0 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 10px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 2px rgba(8,47,73,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(34,211,238,.36),0 0 26px rgba(52,211,153,.18),inset 0 1px 0 rgba(255,255,255,.62);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f1fbfd 58%,#ebf6fb 100%);\n  --dg-card-border:rgba(10,80,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(10,60,80,.12),0 4px 12px rgba(10,60,80,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(10,80,100,.075);--dg-track-inset:inset 0 1px 3px rgba(10,60,80,.17),inset 0 0 0 1px rgba(10,80,100,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.15) 0%,rgba(59,130,246,.15) 42%,rgba(52,211,153,.15) 100%);\n  --dg-reset-color:#4c6b78;--dg-reset-hover:#1e3a47;--dg-reset-bg:rgba(10,80,100,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#a21caf;--dg-accent-strong:#86198f;--dg-accent-glow:rgba(162,28,175,.09);\n  --dg-knob-shadow:0 2px 8px rgba(90,20,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(162,28,175,.14),0 0 14px rgba(232,121,249,.42);\n  --dg-knob-shadow-apex:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 20px rgba(236,72,153,.74),0 0 40px rgba(168,85,247,.46);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 26px rgba(236,72,153,.92),0 0 54px rgba(192,132,252,.62);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-bolt-color:#c026d3;--dg-bolt-bg:linear-gradient(150deg,#fce8ff,#f7d8fb);\n  --dg-bolt-border:rgba(192,38,211,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(162,28,175,.16);\n  --dg-model-color:rgba(38,22,52,.80);--dg-value-glow:rgba(162,28,175,.22);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 12px rgba(192,132,252,.30),0 0 22px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#fbf3ff 58%,#f5effc 100%);\n  --dg-card-border:rgba(70,30,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(60,20,90,.12),0 4px 12px rgba(60,20,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.14) 0%,rgba(236,72,153,.14) 48%,rgba(99,102,241,.15) 100%);\n  --dg-reset-color:#675577;--dg-reset-hover:#3b2448;--dg-reset-bg:rgba(70,30,100,.08);\n}\n\n/* ===== card ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  background:var(--dg-card-bg) !important;\n  border:1px solid var(--dg-card-border) !important;\n  border-radius:20px !important;\n  padding:11px 11px 10px !important;\n  min-width:min(332px,calc(100vw - 16px)) !important;\n  max-width:min(372px,calc(100vw - 16px)) !important;\n  box-shadow:var(--dg-card-shadow) !important;\n  -webkit-backdrop-filter:blur(18px) saturate(135%);\n  backdrop-filter:blur(18px) saturate(135%);\n}\n\n/* ===== structure ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-label,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ends,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ticks,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-matrix,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fx{\n  display:none !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort{\n  position:relative;\n  display:flex;\n  flex-direction:column;\n  gap:0;\n  padding:0;\n  min-width:0;\n  --dsh-claude-effort-knob-width:28px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-head{\n  position:relative;\n  display:block;\n  height:46px;\n  min-width:0;\n  padding:0 26px;\n  margin:0;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value-preview{\n  position:absolute;\n  left:0;\n  right:0;\n  top:0;\n  display:block;\n  text-align:center;\n  font-size:23px;\n  line-height:31px;\n  font-weight:650;\n  letter-spacing:.01em;\n  color:var(--dg-accent) !important;\n  text-shadow:0 0 22px var(--dg-value-glow);\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value-preview,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value-preview{\n  color:var(--dg-model-color) !important;\n  text-shadow:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model{\n  position:absolute;\n  left:0;\n  right:0;\n  top:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:3px;\n  min-width:0;\n  padding:0 30px;\n  font-size:12px;\n  line-height:18px;\n  font-weight:500;\n  letter-spacing:.01em;\n  color:var(--dg-model-color);\n  text-align:center;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model[hidden]{display:none !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model svg{flex:none;width:12px;height:12px;opacity:.55;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle{\n  position:absolute;\n  left:0;\n  top:1px;\n  width:30px;\n  height:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  padding:0;\n  border-radius:9px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:5;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:active{transform:scale(.94);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle svg{\n  display:block;\n  width:17px;\n  height:17px;\n  filter:drop-shadow(0 0 3px var(--dg-accent-glow));\n  transition:transform .3s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover svg{transform:rotate(18deg) scale(1.06);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]){\n  position:absolute;\n  right:0;\n  top:1px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:30px;\n  height:30px;\n  margin:0;\n  padding:0;\n  border:0 !important;\n  border-radius:50%;\n  background:transparent !important;\n  color:transparent !important;\n  font-size:0 !important;\n  line-height:0;\n  cursor:pointer;\n  transition:background-color .16s ease,transform .16s ease;\n  z-index:4;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden])::before{\n  content:\"\";\n  width:17px;\n  height:17px;\n  background-color:var(--dg-reset-color);\n  -webkit-mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  transition:background-color .16s ease,transform .35s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover{background:var(--dg-reset-bg) !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover::before{background-color:var(--dg-reset-hover);transform:rotate(-40deg);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):active{transform:scale(.92);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default[aria-pressed=\"true\"]:not([hidden])::before{background-color:var(--dg-accent-strong);}\n\n/* ===== track, fill, canvas, knob ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track{\n  position:relative;\n  height:32px;\n  margin-top:8px;\n  cursor:pointer;\n  touch-action:none;\n  border-radius:999px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track::before{\n  content:\"\";\n  position:absolute;\n  left:0;\n  right:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  background:var(--dg-track-bg) !important;\n  box-shadow:var(--dg-track-inset) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  overflow:hidden;\n  background:var(--dg-fill-bg) !important;\n  background-size:200% 100% !important;\n  box-shadow:var(--dg-fill-glow) !important;\n  animation:var(--dg-flow) !important;\n  will-change:background-position;\n  pointer-events:none;\n  z-index:1;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill{\n  opacity:1 !important;\n  background-size:220% 100% !important;\n  box-shadow:var(--dg-fill-glow-apex) !important;\n  animation:var(--dg-flow-apex) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:inherit;\n  pointer-events:none;\n  background:linear-gradient(105deg,transparent 18%,var(--dg-sheen) 42%,rgba(255,255,255,.06) 54%,transparent 74%);\n  background-size:260% 100%;\n  background-repeat:no-repeat;\n  animation:dg-sheen 1.9s linear infinite;\n  mix-blend-mode:screen;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-canvas{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  width:100%;\n  display:block;\n  border-radius:999px;\n  overflow:hidden;\n  pointer-events:none;\n  z-index:2;\n  transition:opacity .2s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dg-canvas,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dg-canvas{opacity:.25;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  position:absolute;\n  left:0;\n  top:50%;\n  width:28px !important;\n  height:28px !important;\n  margin-top:-14px !important;\n  border-radius:50% !important;\n  corner-shape:round;\n  background-color:var(--dg-knob-ring) !important;\n  box-shadow:var(--dg-knob-shadow);\n  z-index:3;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{\n  box-shadow:var(--dg-knob-shadow-apex);\n  animation:var(--dg-knob-pulse) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-knob{opacity:0;pointer-events:none;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-fill{opacity:0;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track:focus-visible{\n  outline:2px solid var(--dg-accent-strong) !important;\n  outline-offset:3px;\n  border-radius:999px;\n}\n\n@keyframes dg-flow-x{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}\n@keyframes dg-sheen{0%{background-position:220% 0;}100%{background-position:-120% 0;}}\n@keyframes dg-knob-pulse{0%,100%{box-shadow:var(--dg-knob-shadow-apex);}50%{box-shadow:var(--dg-knob-shadow-pulse);}}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n\n/* ===== themed knob skins ===== */\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #fbfaff 50%, #ede9ff 76%, #cdc2ff 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(124,92,255,.18),0 2px 6px rgba(30,20,80,.32),0 0 16px rgba(124,108,255,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #f5ffff 50%, #d2f7f0 76%, #9fe5df 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(8,145,178,.16),0 2px 6px rgba(10,60,70,.30),0 0 16px rgba(34,211,238,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:radial-gradient(circle at 50% 50%, #000000 0%, #000000 46%, #070210 58%, #180a2c 76%, #2a1145 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(236,72,153,.62),0 0 24px rgba(168,85,247,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  left:-9px;\n  right:-9px;\n  top:1px;\n  bottom:1px;\n  border-radius:50%;\n  pointer-events:none;\n  background:conic-gradient(from 205deg,rgba(255,255,255,0) 0deg,rgba(255,228,186,.92) 32deg,rgba(255,154,213,.98) 78deg,rgba(232,121,249,.96) 122deg,rgba(168,85,247,.92) 166deg,rgba(125,211,252,.8) 212deg,rgba(255,255,255,.08) 264deg,rgba(255,255,255,0) 312deg,rgba(255,255,255,0) 360deg);\n  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  transform:rotate(-14deg) scaleY(.4);\n  filter:blur(.25px) drop-shadow(0 0 3px rgba(236,72,153,.78));\n  opacity:.9;\n  z-index:-1;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  inset:4.6px;\n  border-radius:50%;\n  pointer-events:none;\n  border:1.15px solid rgba(255,236,255,.92);\n  box-shadow:0 0 5px rgba(244,114,182,.95),0 0 10px rgba(192,132,252,.65),inset 0 0 4px rgba(255,255,255,.4);\n  opacity:.9;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::before{\n  opacity:1;\n  filter:blur(.25px) drop-shadow(0 0 5px rgba(255,154,213,1));\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{\n  box-shadow:0 0 7px rgba(255,180,240,1),0 0 14px rgba(192,132,252,.8),inset 0 0 5px rgba(255,255,255,.5);\n  animation:dg-blackhole-pulse 2.6s ease-in-out infinite;\n}\n@keyframes dg-blackhole-pulse{\n  0%,100%{opacity:.82;}\n  50%{opacity:1;}\n}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n\n/* ===== composer trigger: tint the effort label with the active style ===== */\nbody[data-dg-effort-skin]{\n  --dg-trigger-ink:linear-gradient(90deg,#2563eb 0%,#4f46e5 48%,#9333ea 100%);\n  --dg-trigger-glow:rgba(109,77,242,.30);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(79,70,229,.36);\n  --dg-trigger-border-hover:rgba(79,70,229,.56);\n  --dg-trigger-ring:rgba(109,77,242,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme]{\n  --dg-trigger-ink:linear-gradient(90deg,#7cc4ff 0%,#a79bff 48%,#e0a6ff 100%);\n  --dg-trigger-glow:rgba(167,139,250,.45);\n  --dg-trigger-surface:rgba(167,139,250,.06);\n  --dg-trigger-surface-hover:rgba(167,139,250,.09);\n  --dg-trigger-border:rgba(167,139,250,.38);\n  --dg-trigger-border-hover:rgba(196,181,253,.62);\n  --dg-trigger-ring:rgba(167,139,250,.20);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#0e7490 0%,#2563eb 48%,#047857 100%);\n  --dg-trigger-glow:rgba(8,145,178,.26);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(8,145,178,.38);\n  --dg-trigger-border-hover:rgba(8,145,178,.58);\n  --dg-trigger-ring:rgba(8,145,178,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#67e8f9 0%,#7dd3fc 48%,#6ee7b7 100%);\n  --dg-trigger-glow:rgba(103,232,249,.42);\n  --dg-trigger-surface:rgba(103,232,249,.06);\n  --dg-trigger-surface-hover:rgba(103,232,249,.09);\n  --dg-trigger-border:rgba(103,232,249,.36);\n  --dg-trigger-border-hover:rgba(165,243,252,.62);\n  --dg-trigger-ring:rgba(103,232,249,.18);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#be185d 0%,#a21caf 48%,#7c3aed 100%);\n  --dg-trigger-glow:rgba(162,28,175,.26);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(162,28,175,.36);\n  --dg-trigger-border-hover:rgba(162,28,175,.56);\n  --dg-trigger-ring:rgba(162,28,175,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#f9a8d4 0%,#e879f9 48%,#b69cff 100%);\n  --dg-trigger-glow:rgba(232,121,249,.44);\n  --dg-trigger-surface:rgba(232,121,249,.06);\n  --dg-trigger-surface-hover:rgba(232,121,249,.09);\n  --dg-trigger-border:rgba(232,121,249,.36);\n  --dg-trigger-border-hover:rgba(249,168,212,.62);\n  --dg-trigger-ring:rgba(232,121,249,.18);\n}\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  body[data-dg-effort-skin] .dsh-claude-effort-btn .dsh-claude-effort-btn-label{\n    color:transparent;\n    -webkit-text-fill-color:transparent;\n    background-image:var(--dg-trigger-ink);\n    -webkit-background-clip:text;\n    background-clip:text;\n    background-repeat:no-repeat;\n    filter:drop-shadow(0 0 6px var(--dg-trigger-glow));\n  }\n}\n\n/* ===== v2 standalone effort entry: themed pill trigger (independent class names only) ===== */\nbody[data-dg-effort-skin] .dg-effort-entry-trigger{\n  display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;max-width:100%;height:28px;margin:0 4px;padding:0 9px;\n  border:1px solid var(--dg-trigger-border,rgba(127,127,140,.24));border-radius:999px;\n  background:var(--dg-trigger-surface,rgba(255,255,255,.72));\n  color:var(--dsw-alias-label-secondary,#5f5f6b);\n  font-family:inherit;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;\n  box-shadow:0 1px 2px rgba(20,20,40,.05);\n  transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger:hover{\n  background:var(--dg-trigger-surface-hover,rgba(255,255,255,.94));\n  border-color:var(--dg-trigger-border-hover,rgba(127,127,140,.36));\n  color:var(--dsw-alias-label-primary,#1f1f24);\n  box-shadow:0 0 0 3px var(--dg-trigger-ring,rgba(127,127,140,.12)),0 1px 2px rgba(20,20,40,.06);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger:focus-visible{\n  outline:2px solid var(--dg-accent-strong,currentColor);outline-offset:3px;\n}\nbody[data-dg-effort-skin] .dg-effort-entry-value{font-weight:650;color:var(--dsw-alias-label-primary,#1f1f24);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger{\n  color:var(--dsw-alias-label-secondary,#b7b7c4);\n  background:var(--dg-trigger-surface,rgba(167,139,250,.06));\n  border-color:var(--dg-trigger-border,rgba(167,139,250,.38));\n  box-shadow:0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger:hover{\n  background:var(--dg-trigger-surface-hover,rgba(167,139,250,.09));\n  border-color:var(--dg-trigger-border-hover,rgba(196,181,253,.62));\n  color:var(--dsw-alias-label-primary,#f2f2f7);\n  box-shadow:0 0 0 3px var(--dg-trigger-ring,rgba(167,139,250,.20)),0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-value{color:var(--dsw-alias-label-primary,#f2f2f7);}\n\n/* Themed gradient value: only in the normal standalone state; solid fallback for read-only, locked, long names and forced colors. */\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  @media (forced-colors: none){\n    body[data-dg-effort-skin] .dg-effort-entry-trigger:not([data-dg-effort-locked=\"true\"]):not([data-dg-effort-readonly=\"true\"]):not([data-dg-effort-long-value=\"true\"]) .dg-effort-entry-value{\n      color:transparent;-webkit-text-fill-color:transparent;\n      background-image:var(--dg-trigger-ink);\n      -webkit-background-clip:text;background-clip:text;\n      background-repeat:no-repeat;\n      filter:drop-shadow(0 0 4px var(--dg-trigger-glow));\n    }\n  }\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value{color:var(--dsw-alias-label-secondary,#5f5f6b);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value{color:var(--dsw-alias-label-secondary,#b7b7c4);}\n\n/* Visible state label in addition to color, so read-only and unsettled states are never color-only. */\nbody[data-dg-effort-skin] .dg-effort-entry-state{\n  display:inline-flex;align-items:center;flex:none;height:17px;margin-left:1px;padding:0 5px;border-radius:999px;\n  border:1px solid currentColor;color:var(--dsw-alias-label-secondary,#5f5f6b);font-size:10px;font-weight:650;line-height:1;letter-spacing:.02em;white-space:nowrap;\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-state{color:var(--dsw-alias-label-secondary,#b7b7c4);}\n\nbody[data-dg-effort-skin] .dg-effort-dialog{\n  position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:2147483000;width:min(360px,calc(100vw - 16px));max-width:calc(100vw - 16px);\n  padding:0;border:0;border-radius:0;background:transparent;color:var(--dsw-alias-label-primary,#1f1f24);box-shadow:none;\n  font-family:inherit;font-size:13px;line-height:1.5;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog *{box-sizing:border-box;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog{color:var(--dsw-alias-label-primary,#f2f2f7);}\nbody[data-dg-effort-skin] .dg-effort-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-title{font-size:13px;font-weight:650;letter-spacing:.01em;}\nbody[data-dg-effort-skin] .dg-effort-dialog-badge{\n  flex:none;padding:1px 7px;border-radius:999px;border:1px solid rgba(127,127,140,.28);\n  color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-current{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 9px;border-radius:8px;background:rgba(127,127,140,.10);}\nbody[data-dg-effort-skin] .dg-effort-dialog-caption{color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-value{font-size:13px;font-weight:650;text-align:right;overflow-wrap:anywhere;}\nbody[data-dg-effort-skin] .dg-effort-dialog-note{margin-top:5px;color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;}\nbody[data-dg-effort-skin] .dg-effort-levels{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-level{\n  padding:2px 9px;border-radius:999px;border:1px solid rgba(127,127,140,.24);background:transparent;color:var(--dsw-alias-label-secondary,#6b6b76);\n  font-family:inherit;font-size:11px;font-weight:500;line-height:1.4;white-space:nowrap;cursor:pointer;\n  transition:background-color .14s ease,border-color .14s ease,color .14s ease;\n}\nbody[data-dg-effort-skin] .dg-effort-level:hover:not(:disabled){background:rgba(127,127,140,.12);color:var(--dsw-alias-label-primary,#1f1f24);}\nbody[data-dg-effort-skin] .dg-effort-level:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7c6cff);outline-offset:1px;}\nbody[data-dg-effort-skin] .dg-effort-level:disabled{opacity:.55;cursor:not-allowed;}\nbody[data-dg-effort-skin] .dg-effort-level[data-current=\"true\"]{\n  border-color:rgba(124,108,255,.55);color:var(--dsw-alias-label-primary,#1f1f24);background:rgba(124,108,255,.10);font-weight:650;\n}\nbody[data-dg-effort-skin] .dg-effort-level[data-draft=\"true\"]{\n  border-color:#6d5df6;background:#6d5df6;color:#ffffff;font-weight:650;box-shadow:0 1px 3px rgba(76,58,180,.28);\n}\nbody[data-dg-effort-skin] .dg-effort-level[data-draft=\"true\"][data-current=\"true\"]{border-color:#6d5df6;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level{color:var(--dsw-alias-label-secondary,#b7b7c4);border-color:rgba(255,255,255,.16);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level:hover:not(:disabled){background:rgba(255,255,255,.09);color:var(--dsw-alias-label-primary,#f2f2f7);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level[data-current=\"true\"]{color:var(--dsw-alias-label-primary,#f2f2f7);background:rgba(124,108,255,.18);border-color:rgba(160,148,255,.55);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level[data-draft=\"true\"]{border-color:#8b7cff;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status{\n  margin-top:7px;padding:6px 8px;border-radius:7px;font-size:12px;line-height:1.45;overflow-wrap:anywhere;\n  border:1px solid transparent;background:rgba(127,127,140,.10);color:var(--dsw-alias-label-secondary,#5f5f6b);\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"info\"]{border-color:rgba(96,120,255,.28);background:rgba(96,120,255,.09);}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"ok\"]{border-color:rgba(22,163,74,.30);background:rgba(22,163,74,.10);color:#166534;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"warn\"]{border-color:rgba(217,119,6,.32);background:rgba(217,119,6,.10);color:#92400e;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"error\"]{border-color:rgba(220,38,38,.30);background:rgba(220,38,38,.08);color:#991b1b;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"ok\"]{color:#86efac;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"warn\"]{color:#fcd34d;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"error\"]{color:#fca5a5;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-dg-effort-hidden=\"true\"],\nbody[data-dg-effort-skin] .dg-effort-dialog-hint[data-dg-effort-hidden=\"true\"]{visibility:hidden;}\nbody[data-dg-effort-skin] .dg-effort-dialog-hint-area{margin-top:7px;min-height:1.45em;font-size:12px;line-height:1.45;}\nbody[data-dg-effort-skin] .dg-effort-dialog-hint{margin:0;color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;line-height:1.45;}\nbody[data-dg-effort-skin] .dg-effort-dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-close,\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm{\n  height:27px;padding:0 11px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2,rgba(20,20,30,.16));\n  background:transparent;color:inherit;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-close:hover{background:rgba(127,127,140,.12);}\nbody[data-dg-effort-skin] .dg-effort-dialog-close:focus-visible,\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7c6cff);outline-offset:1px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm{border-color:#6d5df6;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:hover:not(:disabled){background:#5c4be8;border-color:#5c4be8;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:disabled{opacity:.45;cursor:not-allowed;background:rgba(124,108,255,.16);border-color:rgba(124,108,255,.26);color:var(--dsw-alias-label-secondary,#6b6b76);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-close{border-color:var(--dsw-alias-border-l2,rgba(255,255,255,.2));}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-close:hover{background:rgba(255,255,255,.09);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-confirm:disabled{color:var(--dsw-alias-label-secondary,#b7b7c4);background:rgba(124,108,255,.14);border-color:rgba(160,148,255,.24);}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n  border-color:rgba(217,119,6,.46);background:rgba(217,119,6,.08);\n  box-shadow:0 1px 2px rgba(120,53,15,.06);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]:hover{\n  border-color:rgba(180,83,9,.60);background:rgba(217,119,6,.12);\n  box-shadow:0 0 0 3px rgba(217,119,6,.12),0 1px 2px rgba(120,53,15,.08);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{color:#b45309;}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:#92400e;border-color:rgba(146,64,14,.55);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n  border-color:rgba(252,211,77,.36);background:rgba(252,211,77,.10);\n  box-shadow:0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]:hover{\n  border-color:rgba(252,211,77,.60);background:rgba(252,211,77,.15);\n  box-shadow:0 0 0 3px rgba(252,211,77,.14),0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{color:#fcd34d;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:#fcd34d;border-color:rgba(252,211,77,.55);}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dg-effort-entry-trigger{transition:none;}\n}\n@media (forced-colors: active){\n  body[data-dg-effort-skin] .dg-effort-entry-trigger,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"],\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n    background:ButtonFace;border-color:ButtonText;color:ButtonText;box-shadow:none;\n  }\n  body[data-dg-effort-skin] .dg-effort-entry-trigger:hover,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger:hover{border-color:Highlight;color:ButtonText;box-shadow:none;}\n  body[data-dg-effort-skin] .dg-effort-entry-trigger .dg-effort-entry-value,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{\n    color:ButtonText;-webkit-text-fill-color:ButtonText;background-image:none;filter:none;\n  }\n  body[data-dg-effort-skin] .dg-effort-entry-state,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-state,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:ButtonText;border-color:ButtonText;}\n}\n\n/* ===== v2 standalone themed slider: GPT / Aurora / Nebula reuse the existing card variables and particle engines ===== */\nbody[data-dg-effort-skin] .dg-effort-visual{position:relative;width:min(360px,calc(100vw - 16px)) !important;max-width:calc(100vw - 16px) !important;color:var(--dsw-alias-label-primary,#1f1f24);font-family:inherit;font-size:13px;line-height:1.5;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-head{position:relative;display:block;height:46px;min-width:0;padding:0 26px;margin:0;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-visual-value{\n  position:absolute;left:0;right:0;top:0;display:block;text-align:center;font-size:23px;line-height:31px;font-weight:650;letter-spacing:.01em;\n  color:var(--dg-accent) !important;text-shadow:0 0 22px var(--dg-value-glow);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-default] .dg-effort-visual-value,\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-empty] .dg-effort-visual-value{color:var(--dg-model-color) !important;text-shadow:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-badge{\n  position:absolute;right:0;top:4px;z-index:6;padding:1px 7px;border-radius:999px;border:1px solid var(--dg-card-border,rgba(127,127,140,.28));\n  background:rgba(127,127,140,.10);color:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));font-size:9px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-track{cursor:default;touch-action:none;user-select:none;-webkit-user-select:none;height:44px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-interactive=\"true\"] .dsh-claude-effort-track{cursor:pointer;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-track{cursor:grabbing;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging]{user-select:none;-webkit-user-select:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-range{\n  position:absolute;left:0;top:50%;width:100%;height:38px;margin:-19px 0 0;padding:0;z-index:8;opacity:0;pointer-events:none;\n  -webkit-appearance:none;appearance:none;background:transparent;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-track:has(.dg-effort-range:focus-visible){outline:2px solid var(--dg-accent-strong) !important;outline-offset:3px;border-radius:999px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-ticks{position:absolute;inset:0;z-index:4;pointer-events:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick{\n  position:absolute;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;\n  background:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));opacity:.55;\n  transition:width .15s ease-out,height .15s ease-out,margin .15s ease-out,opacity .15s ease-out,background-color .15s ease-out;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick[data-active=\"true\"]{\n  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;opacity:1;background:var(--dg-accent-strong);box-shadow:0 0 8px var(--dg-value-glow);\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label{\n  position:absolute;bottom:1px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\n  color:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));font-size:9px;font-weight:600;line-height:1;letter-spacing:.02em;opacity:.74;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label[data-dg-effort-tick-label=\"first\"]{left:0;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label[data-dg-effort-tick-label=\"last\"]{right:0;text-align:right;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dense] .dg-effort-tick-label{display:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-fill{transition:width .15s ease-out;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-knob{transition:left .15s ease-out;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-knob{transition:none !important;}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick{transition:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dg-effort-tick{transition:none !important;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-visual-meta{display:block;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-current{padding:6px 9px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-status{margin-top:6px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-levels{margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-hint-area{margin-top:6px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-actions{margin-top:7px;}\n";
 window.__ModuleLoader__.load({
   id: 'dsh-effort-gpt-skin',
   factory(require) {
@@ -326,17 +326,22 @@ window.__ModuleLoader__.load({
       return '';
     }
 
-    function isReducedMotion() {
+    function isReducedMotion(doc) {
+      const owner = doc || (typeof document !== 'undefined' ? document : null);
+      const view = (owner && owner.defaultView) || (typeof window !== 'undefined' ? window : null);
       try {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+        if (view && typeof view.matchMedia === 'function' && view.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
       } catch {
         // Fall through to the theme preference below.
       }
-      return document.body.getAttribute('data-dsh-claude-motion') === 'reduced';
+      const body = (owner && owner.body) || (typeof document !== 'undefined' ? document.body : null);
+      return !!body && body.getAttribute('data-dsh-claude-motion') === 'reduced';
     }
 
-    function isDarkTheme() {
-      return document.body.hasAttribute('data-ds-dark-theme');
+    function isDarkTheme(doc) {
+      const owner = doc || (typeof document !== 'undefined' ? document : null);
+      const body = (owner && owner.body) || (typeof document !== 'undefined' ? document.body : null);
+      return !!body && body.hasAttribute('data-ds-dark-theme');
     }
 
     function createController(popover, readStyle, cycleStyle) {
@@ -475,7 +480,8 @@ window.__ModuleLoader__.load({
     function resize(st) {
       const rect = st.track.getBoundingClientRect();
       const width = Math.max(1, Math.round(rect.width));
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const view = st.doc && st.doc.defaultView;
+      const dpr = Math.min(2, (view && view.devicePixelRatio) || (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
       const key = width + '@' + dpr;
       if (key === st.sizeKey) return;
       st.sizeKey = key;
@@ -525,6 +531,10 @@ window.__ModuleLoader__.load({
     }
 
     function knobCenter(st) {
+      if (typeof st.knobResolver === 'function') {
+        const custom = st.knobResolver(st);
+        if (custom && Number.isFinite(custom.x) && Number.isFinite(custom.y)) return custom;
+      }
       let x = st.width - 14;
       if (!st.knob || !st.knob.isConnected) st.knob = st.root.querySelector('.dsh-claude-effort-knob');
       if (st.knob) {
@@ -1234,7 +1244,7 @@ window.__ModuleLoader__.load({
       st.tick += 1;
 
       const styleNow = normaliseStyle(st.readStyle());
-      const darkNow = isDarkTheme();
+      const darkNow = isDarkTheme(st.doc);
       if (styleNow !== st.style || darkNow !== st.dark) {
         if (styleNow !== st.style) st.style = styleNow;
         st.dark = darkNow;
@@ -1267,7 +1277,7 @@ window.__ModuleLoader__.load({
       if (!ctx) return;
       const palette = paletteOf(st);
       try {
-        if (isReducedMotion()) {
+        if (isReducedMotion(st.doc)) {
           drawStatic(st);
           return;
         }
@@ -1282,6 +1292,144 @@ window.__ModuleLoader__.load({
         return;
       }
       st.raf = requestAnimationFrame((time) => frame(st, time));
+    }
+
+    // Standalone dialog visual: reuses the same particle engines as the Claude popup overlay.
+    function refreshStandaloneVisualNodes(st) {
+      const resolve = st.resolveNodes;
+      if (typeof resolve !== 'function') return;
+      const next = resolve() || {};
+      if (next.host) st.host = next.host;
+      if (next.root) st.root = next.root;
+      if (next.track) st.track = next.track;
+      if (next.canvas && next.canvas !== st.canvas) {
+        st.canvas = next.canvas;
+        st.sizeKey = '';
+        try { st.ctx = typeof next.canvas.getContext === 'function' ? next.canvas.getContext('2d') : null; } catch { st.ctx = null; }
+      }
+    }
+
+    function standaloneEffortVisualFrame(st, now) {
+      st.raf = 0;
+      if (st.disposed) return;
+      refreshStandaloneVisualNodes(st);
+      if (!st.host || st.host.isConnected !== true || st.host.getAttribute('data-open') !== 'true') {
+        stopAnimating(st);
+        return;
+      }
+      const dt = st.last === 0 ? 0.016 : clamp((now - st.last) / 1000, 0.001, 0.05);
+      st.last = now;
+      st.time += dt;
+      st.tick += 1;
+      let styleNow = 'gpt';
+      try { styleNow = normaliseStyle(st.readStyle()); } catch { styleNow = 'gpt'; }
+      const darkNow = isDarkTheme(st.doc);
+      if (styleNow !== st.style || darkNow !== st.dark) {
+        st.style = styleNow;
+        st.dark = darkNow;
+        st.sizeKey = '';
+      }
+      resize(st);
+      const root = st.root;
+      st.apex = root.hasAttribute('data-apex');
+      st.dragging = root.hasAttribute('data-dragging');
+      const isDefault = root.hasAttribute('data-default');
+      const isEmpty = root.hasAttribute('data-empty');
+      const tier = root.getAttribute('data-effort-tier') || 'rest';
+      if (!st.fill || !st.fill.isConnected) st.fill = root.querySelector('.dsh-claude-effort-fill');
+      let progress = 0;
+      if (st.fill) {
+        const rawWidth = typeof st.fill.style.width === 'string' ? st.fill.style.width.trim() : '';
+        if (rawWidth.endsWith('%')) {
+          const percent = parseFloat(rawWidth);
+          if (Number.isFinite(percent)) progress = clamp(percent / 100, 0, 1);
+        } else {
+          const fillWidth = parseFloat(rawWidth);
+          const trackWidth = st.track.clientWidth || st.width;
+          if (Number.isFinite(fillWidth) && trackWidth > 0) progress = clamp(fillWidth / trackWidth, 0, 1);
+        }
+      }
+      const tierBoost = tier === 'apex' ? 1 : tier === 'surge' ? 0.85 : tier === 'pulse' ? 0.62 : tier === 'spark' ? 0.36 : 0.16;
+      let intensity = Math.max(progress, tierBoost);
+      if (st.apex) intensity = 1;
+      if (isDefault || isEmpty) intensity = Math.min(intensity, 0.22);
+      st.intensity = intensity;
+      const ctx = st.ctx;
+      if (!ctx) return;
+      const palette = paletteOf(st);
+      try {
+        if (isReducedMotion(st.doc)) {
+          drawStatic(st);
+          return;
+        }
+        if (st.style === 'aurora') stepAurora(st, ctx, dt, palette);
+        else if (st.style === 'nebula') stepNebula(st, ctx, dt, palette);
+        else stepGpt(st, ctx, dt, palette);
+      } catch (err) {
+        if (!st.warned) {
+          st.warned = true;
+          console.warn('[dsh-effort-gpt-skin] standalone particle frame failed:', err);
+        }
+        return;
+      }
+      st.raf = requestAnimationFrame((time) => standaloneEffortVisualFrame(st, time));
+    }
+
+    function createStandaloneEffortVisual(options) {
+      const opts = options || {};
+      const host = opts.host || null;
+      const root = opts.root || null;
+      const track = opts.track || null;
+      const canvas = opts.canvas || null;
+      if (!host || !root || !track || !canvas) return null;
+      const doc = root.ownerDocument || null;
+      const readStyle = typeof opts.readStyle === 'function'
+        ? opts.readStyle
+        : () => normaliseStyle(doc && doc.body ? doc.body.getAttribute(STYLE_ATTR) : 'gpt');
+      const getFraction = typeof opts.getFraction === 'function' ? opts.getFraction : () => 0;
+      let ctx = null;
+      try {
+        ctx = typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
+      } catch {
+        ctx = null;
+      }
+      let initial = 'gpt';
+      try { initial = normaliseStyle(readStyle()); } catch { initial = 'gpt'; }
+      const st = {
+        doc, host, root, track, canvas,
+        resolveNodes: typeof opts.resolveNodes === 'function' ? opts.resolveNodes : null,
+        readStyle, getFraction, ctx,
+        style: initial,
+        dark: isDarkTheme(doc),
+        raf: 0, last: 0, time: 0,
+        width: 0, height: HEIGHT, dpr: 1, sizeKey: '',
+        particles: [], meteors: [], sparks: [], rings: [], ramp: [], clouds: [], arcs: [], arcClock: 0,
+        meteorClock: 0, sparkClock: 0, ringClock: 0,
+        tick: 0, intensity: 0.2, apex: false, dragging: false,
+        fill: null, knob: null, warned: false, disposed: false,
+      };
+      st.knobResolver = (state) => {
+        let fraction = 0;
+        try { fraction = clamp(Number(getFraction()) || 0, 0, 1); } catch { fraction = 0; }
+        return { x: 14 + fraction * Math.max(0, state.width - 28), y: state.height / 2 };
+      };
+      st.start = () => {
+        if (st.disposed || st.raf) return;
+        st.last = 0;
+        st.raf = requestAnimationFrame((time) => standaloneEffortVisualFrame(st, time));
+      };
+      st.dispose = () => {
+        if (st.disposed) return;
+        st.disposed = true;
+        if (st.raf) {
+          try { cancelAnimationFrame(st.raf); } catch { /* already cancelled */ }
+          st.raf = 0;
+        }
+        if (st.ctx) {
+          try { st.ctx.clearRect(0, 0, st.width, st.height); } catch { /* context already gone */ }
+        }
+      };
+      return st;
     }
 
     function mount(readStyle, cycleStyle, effortBridge) {
@@ -1451,6 +1599,8 @@ window.__ModuleLoader__.load({
           }
         }
         for (const popover of document.querySelectorAll('.dsh-claude-effort-popover')) {
+          // The standalone dialog reuses the visual card classes but owns its own React/canvas lifecycle.
+          if (typeof popover.closest === 'function' && popover.closest('[data-dg-effort-dialog]')) continue;
           let st = controllers.get(popover);
           if (!st) {
             st = createController(popover, readStyle, nextStyle);
@@ -1545,7 +1695,10 @@ window.__ModuleLoader__.load({
           if (schemeQuery && schemeQuery.removeEventListener) schemeQuery.removeEventListener('change', onMotionChange);
           for (const st of controllers.values()) destroy(st);
           controllers.clear();
-          for (const node of document.querySelectorAll('.dsh-claude-effort-popover .dg-bolt, .dsh-claude-effort-popover .dg-style-toggle, .dsh-claude-effort-popover .dg-model, .dsh-claude-effort-popover .dg-canvas')) node.remove();
+          for (const node of document.querySelectorAll('.dsh-claude-effort-popover .dg-bolt, .dsh-claude-effort-popover .dg-style-toggle, .dsh-claude-effort-popover .dg-model, .dsh-claude-effort-popover .dg-canvas')) {
+            if (typeof node.closest === 'function' && node.closest('[data-dg-effort-dialog]')) continue;
+            node.remove();
+          }
           if (styleElement && styleElement.parentNode) styleElement.parentNode.removeChild(styleElement);
           if (document.body.getAttribute(BODY_ATTR) === 'on') document.body.removeAttribute(BODY_ATTR);
           document.body.removeAttribute(STYLE_ATTR);
@@ -1553,10 +1706,2122 @@ window.__ModuleLoader__.load({
       };
     }
 
+    // ===== v2 MVP step 1: read-only standalone effort entry + mode coordinator =====
+    const EFFORT_MODE = Object.freeze({
+      WAITING: 'WAITING',
+      CLAUDE: 'CLAUDE',
+      STANDALONE: 'STANDALONE',
+      DISPOSED: 'DISPOSED',
+    });
+    const EFFORT_STABLE_MS = 120;
+    const EFFORT_WATCH_MS = 250;
+    const EFFORT_BODY_SIGNALS = Object.freeze(['data-dsh-claude-style', 'data-dsh-claude-composer-active']);
+    const EFFORT_PART_ATTR = 'data-dsh-claude-part';
+    const EFFORT_COMPOSER_CONTROLS = 'composer-controls';
+    const EFFORT_RIGHT_SLOT_SELECTOR = '[data-slot="conversation.input.right"]';
+    const EFFORT_COMPOSER_CARD_SELECTOR = '[data-composer-card]';
+    const EFFORT_SCROLL_SELECTOR = '[data-conversation-scroll]';
+    const EFFORT_CLAUDE_BUTTON_SELECTOR = '.dsh-claude-effort-btn';
+    const EFFORT_INITIAL_SNAPSHOT = Object.freeze({ state: EFFORT_MODE.WAITING, epoch: 0 });
+    const EFFORT_INITIAL_ENTRY_STATE = Object.freeze({ state: EFFORT_MODE.WAITING, epoch: 0, sessionId: null });
+
+    function isElementNode(node) {
+      return !!node && node.nodeType === 1 && typeof node.getAttribute === 'function';
+    }
+
+    function hasClassToken(node, token) {
+      if (!isElementNode(node)) return false;
+      let raw = '';
+      try {
+        raw = node.getAttribute('class') || '';
+      } catch {
+        return false;
+      }
+      return (' ' + raw + ' ').replace(/\s+/g, ' ').indexOf(' ' + token + ' ') !== -1;
+    }
+
+    function closestMatch(node, selector) {
+      if (!node || typeof node.closest !== 'function') return null;
+      try {
+        return node.closest(selector);
+      } catch {
+        return null;
+      }
+    }
+
+    function queryAll(root, selector) {
+      if (!root || typeof root.querySelectorAll !== 'function') return [];
+      try {
+        return Array.prototype.slice.call(root.querySelectorAll(selector));
+      } catch {
+        return [];
+      }
+    }
+
+    function containsNode(root, node) {
+      if (!root || !node) return false;
+      if (root === node) return true;
+      if (typeof root.contains === 'function') {
+        try {
+          return root.contains(node);
+        } catch {
+          return false;
+        }
+      }
+      let cursor = node.parentNode || null;
+      while (cursor) {
+        if (cursor === root) return true;
+        cursor = cursor.parentNode || null;
+      }
+      return false;
+    }
+
+    function readComputedStyle(node) {
+      try {
+        const view = node.ownerDocument && node.ownerDocument.defaultView;
+        if (view && typeof view.getComputedStyle === 'function') return view.getComputedStyle(node);
+        if (typeof getComputedStyle === 'function') return getComputedStyle(node);
+      } catch {
+        // Unknown style is treated as not visible by the caller.
+      }
+      return null;
+    }
+
+    function elementBlocksHost(node) {
+      if (!node || node.isConnected !== true) return true;
+      try {
+        if (node.hasAttribute('hidden') || node.hidden === true) return true;
+        if (node.hasAttribute('inert') || node.inert === true) return true;
+        if (node.getAttribute('aria-hidden') === 'true') return true;
+      } catch {
+        return true;
+      }
+      const style = readComputedStyle(node);
+      if (!style) return true;
+      const display = style.display;
+      if (display === 'none') return true;
+      if (style.visibility === 'hidden' || style.visibility === 'collapse') return true;
+      if (style.opacity !== undefined && style.opacity !== null && style.opacity !== '' && Number(style.opacity) === 0) return true;
+      if (display !== 'contents') {
+        let rects = null;
+        try {
+          rects = typeof node.getClientRects === 'function' ? node.getClientRects() : null;
+        } catch {
+          rects = null;
+        }
+        if (!rects || rects.length === 0) return true;
+      }
+      return false;
+    }
+
+    // The composer card is the per-input-area unit Claude itself resolves its seat in.
+    // Any duplicated card or right slot under one scroll root makes attribution ambiguous.
+    function computeEffortBinding(anchor) {
+      if (!isElementNode(anchor) || anchor.isConnected !== true) return null;
+      const doc = anchor.ownerDocument || null;
+      if (!doc || !isElementNode(doc.body) || doc.body.isConnected !== true) return null;
+      if (anchor === doc.body || !containsNode(doc.body, anchor)) return null;
+      const host = closestMatch(anchor, EFFORT_RIGHT_SLOT_SELECTOR);
+      const card = closestMatch(anchor, EFFORT_COMPOSER_CARD_SELECTOR);
+      const scrollRoot = closestMatch(anchor, EFFORT_SCROLL_SELECTOR);
+      if (!isElementNode(host) || !isElementNode(card) || !isElementNode(scrollRoot)) return null;
+      if (closestMatch(host, EFFORT_COMPOSER_CARD_SELECTOR) !== card) return null;
+      if (closestMatch(card, EFFORT_SCROLL_SELECTOR) !== scrollRoot) return null;
+      if (!containsNode(card, host) || !containsNode(scrollRoot, card)) return null;
+      const cardsInScroll = queryAll(scrollRoot, EFFORT_COMPOSER_CARD_SELECTOR);
+      if (cardsInScroll.length !== 1 || cardsInScroll[0] !== card) return null;
+      const hostsInScroll = queryAll(scrollRoot, EFFORT_RIGHT_SLOT_SELECTOR);
+      if (hostsInScroll.length !== 1 || hostsInScroll[0] !== host) return null;
+      const hostsInCard = queryAll(card, EFFORT_RIGHT_SLOT_SELECTOR);
+      if (hostsInCard.length !== 1 || hostsInCard[0] !== host) return null;
+      const chain = [];
+      let cursor = anchor.parentElement || null;
+      let reachedScroll = false;
+      while (cursor) {
+        chain.push(cursor);
+        if (cursor === scrollRoot) {
+          reachedScroll = true;
+          break;
+        }
+        if (cursor === doc.body || cursor === doc.documentElement) break;
+        cursor = cursor.parentElement || null;
+      }
+      if (!reachedScroll) return null;
+      return { doc, body: doc.body, anchor, host, card, scrollRoot, chain };
+    }
+
+    function sameEffortBinding(a, b) {
+      if (!a || !b) return false;
+      if (a.doc !== b.doc || a.body !== b.body || a.host !== b.host || a.card !== b.card || a.scrollRoot !== b.scrollRoot) return false;
+      if (a.chain.length !== b.chain.length) return false;
+      for (let i = 0; i < a.chain.length; i += 1) {
+        if (a.chain[i] !== b.chain[i]) return false;
+      }
+      return true;
+    }
+
+    function hasBodyClaudeSignal(binding) {
+      const body = binding && binding.body;
+      if (!body || typeof body.hasAttribute !== 'function') return true;
+      try {
+        for (let i = 0; i < EFFORT_BODY_SIGNALS.length; i += 1) {
+          if (body.hasAttribute(EFFORT_BODY_SIGNALS[i])) return true;
+        }
+      } catch {
+        return true;
+      }
+      return false;
+    }
+
+    function chainHasComposerControls(binding) {
+      const chain = binding ? binding.chain : null;
+      if (!Array.isArray(chain) || chain.length === 0) return true;
+      for (let i = 0; i < chain.length; i += 1) {
+        const node = chain[i];
+        if (!node || typeof node.getAttribute !== 'function') return true;
+        let raw = null;
+        try {
+          raw = node.getAttribute(EFFORT_PART_ATTR);
+        } catch {
+          return true;
+        }
+        if (typeof raw !== 'string' || raw === '') continue;
+        // Claude stamps a token list; only the exact composer-controls token counts.
+        if (raw.trim().split(/\s+/).indexOf(EFFORT_COMPOSER_CONTROLS) !== -1) return true;
+      }
+      return false;
+    }
+
+    function findConfirmedClaudeEffortButton(binding) {
+      const candidates = queryAll(binding.card, EFFORT_CLAUDE_BUTTON_SELECTOR);
+      for (let i = 0; i < candidates.length; i += 1) {
+        const candidate = candidates[i];
+        if (!isElementNode(candidate) || candidate.isConnected !== true) continue;
+        const tag = typeof candidate.tagName === 'string' ? candidate.tagName.toUpperCase() : '';
+        if (tag !== 'BUTTON') continue;
+        if (!hasClassToken(candidate, 'dsh-claude-effort-btn')) continue;
+        if (!containsNode(binding.card, candidate)) continue;
+        const seat = closestMatch(candidate, '.dsh-claude-model-seat');
+        const part = candidate.parentElement || null;
+        if (!isElementNode(seat) || !containsNode(binding.card, seat)) continue;
+        if (!isElementNode(part) || !hasClassToken(part, 'dsh-claude-model-seat-effort')) continue;
+        if (!containsNode(seat, part)) continue;
+        return candidate;
+      }
+      return null;
+    }
+
+    function isEffortHostInteractive(binding) {
+      // Start above the hidden anchor: its own hidden attribute and empty box are intentional.
+      let node = binding.anchor.parentElement || null;
+      if (!node) return false;
+      let steps = 0;
+      while (node && steps < 100) {
+        if (elementBlocksHost(node)) return false;
+        if (node === binding.body) return true;
+        if (node === binding.doc.documentElement) return true;
+        node = node.parentElement || null;
+        steps += 1;
+      }
+      return false;
+    }
+
+    function classifyEffortBinding(binding) {
+      try {
+        // Priority: a confirmed original trigger wins over the earlier global signals.
+        if (findConfirmedClaudeEffortButton(binding)) return EFFORT_MODE.CLAUDE;
+        if (hasBodyClaudeSignal(binding)) return EFFORT_MODE.WAITING;
+        if (chainHasComposerControls(binding)) return EFFORT_MODE.WAITING;
+        if (!isEffortHostInteractive(binding)) return EFFORT_MODE.WAITING;
+        return 'CLEAR';
+      } catch {
+        return EFFORT_MODE.WAITING;
+      }
+    }
+
+    function createEffortModeCoordinator(options) {
+      const opts = options || {};
+      const anchor = opts.anchor || null;
+      const stableMs = typeof opts.stableMs === 'number' && opts.stableMs >= 0 ? opts.stableMs : EFFORT_STABLE_MS;
+      const watchMs = typeof opts.watchMs === 'number' && opts.watchMs > 0 ? opts.watchMs : EFFORT_WATCH_MS;
+      const onChange = typeof opts.onChange === 'function' ? opts.onChange : null;
+      let state = EFFORT_MODE.WAITING;
+      let epoch = 0;
+      let snapshot = EFFORT_INITIAL_SNAPSHOT;
+      let started = false;
+      let disposed = false;
+      let bound = null;
+      let timer = null;
+      let watchdog = null;
+      let ancestorObserver = null;
+      let localObserver = null;
+
+      function publish() {
+        snapshot = Object.freeze({ state, epoch });
+        if (!onChange) return;
+        try {
+          onChange(snapshot);
+        } catch (err) {
+          if (typeof console !== 'undefined' && typeof console.error === 'function') {
+            console.error('[dsh-effort-gpt-skin] effort mode listener failed:', err);
+          }
+        }
+      }
+
+      function cancelPending() {
+        if (timer === null) return false;
+        const pending = timer;
+        timer = null;
+        try { clearTimeout(pending.id); } catch { /* already fired */ }
+        return true;
+      }
+
+      function disconnectObservers() {
+        if (ancestorObserver) {
+          try { ancestorObserver.disconnect(); } catch { /* already disconnected */ }
+          ancestorObserver = null;
+        }
+        if (localObserver) {
+          try { localObserver.disconnect(); } catch { /* already disconnected */ }
+          localObserver = null;
+        }
+      }
+
+      function bindObservers(a) {
+        disconnectObservers();
+        bound = a;
+        if (typeof MutationObserver !== 'function') return false;
+        try {
+          const ancestor = new MutationObserver(() => { evaluate(); });
+          ancestorObserver = ancestor;
+          ancestor.observe(a.body, { attributes: true, attributeFilter: EFFORT_BODY_SIGNALS.slice(), subtree: false });
+          for (let i = 0; i < a.chain.length; i += 1) {
+            ancestor.observe(a.chain[i], {
+              attributes: true,
+              attributeFilter: [EFFORT_PART_ATTR, 'hidden', 'inert', 'aria-hidden', 'style', 'class'],
+              subtree: false,
+            });
+          }
+          const local = new MutationObserver(() => { evaluate(); });
+          localObserver = local;
+          local.observe(a.card, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'disabled', 'aria-disabled'] });
+          return true;
+        } catch {
+          disconnectObservers();
+          return false;
+        }
+      }
+
+      function settle(nextState) {
+        const hadTimer = cancelPending();
+        if (state === nextState && !hadTimer) return;
+        epoch += 1;
+        state = nextState;
+        publish();
+      }
+
+      function armConfirmation() {
+        if (timer !== null || disposed || state !== EFFORT_MODE.WAITING) return;
+        const token = epoch;
+        const record = { id: null, token };
+        timer = record;
+        try {
+          record.id = setTimeout(() => { onStableTimer(token); }, stableMs);
+        } catch {
+          if (timer === record) timer = null;
+        }
+      }
+
+      function onStableTimer(token) {
+        if (disposed || !started) return;
+        if (!timer || timer.token !== token || epoch !== token) return;
+        timer = null;
+        let binding = null;
+        try { binding = computeEffortBinding(anchor); } catch { binding = null; }
+        let verdict = EFFORT_MODE.WAITING;
+        if (binding) {
+          if (!bound || !sameEffortBinding(bound, binding)) {
+            if (!bindObservers(binding)) binding = null;
+          }
+          if (binding) verdict = classifyEffortBinding(binding);
+        } else {
+          disconnectObservers();
+          bound = null;
+        }
+        epoch += 1;
+        state = verdict === 'CLEAR' ? EFFORT_MODE.STANDALONE : verdict;
+        publish();
+      }
+
+      function evaluate() {
+        if (disposed || !started) return snapshot;
+        let binding = null;
+        try { binding = computeEffortBinding(anchor); } catch { binding = null; }
+        if (!binding) {
+          if (bound !== null || ancestorObserver !== null || localObserver !== null) {
+            disconnectObservers();
+            bound = null;
+          }
+          settle(EFFORT_MODE.WAITING);
+          return snapshot;
+        }
+        if (!bound || !sameEffortBinding(bound, binding)) {
+          if (!bindObservers(binding)) {
+            settle(EFFORT_MODE.WAITING);
+            return snapshot;
+          }
+        }
+        const verdict = classifyEffortBinding(binding);
+        if (verdict !== 'CLEAR') {
+          settle(verdict);
+          return snapshot;
+        }
+        if (state === EFFORT_MODE.STANDALONE) return snapshot;
+        if (state === EFFORT_MODE.CLAUDE) settle(EFFORT_MODE.WAITING);
+        armConfirmation();
+        return snapshot;
+      }
+
+      // Structural changes in unobserved wrappers and CSS-driven visibility have no mutation record;
+      // a low-frequency read-only recheck covers them without observing the message tree.
+      function pace() {
+        if (disposed || !started || watchdog !== null) return;
+        try {
+          watchdog = setTimeout(() => {
+            watchdog = null;
+            if (disposed || !started) return;
+            evaluate();
+            pace();
+          }, watchMs);
+        } catch {
+          watchdog = null;
+        }
+      }
+
+      function stopPace() {
+        if (watchdog === null) return;
+        const pending = watchdog;
+        watchdog = null;
+        try { clearTimeout(pending); } catch { /* already fired */ }
+      }
+
+      function start() {
+        if (started || disposed) return snapshot;
+        started = true;
+        evaluate();
+        pace();
+        return snapshot;
+      }
+
+      function dispose() {
+        if (disposed) return;
+        disposed = true;
+        started = false;
+        cancelPending();
+        stopPace();
+        disconnectObservers();
+        bound = null;
+        state = EFFORT_MODE.DISPOSED;
+        epoch += 1;
+        snapshot = Object.freeze({ state, epoch });
+      }
+
+      return {
+        start,
+        dispose,
+        evaluate,
+        getSnapshot() { return snapshot; },
+        getBinding() { return bound; },
+      };
+    }
+
+    function createDirectoryHub() {
+      let directories = null;
+      let sessions = null;
+      const listeners = new Set();
+      const emit = () => {
+        for (const listener of Array.from(listeners)) {
+          try { listener(); } catch { /* one listener must not stop the others */ }
+        }
+      };
+      return {
+        attach(scope) {
+          const owner = scope && scope.modelDirectories ? scope.modelDirectories : null;
+          const sessionOwner = scope && scope.sessions ? scope.sessions : null;
+          directories = owner;
+          sessions = sessionOwner;
+          emit();
+          let active = true;
+          return () => {
+            if (!active) return;
+            active = false;
+            if (directories === owner) directories = null;
+            if (sessions === sessionOwner) sessions = null;
+            emit();
+          };
+        },
+        hostIdentity() { return directories; },
+        directoryFor(sessionId) {
+          if (!directories || typeof sessionId !== 'string' || sessionId === '') return null;
+          try {
+            const directory = directories.directoryFor(sessionId);
+            if (directory && directory.store && typeof directory.store.subscribe === 'function' && typeof directory.store.getSnapshot === 'function') return directory;
+          } catch {
+            // Unknown or disposed session: display stays unavailable, no guessing.
+          }
+          return null;
+        },
+        // The native model seat uses this same resolver. MVP writes only for ordinary Sessions.
+        isOrdinarySession(sessionId) {
+          if (!sessions || typeof sessions.subagentAddress !== 'function' || typeof sessionId !== 'string' || sessionId === '') return false;
+          try {
+            return sessions.subagentAddress(sessionId) === undefined;
+          } catch {
+            return false;
+          }
+        },
+        subscribe(listener) {
+          if (typeof listener !== 'function') return () => {};
+          listeners.add(listener);
+          return () => { listeners.delete(listener); };
+        },
+      };
+    }
+
+    // Mirrors installed rc.4 ModelSelect.tsx: DeepSeek's own routes hide 'off' unless it is the default.
+    const EFFORT_OFF_HIDDEN_PROVIDERS = new Set(['deepseek-account', 'deepseek-official']);
+
+    function resolveEffortCatalog(state) {
+      const catalog = {
+        state: state && typeof state === 'object' ? state : null,
+        current: null,
+        model: null,
+        reasoning: null,
+        efforts: [],
+        offered: [],
+        defaultEffort: null,
+        hidesOff: false,
+      };
+      if (!catalog.state) return catalog;
+      const groups = Array.isArray(state.groups) ? state.groups : [];
+      const current = state.current && typeof state.current === 'object' ? state.current : null;
+      catalog.current = current;
+      let model = null;
+      if (current) {
+        const group = groups.find((item) => item && item.id === current.provider) || null;
+        if (group && Array.isArray(group.models)) model = group.models.find((item) => item && item.id === current.model) || null;
+      }
+      catalog.model = model;
+      const reasoning = model && model.reasoning && typeof model.reasoning === 'object' ? model.reasoning : null;
+      catalog.reasoning = reasoning;
+      if (reasoning && typeof reasoning.defaultEffort === 'string' && reasoning.defaultEffort !== '') catalog.defaultEffort = reasoning.defaultEffort;
+      const rawEfforts = reasoning && Array.isArray(reasoning.efforts) ? reasoning.efforts : [];
+      const labelMap = buildEffortLabelMap(rawEfforts);
+      catalog.efforts = rawEfforts
+        .filter((item) => item && typeof item.id === 'string' && typeof item.name === 'string' && item.name !== '')
+        .map((item) => {
+          const mapped = labelMap ? labelMap.get(item.name) : undefined;
+          return { id: item.id, name: item.name, label: mapped === undefined ? item.name : mapped };
+        });
+      const hidesOff = !!current && typeof current.provider === 'string' && EFFORT_OFF_HIDDEN_PROVIDERS.has(current.provider);
+      catalog.hidesOff = hidesOff;
+      catalog.offered = catalog.efforts.filter((item) => !hidesOff || item.id !== 'off' || item.id === catalog.defaultEffort);
+      return catalog;
+    }
+
+    // Display view of the authoritative directory snapshot; never writes to it.
+    function describeEffortForEntry(state) {
+      const view = {
+        available: false,
+        status: 'unavailable',
+        hasRaw: false,
+        raw: null,
+        currentId: null,
+        currentLabel: null,
+        currentOffered: false,
+        defaultLabel: null,
+        levels: [],
+        modelName: null,
+      };
+      if (!state || typeof state !== 'object') return view;
+      view.available = true;
+      const catalog = resolveEffortCatalog(state);
+      if (catalog.model && typeof catalog.model.name === 'string' && catalog.model.name !== '') view.modelName = catalog.model.name;
+      view.levels = catalog.offered.map((item) => ({ id: item.id, label: item.label }));
+      if (!catalog.current) {
+        view.status = state.status === 'loading' || state.status === 'idle' ? 'loading' : 'unavailable';
+        return view;
+      }
+      const raw = catalog.current.reasoningEffort;
+      if (raw === undefined || raw === null) {
+        view.status = 'default';
+        view.currentLabel = 'Default';
+        if (catalog.defaultEffort !== null) {
+          const matched = catalog.efforts.find((item) => item.id === catalog.defaultEffort);
+          if (matched) view.defaultLabel = matched.label;
+        }
+        return view;
+      }
+      view.hasRaw = true;
+      view.raw = raw;
+      // A saved value filtered out of the native list still shows its own name; it is never offered as a target.
+      const matched = catalog.efforts.find((item) => item.id === raw) || null;
+      if (matched) {
+        view.status = 'value';
+        view.currentId = matched.id;
+        view.currentLabel = matched.label;
+        view.currentOffered = catalog.offered.some((item) => item.id === matched.id);
+        return view;
+      }
+      view.status = 'unknown';
+      view.currentLabel = typeof raw === 'string' && raw !== '' ? raw : 'Unrecognized level';
+      return view;
+    }
+
+    function isEffortChainInteractive(node, binding) {
+      if (!isElementNode(node) || node.isConnected !== true) return false;
+      let cursor = node;
+      let steps = 0;
+      while (cursor && steps < 100) {
+        if (elementBlocksHost(cursor)) return false;
+        if (cursor === binding.body) return true;
+        cursor = cursor.parentElement || null;
+        steps += 1;
+      }
+      return false;
+    }
+
+    // Installed rc.4 ModelSelect.tsx: returns null when !available; otherwise renders exactly one
+    // <button type="button" aria-haspopup="menu" aria-expanded aria-busy disabled={locked}>.
+    // Its disabled attribute is therefore the native seat's own statement of removed || inert || !live.
+    function inspectNativeEffortModelTrigger(binding) {
+      const slots = queryAll(binding.card, '[data-slot="conversation.input.model"]');
+      if (slots.length !== 1) return { allowed: false, reason: 'model-slot-count' };
+      const slot = slots[0];
+      if (!isElementNode(slot) || !containsNode(binding.card, slot)) return { allowed: false, reason: 'model-slot' };
+      if (queryAll(slot, '.dsh-claude-model-seat').length > 0 || queryAll(slot, '.dsh-claude-model-btn').length > 0) {
+        return { allowed: false, reason: 'claude-seat' };
+      }
+      const buttons = queryAll(slot, 'button');
+      if (buttons.length !== 1) return { allowed: false, reason: 'native-trigger-count' };
+      const trigger = buttons[0];
+      if (!isElementNode(trigger) || trigger.isConnected !== true) return { allowed: false, reason: 'trigger-detached' };
+      if (typeof trigger.tagName !== 'string' || trigger.tagName.toUpperCase() !== 'BUTTON') return { allowed: false, reason: 'trigger-tag' };
+      try {
+        if (trigger.getAttribute('type') !== 'button') return { allowed: false, reason: 'trigger-type' };
+        if (trigger.getAttribute('aria-haspopup') !== 'menu') return { allowed: false, reason: 'trigger-haspopup' };
+        const expanded = trigger.getAttribute('aria-expanded');
+        if (expanded !== 'true' && expanded !== 'false') return { allowed: false, reason: 'trigger-expanded' };
+        if (trigger.disabled === true || trigger.hasAttribute('disabled') || trigger.getAttribute('aria-disabled') === 'true') {
+          return { allowed: false, reason: 'trigger-disabled' };
+        }
+        // aria-busy on the native trigger mirrors pending; busy is judged from the directory snapshot, not as lost UI permission.
+        // ModelSelect.tsx puts its own --dsh-model-anchor custom property on this exact trigger.
+        if (!/(?:^|;)\s*--dsh-model-anchor\s*:/.test(trigger.getAttribute('style') || '')) return { allowed: false, reason: 'trigger-not-native' };
+      } catch {
+        return { allowed: false, reason: 'trigger-unreadable' };
+      }
+      if (!isEffortChainInteractive(trigger, binding)) return { allowed: false, reason: 'trigger-invisible' };
+      return { allowed: true, reason: 'allowed' };
+    }
+
+    function evaluateEffortWriteGate(input) {
+      const i = input || {};
+      const snapshot = i.modeSnapshot && typeof i.modeSnapshot === 'object' ? i.modeSnapshot : null;
+      const targetId = typeof i.targetId === 'string' ? i.targetId : null;
+      const directoryState = i.directoryState && typeof i.directoryState === 'object' ? i.directoryState : null;
+      const catalog = resolveEffortCatalog(directoryState);
+      const rawValue = catalog.current ? catalog.current.reasoningEffort : undefined;
+      const rawKey = JSON.stringify(rawValue === undefined ? ['undefined'] : rawValue === null ? ['null'] : ['value', rawValue]);
+      const allowedIds = catalog.offered.map((item) => item.id);
+      const modeStandalone = !!snapshot && snapshot.state === EFFORT_MODE.STANDALONE;
+      const sameBinding = i.bindingValid === true && !!snapshot && snapshot.epoch === i.expectedEpoch;
+      const hostInteractive = i.hostInteractive === true;
+      const nativeModelAllowed = i.nativeModelAllowed === true;
+      const sessionSelectable = i.sessionSelectable === true;
+      const directoryReady = !!directoryState && directoryState.status === 'ready' && Array.isArray(directoryState.groups);
+      const busy = !!directoryState && (directoryState.status === 'selecting' || (directoryState.pending !== undefined && directoryState.pending !== null));
+      const routable = !!directoryState && directoryState.routable === true;
+      const currentMatchesCatalog = !!(catalog.current && catalog.model);
+      const allowedTarget = targetId !== null && targetId !== '' && allowedIds.indexOf(targetId) !== -1;
+      const targetDiffers = !!catalog.current && targetId !== null && targetId !== '' && targetId !== rawValue;
+      let reason = 'allowed';
+      if (!modeStandalone) reason = 'mode';
+      else if (!sameBinding) reason = 'binding';
+      else if (!hostInteractive) reason = 'host';
+      else if (!nativeModelAllowed) reason = 'native-model-unavailable';
+      else if (!sessionSelectable) reason = 'session';
+      else if (busy) reason = 'busy';
+      else if (!directoryReady) reason = 'directory';
+      else if (!routable) reason = 'routable';
+      else if (!currentMatchesCatalog) reason = 'catalog-mismatch';
+      else if (!allowedTarget) reason = 'target';
+      else if (!targetDiffers) reason = 'unchanged';
+      const uiAllowed = modeStandalone && sameBinding && hostInteractive && nativeModelAllowed && sessionSelectable;
+      return {
+        canWrite: reason === 'allowed',
+        uiAllowed,
+        reason,
+        targetId,
+        rawValue,
+        allowedIds,
+        modeStandalone,
+        sameBinding,
+        hostInteractive,
+        nativeModelAllowed,
+        sessionSelectable,
+        directoryReady,
+        busy,
+        routable,
+        currentMatchesCatalog,
+        allowedTarget,
+        targetDiffers,
+        context: {
+          targetId,
+          modeEpoch: snapshot ? snapshot.epoch : null,
+          provider: catalog.current ? catalog.current.provider : null,
+          model: catalog.current ? catalog.current.model : null,
+          rawKey,
+          allowedIds: allowedIds.slice(),
+        },
+      };
+    }
+
+    function sameEffortGateContext(a, b) {
+      if (!a || !b) return false;
+      if (a.targetId !== b.targetId || a.modeEpoch !== b.modeEpoch || a.provider !== b.provider || a.model !== b.model || a.rawKey !== b.rawKey) return false;
+      if (!Array.isArray(a.allowedIds) || !Array.isArray(b.allowedIds) || a.allowedIds.length !== b.allowedIds.length) return false;
+      for (let i = 0; i < a.allowedIds.length; i += 1) if (a.allowedIds[i] !== b.allowedIds[i]) return false;
+      return true;
+    }
+
+    function sameEffortGateStart(first, second) {
+      if (!first || !second || first.canWrite !== true || second.canWrite !== true) return false;
+      return sameEffortGateContext(first.context, second.context);
+    }
+
+    function readEffortWriteGate(input) {
+      const i = input || {};
+      const coordinator = i.coordinator || null;
+      const snapshot = coordinator && typeof coordinator.getSnapshot === 'function' ? coordinator.getSnapshot() : null;
+      const bound = coordinator && typeof coordinator.getBinding === 'function' ? coordinator.getBinding() : null;
+      let binding = null;
+      try { binding = computeEffortBinding(i.anchor || null); } catch { binding = null; }
+      const bindingValid = !!binding && !!bound && sameEffortBinding(bound, binding);
+      const trigger = i.trigger || null;
+      let hostInteractive = false;
+      let nativeModelAllowed = false;
+      if (bindingValid && snapshot && snapshot.state === EFFORT_MODE.STANDALONE && snapshot.epoch === i.expectedEpoch
+        && isElementNode(trigger) && trigger.isConnected === true && containsNode(binding.card, trigger) && containsNode(binding.host, trigger)) {
+        hostInteractive = isEffortChainInteractive(trigger, binding);
+        if (hostInteractive) nativeModelAllowed = inspectNativeEffortModelTrigger(binding).allowed === true;
+      }
+      let directoryState = null;
+      let sessionSelectable = false;
+      const hub = i.directoryHub || null;
+      if (hub) {
+        const directory = hub.directoryFor(i.sessionId);
+        if (directory) {
+          try { directoryState = directory.store.getSnapshot(); } catch { directoryState = null; }
+        }
+        sessionSelectable = typeof hub.isOrdinarySession === 'function' && hub.isOrdinarySession(i.sessionId) === true;
+      }
+      return evaluateEffortWriteGate({
+        modeSnapshot: snapshot,
+        expectedEpoch: i.expectedEpoch,
+        bindingValid,
+        hostInteractive,
+        nativeModelAllowed,
+        sessionSelectable,
+        directoryState,
+        targetId: i.targetId,
+      });
+    }
+
+    // ===== write path (step 3): only allowed after the step-2 gate above returns canWrite === true =====
+    const EFFORT_WRITE_WAIT_MS = 5000;
+    const EFFORT_GATE_POLL_MS = 200;
+    const EFFORT_UNCONFIRMED_TEXT = 'Result not confirmed. Please check the native model menu.';
+    const EFFORT_CONFLICT_TEXT = 'Effort changed elsewhere; the draft was discarded. This entry stays read-only, please use the native model menu.';
+    // rc.4 SessionController.selectModel raises these only from resolveAgent, before requireModel/resolveCallConfig/agent.model.select.
+    const EFFORT_SAFE_REJECTION_CODES = new Set(['session/writer-held', 'session/not-found']);
+    const EFFORT_IDLE_SNAPSHOT = Object.freeze({ phase: 'idle', requestId: 0, targetId: null, code: null, message: null, conflict: false, timedOut: false });
+
+    function isEffortWritePhaseLocked(phase) {
+      return phase === 'inflight' || phase === 'uncertain' || phase === 'blocked' || phase === 'conflict';
+    }
+
+    function sanitizeEffortMessage(value) {
+      if (typeof value !== 'string') return '';
+      return value.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240);
+    }
+
+    function classifyEffortRejection(result) {
+      try {
+        if (!result || result.ok !== false || !result.error || typeof result.error !== 'object') return null;
+        const code = typeof result.error.code === 'string' ? result.error.code : '';
+        if (!EFFORT_SAFE_REJECTION_CODES.has(code)) return null;
+        return { code, message: sanitizeEffortMessage(result.error.message) };
+      } catch {
+        return null;
+      }
+    }
+
+    function effortErrorCodeOf(value) {
+      try {
+        if (value && value.error && typeof value.error.code === 'string') return sanitizeEffortMessage(value.error.code) || null;
+        if (value && typeof value.code === 'string') return sanitizeEffortMessage(value.code) || null;
+      } catch {
+        // An exotic thrown value carries no trustworthy code.
+      }
+      return null;
+    }
+
+    function sameEffortSelection(a, b) {
+      return !!a && !!b && a.provider === b.provider && a.model === b.model && a.reasoningEffort === b.reasoningEffort;
+    }
+
+    function isDirectoryBusy(state) {
+      return !!state && (state.status === 'selecting' || (state.pending !== undefined && state.pending !== null));
+    }
+
+    function createEffortWriteController(options) {
+      const opts = options || {};
+      const directory = opts.directory || null;
+      const store = directory && directory.store ? directory.store : null;
+      const waitMs = typeof opts.waitMs === 'number' && opts.waitMs >= 0 ? opts.waitMs : EFFORT_WRITE_WAIT_MS;
+      const isBindingValid = typeof opts.isBindingValid === 'function' ? opts.isBindingValid : () => true;
+      const classifyRejection = typeof opts.classifyRejection === 'function' ? opts.classifyRejection : classifyEffortRejection;
+      const timers = opts.timers || {
+        setTimeout(fn, ms) { return setTimeout(fn, ms); },
+        clearTimeout(id) { clearTimeout(id); },
+      };
+      let disposed = false;
+      let currentRequest = null;
+      let requestSerial = 0;
+      const inherited = opts.initialSnapshot;
+      let snapshot = inherited && isEffortWritePhaseLocked(inherited.phase)
+        ? Object.freeze({
+          phase: inherited.phase,
+          requestId: typeof inherited.requestId === 'number' ? inherited.requestId : 0,
+          targetId: typeof inherited.targetId === 'string' ? inherited.targetId : null,
+          code: typeof inherited.code === 'string' ? inherited.code : null,
+          message: typeof inherited.message === 'string' ? inherited.message : null,
+          conflict: inherited.conflict === true,
+          timedOut: inherited.timedOut === true,
+        })
+        : EFFORT_IDLE_SNAPSHOT;
+      const listeners = new Set();
+
+      function publish(next) {
+        snapshot = Object.freeze(next);
+        for (const listener of Array.from(listeners)) {
+          try { listener(); } catch { /* one UI listener must not stop the lock bookkeeping */ }
+        }
+      }
+
+      function bindingStillValid() {
+        if (disposed) return false;
+        try { return isBindingValid() === true; } catch { return false; }
+      }
+
+      function readStateSafe() {
+        try { return store.getSnapshot(); } catch { return null; }
+      }
+
+      function clearRequestTimer(request) {
+        if (request.timer === null) return;
+        const id = request.timer;
+        request.timer = null;
+        try { timers.clearTimeout(id); } catch { /* already fired */ }
+      }
+
+      function detachRequest(request) {
+        clearRequestTimer(request);
+        if (typeof request.unsubscribe === 'function') {
+          const off = request.unsubscribe;
+          request.unsubscribe = null;
+          try { off(); } catch { /* already released */ }
+        }
+      }
+
+      function liveSnapshot(request, phase, message) {
+        return {
+          phase,
+          requestId: request.id,
+          targetId: request.target.reasoningEffort,
+          code: null,
+          message: message || null,
+          conflict: request.conflict === true,
+          timedOut: request.timedOut === true,
+        };
+      }
+
+      function finish(request, phase, extra) {
+        if (request.finished) return;
+        request.finished = true;
+        detachRequest(request);
+        if (currentRequest === request) currentRequest = null;
+        const e = extra || {};
+        publish({
+          phase,
+          requestId: request.id,
+          targetId: request.target.reasoningEffort,
+          code: e.code || null,
+          message: e.message || null,
+          conflict: phase === 'conflict' || request.conflict === true,
+          timedOut: request.timedOut === true,
+        });
+      }
+
+      // Sticky conflict detection: third value, null, or leaving the target after it was observed.
+      function detectConflict(request, state) {
+        const current = state ? state.current : null;
+        if (current && sameEffortSelection(current, request.target)) {
+          request.sawTarget = true;
+          return false;
+        }
+        if (request.sawTarget) return true;
+        if (!current) return true;
+        return !sameEffortSelection(current, request.base);
+      }
+
+      function onStoreChange(request) {
+        if (disposed || currentRequest !== request || request.finished || request.armed !== true) return;
+        const state = readStateSafe();
+        if (!state) return;
+        const conflict = detectConflict(request, state);
+        if (conflict && !request.conflict) {
+          request.conflict = true;
+          publish(liveSnapshot(request, 'conflict', EFFORT_CONFLICT_TEXT));
+        }
+        if (request.ack && request.conflict) {
+          finish(request, 'conflict', { message: EFFORT_CONFLICT_TEXT });
+          return;
+        }
+        if (request.ack) {
+          // pending cleared is not itself settlement: a projection may arrive after the directory looks idle.
+          const busy = isDirectoryBusy(state);
+          if (!busy && !request.conflict && bindingStillValid() && sameEffortSelection(state.current, request.target)) {
+            finish(request, 'confirmed');
+          }
+        }
+      }
+
+      function onTimeout(request) {
+        if (disposed || currentRequest !== request || request.finished) return;
+        request.timedOut = true;
+        const phase = request.conflict ? 'conflict' : 'uncertain';
+        publish(liveSnapshot(request, phase, request.conflict ? EFFORT_CONFLICT_TEXT : EFFORT_UNCONFIRMED_TEXT));
+      }
+
+      function settleUnknown(request, code) {
+        if (disposed || currentRequest !== request || request.finished) return;
+        request.settled = true;
+        if (request.conflict) finish(request, 'conflict', { code: code || null, message: EFFORT_CONFLICT_TEXT });
+        else finish(request, 'blocked', { code: code || null, message: EFFORT_UNCONFIRMED_TEXT });
+      }
+
+      function onFulfilled(request, result) {
+        if (disposed || currentRequest !== request || request.finished) return;
+        request.settled = true;
+        if (result && result.ok === true) {
+          request.ack = true;
+          const state = readStateSafe();
+          if (state && detectConflict(request, state) && !request.conflict) {
+            request.conflict = true;
+            publish(liveSnapshot(request, 'conflict', EFFORT_CONFLICT_TEXT));
+          }
+          if (request.conflict) {
+            finish(request, 'conflict', { message: EFFORT_CONFLICT_TEXT });
+            return;
+          }
+          if (state && bindingStillValid() && !isDirectoryBusy(state) && sameEffortSelection(state.current, request.target)) {
+            finish(request, 'confirmed');
+            return;
+          }
+          // ok arrived first, or pending cleared before the target projection: keep waiting for the authoritative value.
+          return;
+        }
+        let rejection = null;
+        try { rejection = classifyRejection(result); } catch { rejection = null; }
+        if (rejection && typeof rejection.code === 'string') {
+          finish(request, 'rejected', { code: rejection.code, message: sanitizeEffortMessage(rejection.message) });
+          return;
+        }
+        settleUnknown(request, effortErrorCodeOf(result));
+      }
+
+      function onRejected(request, error) {
+        settleUnknown(request, effortErrorCodeOf(error));
+      }
+
+      function submit(targetId, readGate, startContext) {
+        if (disposed) return { status: 'disposed' };
+        if (!bindingStillValid()) return { status: 'stale', snapshot };
+        if (isEffortWritePhaseLocked(snapshot.phase)) return { status: 'locked', snapshot };
+        if (typeof targetId !== 'string' || targetId === '') return { status: 'invalid' };
+        if (typeof readGate !== 'function' || !store || typeof store.subscribe !== 'function' || typeof directory.select !== 'function') {
+          return { status: 'denied', reason: 'unavailable' };
+        }
+        let first = null;
+        try { first = readGate(); } catch { first = null; }
+        if (!first || first.canWrite !== true || first.targetId !== targetId || !first.context) return { status: 'denied', gate: first || null };
+        if (startContext !== undefined && startContext !== null && !sameEffortGateContext(startContext, first.context)) {
+          return { status: 'denied', reason: 'draft-changed', gate: first };
+        }
+        const context = first.context;
+        if (typeof context.provider !== 'string' || typeof context.model !== 'string') return { status: 'denied', gate: first };
+
+        const request = {
+          id: ++requestSerial,
+          target: { provider: context.provider, model: context.model, reasoningEffort: targetId },
+          base: { provider: context.provider, model: context.model, reasoningEffort: first.rawValue },
+          armed: false,
+          ack: false,
+          settled: false,
+          finished: false,
+          sawTarget: false,
+          conflict: false,
+          timedOut: false,
+          timer: null,
+          unsubscribe: null,
+        };
+        currentRequest = request;
+        try {
+          const off = store.subscribe(() => { onStoreChange(request); });
+          request.unsubscribe = typeof off === 'function' ? off : () => {};
+        } catch {
+          currentRequest = null;
+          return { status: 'denied', reason: 'subscribe-failed' };
+        }
+        // Re-read every condition synchronously after subscribing and before invoking select; no await in between.
+        let second = null;
+        try { second = readGate(); } catch { second = null; }
+        if (!sameEffortGateStart(first, second)) {
+          detachRequest(request);
+          currentRequest = null;
+          return { status: 'denied', reason: 'changed', gate: second || null };
+        }
+        request.armed = true;
+        publish({ phase: 'inflight', requestId: request.id, targetId, code: null, message: null, conflict: false, timedOut: false });
+        let returned;
+        try {
+          returned = directory.select({ provider: request.target.provider, model: request.target.model, reasoningEffort: targetId });
+        } catch (error) {
+          settleUnknown(request, effortErrorCodeOf(error));
+          return { status: 'sent', requestId: request.id };
+        }
+        try {
+          Promise.resolve(returned).then((result) => { onFulfilled(request, result); }, (error) => { onRejected(request, error); });
+        } catch (error) {
+          settleUnknown(request, effortErrorCodeOf(error));
+          return { status: 'sent', requestId: request.id };
+        }
+        if (currentRequest === request && !request.finished && request.timer === null) {
+          try {
+            request.timer = timers.setTimeout(() => {
+              request.timer = null;
+              onTimeout(request);
+            }, waitMs);
+          } catch {
+            request.timer = null;
+          }
+        }
+        return { status: 'sent', requestId: request.id };
+      }
+
+      function dispose() {
+        if (disposed) return;
+        disposed = true;
+        if (currentRequest) detachRequest(currentRequest);
+        currentRequest = null;
+        snapshot = Object.freeze({ ...EFFORT_IDLE_SNAPSHOT });
+        listeners.clear();
+      }
+
+      return {
+        submit,
+        dispose,
+        subscribe(listener) {
+          if (typeof listener !== 'function') return () => {};
+          listeners.add(listener);
+          return () => { listeners.delete(listener); };
+        },
+        getSnapshot() { return snapshot; },
+        isDisposed() { return disposed; },
+      };
+    }
+
+    function createEffortWriteService(directoryHub, options) {
+      const opts = options || {};
+      const hosts = new Map();
+      let disposed = false;
+      function hostKey() {
+        try {
+          if (directoryHub && typeof directoryHub.hostIdentity === 'function') return directoryHub.hostIdentity() || null;
+        } catch {
+          // Fall through to the hub object as the conservative identity.
+        }
+        return directoryHub || null;
+      }
+      // A directory switch severs the old request from this entry. Without a host guarantee
+      // that the old write stopped, the lock survives until the service itself is disposed.
+      function inheritedLock(prior) {
+        if (!prior || !isEffortWritePhaseLocked(prior.phase)) return null;
+        if (prior.phase === 'inflight') {
+          return Object.freeze({ ...prior, phase: 'uncertain', message: EFFORT_UNCONFIRMED_TEXT });
+        }
+        return Object.freeze({ ...prior });
+      }
+      return {
+        controllerFor(sessionId) {
+          if (disposed || typeof sessionId !== 'string' || sessionId === '') return null;
+          let directory = null;
+          try { directory = directoryHub.directoryFor(sessionId); } catch { directory = null; }
+          if (!directory || typeof directory.select !== 'function') return null;
+          const host = hostKey();
+          if (!host) return null;
+          let sessions = hosts.get(host);
+          if (!sessions) {
+            sessions = new Map();
+            hosts.set(host, sessions);
+          }
+          const existing = sessions.get(sessionId);
+          if (existing && existing.directory === directory && existing.controller && existing.controller.isDisposed() !== true) {
+            return existing.controller;
+          }
+          let inherited = null;
+          if (existing) {
+            if (existing.lockSnapshot) inherited = existing.lockSnapshot;
+            else if (existing.controller) {
+              let prior = null;
+              try { prior = existing.controller.getSnapshot(); } catch { prior = null; }
+              inherited = inheritedLock(prior);
+            }
+            try { if (existing.controller) existing.controller.dispose(); } catch { /* already disposed */ }
+          }
+          const controller = createEffortWriteController({
+            directory,
+            initialSnapshot: inherited,
+            waitMs: opts.waitMs,
+            timers: opts.timers,
+            classifyRejection: opts.classifyRejection,
+            isBindingValid() {
+              if (disposed) return false;
+              try {
+                if (hostKey() !== host) return false;
+                return directoryHub.directoryFor(sessionId) === directory;
+              } catch {
+                return false;
+              }
+            },
+          });
+          sessions.set(sessionId, { directory, controller, lockSnapshot: inherited });
+          return controller;
+        },
+        dispose() {
+          if (disposed) return;
+          disposed = true;
+          for (const sessions of hosts.values()) {
+            for (const entry of sessions.values()) {
+              try { entry.controller.dispose(); } catch { /* already disposed */ }
+            }
+            sessions.clear();
+          }
+          hosts.clear();
+        },
+      };
+    }
+
+    function restoreEffortTriggerFocus(trigger) {
+      if (!trigger || trigger.isConnected !== true) return false;
+      try {
+        if (trigger.disabled === true || trigger.hasAttribute('disabled') || trigger.getAttribute('aria-disabled') === 'true') return false;
+      } catch {
+        return false;
+      }
+      if (typeof trigger.focus !== 'function') return false;
+      if (elementBlocksHost(trigger)) return false;
+      try {
+        trigger.focus({ preventScroll: true });
+      } catch {
+        try { trigger.focus(); } catch { return false; }
+      }
+      return true;
+    }
+
+    const EFFORT_KNOB_RADIUS = 14;
+    const EFFORT_DENSE_LEVEL_LIMIT = 5;
+
+    function effortDragFraction(track, clientX) {
+      if (!track || typeof track.getBoundingClientRect !== 'function') return null;
+      let rect = null;
+      try { rect = track.getBoundingClientRect(); } catch { return null; }
+      if (!rect) return null;
+      const width = Number(rect.width);
+      const left = Number(rect.left);
+      const x = Number(clientX);
+      if (!Number.isFinite(width) || !Number.isFinite(left) || !Number.isFinite(x) || width <= 0) return null;
+      const start = left + EFFORT_KNOB_RADIUS;
+      const end = left + width - EFFORT_KNOB_RADIUS;
+      if (!(end > start)) return null;
+      return clamp((x - start) / (end - start), 0, 1);
+    }
+
+    function effortTickLeft(index, count) {
+      if (!(count > 1)) return EFFORT_KNOB_RADIUS + 'px';
+      const fraction = index / (count - 1);
+      const percent = Math.round(fraction * 10000) / 100;
+      const offset = EFFORT_KNOB_RADIUS - (EFFORT_KNOB_RADIUS * 2) * fraction;
+      const sign = offset < 0 ? ' - ' : ' + ';
+      return 'calc(' + percent + '%' + sign + Math.abs(offset).toFixed(2) + 'px)';
+    }
+
+    function createEffortEntryComponent(R, directoryHub, writeService, styleOps) {
+      const h = R.createElement;
+      const styleControls = styleOps && typeof styleOps === 'object' ? styleOps : null;
+
+      function effortHintText(gate, draft, draftFresh, view, controllerLocked, dragging, controllerPhase) {
+        // Normal drafting, dragging and confirmed states need no explanatory footer; only actionable reasons are shown.
+        if (controllerLocked) return null;
+        if (!gate.uiAllowed) return 'Read-only. Please use the native model menu.';
+        if (controllerPhase === 'confirmed' && (draft === null || typeof draft !== 'string')) return null;
+        if (draft === null || typeof draft !== 'string') return null;
+        if (!draftFresh) return 'Draft is out of date. Choose a level again.';
+        if (gate.reason === 'allowed') {
+          if (view.status === 'default') return 'Saves an explicit value instead of using the default.';
+          return null;
+        }
+        if (gate.reason === 'busy') return 'Another model change is in progress.';
+        if (gate.reason === 'unchanged') return 'This level is already the current saved value.';
+        if (gate.reason === 'target') return 'This level is not offered by the native model menu.';
+        return 'Read-only. Please use the native model menu.';
+      }
+
+      function EffortStandaloneControl(props) {
+        const sessionId = props.sessionId;
+        const hub = props.directoryHub;
+        const coordinatorRef = props.coordinatorRef;
+        const anchorRef = props.anchorRef;
+        const expectedEpoch = props.epoch;
+        const useDocumentPortal = props.useDocumentPortal;
+        // Required hooks stay at the top level of this STANDALONE-only child.
+        const Portal = typeof useDocumentPortal === 'function' ? useDocumentPortal() : null;
+        const openState = R.useState(false);
+        const open = openState[0];
+        const setOpen = openState[1];
+        const draftState = R.useState(null);
+        const draft = draftState[0];
+        const setDraft = draftState[1];
+        const gateTickState = R.useState(0);
+        const gateTick = gateTickState[0];
+        const setGateTick = gateTickState[1];
+        const triggerRef = R.useRef(null);
+        const lastTriggerRef = R.useRef(null);
+        const dialogRef = R.useRef(null);
+        const wasOpenRef = R.useRef(false);
+        const openedWithWriteUiRef = R.useRef(false);
+        const draftStartRef = R.useRef(null);
+        const dragState = R.useState(null);
+        const dragFraction = dragState[0];
+        const setDragFraction = dragState[1];
+        const dragRef = R.useRef(null);
+        const rangeSuppressRef = R.useRef(false);
+        const rangeSuppressTimerRef = R.useRef(null);
+        const visualRef = R.useRef(null);
+        const visualFractionRef = R.useRef(0);
+        const visualHostRef = R.useRef(null);
+        const visualRootRef = R.useRef(null);
+        const visualTrackRef = R.useRef(null);
+        const visualCanvasRef = R.useRef(null);
+        const dialogPosState = R.useState(null);
+        const dialogPos = dialogPosState[0];
+        const setDialogPos = dialogPosState[1];
+        wasOpenRef.current = open;
+        void gateTick;
+
+        // First render happens before the new trigger ref is attached; revalidate once after mount so the entry state is accurate.
+        R.useLayoutEffect(() => {
+          setGateTick((value) => value + 1);
+        }, []);
+
+        const subscribeEffort = R.useCallback((listener) => {
+          if (!hub) return () => {};
+          let offStore = () => {};
+          const bindStore = () => {
+            const directory = hub.directoryFor(sessionId);
+            const store = directory ? directory.store : null;
+            if (!store) return;
+            try {
+              const off = store.subscribe(listener);
+              if (typeof off === 'function') offStore = off;
+            } catch {
+              offStore = () => {};
+            }
+          };
+          bindStore();
+          const offHub = hub.subscribe(() => {
+            try { offStore(); } catch { /* already released */ }
+            offStore = () => {};
+            bindStore();
+            try { listener(); } catch { /* the store will be re-read by its owner */ }
+          });
+          return () => {
+            try { offStore(); } catch { /* already released */ }
+            try { offHub(); } catch { /* already released */ }
+          };
+        }, [hub, sessionId]);
+        const readEffortSnapshot = R.useCallback(() => {
+          if (!hub) return null;
+          const directory = hub.directoryFor(sessionId);
+          if (!directory) return null;
+          try { return directory.store.getSnapshot(); } catch { return null; }
+        }, [hub, sessionId]);
+        const effortState = R.useSyncExternalStore(subscribeEffort, readEffortSnapshot, readEffortSnapshot);
+        const view = describeEffortForEntry(effortState);
+
+        // One controller per stable session/directory scope; it outlives closing this dialog or unmounting this Row.
+        const controller = writeService && typeof writeService.controllerFor === 'function' ? writeService.controllerFor(sessionId) : null;
+        const subscribeController = R.useCallback((listener) => (controller ? controller.subscribe(listener) : () => {}), [controller]);
+        const readControllerSnapshot = R.useCallback(() => (controller ? controller.getSnapshot() : EFFORT_IDLE_SNAPSHOT), [controller]);
+        const controllerSnapshot = R.useSyncExternalStore(subscribeController, readControllerSnapshot, readControllerSnapshot);
+        const controllerPhase = controllerSnapshot && typeof controllerSnapshot.phase === 'string' ? controllerSnapshot.phase : 'idle';
+        const controllerLocked = isEffortWritePhaseLocked(controllerPhase);
+
+        const readGateForTarget = (targetId) => readEffortWriteGate({
+          coordinator: coordinatorRef ? coordinatorRef.current : null,
+          anchor: anchorRef ? anchorRef.current : null,
+          trigger: triggerRef.current,
+          expectedEpoch,
+          sessionId,
+          directoryHub: hub,
+          targetId,
+        });
+        const liveGate = readGateForTarget(typeof draft === 'string' ? draft : null);
+        const draftSelectable = liveGate.uiAllowed === true && !controllerLocked;
+        const draftFresh = typeof draft !== 'string' || draft === ''
+          ? false
+          : !!(draftStartRef.current && sameEffortGateContext(draftStartRef.current, liveGate.context));
+        const levelCount = view.levels.length;
+        const dragging = dragFraction !== null;
+        const canConfirm = controller !== null && !controllerLocked && !dragging && typeof draft === 'string' && draft !== '' && draftFresh && liveGate.canWrite === true;
+
+        const valueText = view.currentLabel;
+        const displayText = valueText !== null ? valueText : (view.status === 'loading' ? 'Loading…' : 'Unavailable');
+        const draftIndex = typeof draft === 'string' ? view.levels.findIndex((level) => level.id === draft) : -1;
+        const currentIndex = view.currentOffered ? view.levels.findIndex((level) => level.id === view.currentId) : -1;
+        const previewIndex = dragging && levelCount > 0
+          ? Math.min(levelCount - 1, Math.max(0, Math.round(dragFraction * (levelCount - 1))))
+          : -1;
+        const displayIndex = previewIndex >= 0 ? previewIndex : (draftIndex >= 0 ? draftIndex : currentIndex);
+        const hasVisualPosition = displayIndex >= 0;
+        const visualFraction = dragging ? dragFraction : (!hasVisualPosition ? 0 : (levelCount <= 1 ? 1 : displayIndex / (levelCount - 1)));
+        visualFractionRef.current = visualFraction;
+        const rangeAvailable = levelCount >= 2 && (draftIndex >= 0 || currentIndex >= 0);
+        const rangeValue = displayIndex >= 0 ? displayIndex : 0;
+        const previewLabel = previewIndex >= 0 && view.levels[previewIndex]
+          ? view.levels[previewIndex].label
+          : (draftIndex >= 0 ? view.levels[draftIndex].label : displayText);
+        const visualApex = hasVisualPosition && levelCount > 0 && displayIndex === levelCount - 1;
+        const fillPercent = hasVisualPosition ? Math.round(visualFraction * 10000) / 100 : 0;
+        const knobLeft = hasVisualPosition ? 'calc(' + fillPercent + '% - ' + (28 * visualFraction).toFixed(2) + 'px)' : '0px';
+        const denseLevels = levelCount > EFFORT_DENSE_LEVEL_LIMIT;
+        const trackInteractive = draftSelectable && levelCount >= 2;
+        const gateContextKey = JSON.stringify(liveGate.context);
+        const readVisualStyle = () => {
+          try {
+            if (styleControls && typeof styleControls.readStyle === 'function') return normaliseStyle(styleControls.readStyle());
+          } catch { /* fall back to the body attribute */ }
+          try {
+            const doc = triggerRef.current && triggerRef.current.ownerDocument;
+            return normaliseStyle(doc && doc.body ? doc.body.getAttribute(STYLE_ATTR) : 'gpt');
+          } catch {
+            return 'gpt';
+          }
+        };
+        const visualStyleName = STYLE_NAMES[readVisualStyle()] || STYLE_NAMES.gpt;
+        const cycleVisualStyle = () => {
+          try {
+            if (styleControls && typeof styleControls.cycleStyle === 'function') {
+              styleControls.cycleStyle();
+            } else {
+              const doc = triggerRef.current && triggerRef.current.ownerDocument;
+              const body = doc && doc.body;
+              if (body) {
+                const currentStyle = normaliseStyle(body.getAttribute(STYLE_ATTR));
+                body.setAttribute(STYLE_ATTR, VALID[(VALID.indexOf(currentStyle) + 1) % VALID.length]);
+              }
+            }
+          } catch { /* a failed cycle leaves the current style untouched */ }
+          const visual = visualRef.current;
+          if (visual) {
+            visual.sizeKey = '';
+            try { visual.start(); } catch { /* the next open recreates the visual */ }
+          }
+          setGateTick((value) => value + 1);
+        };
+
+        const assignTrigger = R.useCallback((node) => {
+          triggerRef.current = node;
+          if (node) lastTriggerRef.current = node;
+        }, []);
+        const assignDialog = R.useCallback((node) => { dialogRef.current = node; }, []);
+        const assignVisualHost = R.useCallback((node) => { visualHostRef.current = node; }, []);
+        const assignVisualRoot = R.useCallback((node) => { visualRootRef.current = node; }, []);
+        const assignVisualTrack = R.useCallback((node) => { visualTrackRef.current = node; }, []);
+        const assignVisualCanvas = R.useCallback((node) => { visualCanvasRef.current = node; }, []);
+
+        const clearRangeSuppression = () => {
+          rangeSuppressRef.current = false;
+          if (rangeSuppressTimerRef.current !== null) {
+            try { clearTimeout(rangeSuppressTimerRef.current); } catch { /* already fired */ }
+            rangeSuppressTimerRef.current = null;
+          }
+        };
+        const endRangeSuppression = () => {
+          rangeSuppressRef.current = true;
+          if (rangeSuppressTimerRef.current !== null) {
+            try { clearTimeout(rangeSuppressTimerRef.current); } catch { /* already fired */ }
+            rangeSuppressTimerRef.current = null;
+          }
+          try {
+            rangeSuppressTimerRef.current = setTimeout(() => {
+              rangeSuppressTimerRef.current = null;
+              rangeSuppressRef.current = false;
+            }, 0);
+          } catch {
+            rangeSuppressRef.current = false;
+          }
+        };
+        const releaseDragCapture = (session) => {
+          if (!session || !session.captured) return;
+          session.captured = false;
+          const track = session.track;
+          if (!track || typeof track.releasePointerCapture !== 'function') return;
+          try { track.releasePointerCapture(session.pointerId); } catch { /* capture already lost */ }
+        };
+        const cancelActiveDrag = (session, options) => {
+          const opts = options || {};
+          const active = session || dragRef.current;
+          if (active) {
+            if (active.done) return;
+            active.done = true;
+            releaseDragCapture(active);
+            if (dragRef.current === active) dragRef.current = null;
+            visualFractionRef.current = active.originalFraction;
+          }
+          setDragFraction(null);
+          if (opts.suppress === true) endRangeSuppression();
+          else clearRangeSuppression();
+          if (opts.clearDraft === true) {
+            setDraft(null);
+            draftStartRef.current = null;
+          }
+          setGateTick((value) => value + 1);
+        };
+        // Keep the popover attached just above its trigger button instead of floating far away at 14% of the viewport.
+        const measureDialogPos = () => {
+          const trigger = triggerRef.current;
+          if (!trigger || typeof trigger.getBoundingClientRect !== 'function') return null;
+          const doc = trigger.ownerDocument;
+          const win = doc && doc.defaultView;
+          if (!win) return null;
+          const vw = Number(win.innerWidth);
+          const vh = Number(win.innerHeight);
+          if (!(vw > 0) || !(vh > 0)) return null;
+          const rect = trigger.getBoundingClientRect();
+          if (!rect || !(rect.width > 0) || !(rect.height > 0)) return null;
+          if (rect.top > vh || rect.bottom < 0) return null;
+          const gap = 8;
+          const margin = 8;
+          let width = Math.min(360, vw - margin * 2);
+          const dialog = dialogRef.current;
+          if (dialog && typeof dialog.getBoundingClientRect === 'function') {
+            const dialogRect = dialog.getBoundingClientRect();
+            if (dialogRect && dialogRect.width > 0) width = Math.min(dialogRect.width, vw - margin * 2);
+          }
+          const center = rect.left + rect.width / 2;
+          const maxLeft = Math.max(margin, vw - width - margin);
+          const left = Math.min(Math.max(center - width / 2, margin), maxLeft);
+          const rawBottom = vh - rect.top + gap;
+          const bottom = Math.min(Math.max(rawBottom, margin), Math.max(margin, vh - margin));
+          const maxHeight = Math.max(120, vh - bottom - margin);
+          return {
+            left: Math.round(left),
+            bottom: Math.round(bottom),
+            maxHeight: Math.round(maxHeight),
+          };
+        };
+        const closeViewState = () => {
+          const active = dragRef.current;
+          if (active) {
+            active.done = true;
+            releaseDragCapture(active);
+            dragRef.current = null;
+          }
+          clearRangeSuppression();
+          setOpen(false);
+          setDraft(null);
+          setDragFraction(null);
+          draftStartRef.current = null;
+          openedWithWriteUiRef.current = false;
+        };
+
+        R.useLayoutEffect(() => {
+          if (!open) return undefined;
+          const trigger = triggerRef.current;
+          const dialog = dialogRef.current;
+          const doc = (trigger && trigger.ownerDocument) || (dialog && dialog.ownerDocument) || null;
+          if (!doc || typeof doc.addEventListener !== 'function') return undefined;
+          const onPointerDown = (event) => {
+            const path = event && typeof event.composedPath === 'function' ? event.composedPath() : null;
+            const inside = (node) => {
+              if (!node) return false;
+              if (path && typeof path.indexOf === 'function' && path.indexOf(node) !== -1) return true;
+              if (event && event.target && typeof node.contains === 'function') {
+                try { if (node.contains(event.target)) return true; } catch { return false; }
+              }
+              return false;
+            };
+            if (inside(triggerRef.current) || inside(dialogRef.current)) return;
+            closeViewState();
+          };
+          doc.addEventListener('pointerdown', onPointerDown, true);
+          return () => {
+            try { doc.removeEventListener('pointerdown', onPointerDown, true); } catch { /* already removed */ }
+          };
+        }, [open]);
+
+        // Anchor the open popover to the trigger button's current position; re-measure on window resize and scroll.
+        R.useLayoutEffect(() => {
+          if (!open || !Portal) {
+            setDialogPos((prev) => (prev === null ? prev : null));
+            return undefined;
+          }
+          let active = true;
+          const update = () => {
+            if (!active) return;
+            let next = null;
+            try { next = measureDialogPos(); } catch { next = null; }
+            setDialogPos((prev) => {
+              if (!next && !prev) return prev;
+              if (next && prev && prev.left === next.left && prev.bottom === next.bottom && prev.maxHeight === next.maxHeight) return prev;
+              return next;
+            });
+          };
+          update();
+          const trigger = triggerRef.current;
+          const doc = trigger && trigger.ownerDocument;
+          const win = doc && doc.defaultView;
+          if (win && typeof win.addEventListener === 'function') win.addEventListener('resize', update);
+          if (doc && typeof doc.addEventListener === 'function') doc.addEventListener('scroll', update, true);
+          return () => {
+            active = false;
+            if (win && typeof win.removeEventListener === 'function') {
+              try { win.removeEventListener('resize', update); } catch { /* already removed */ }
+            }
+            if (doc && typeof doc.removeEventListener === 'function') {
+              try { doc.removeEventListener('scroll', update, true); } catch { /* already removed */ }
+            }
+          };
+        }, [open, Portal]);
+
+        // While the draft dialog is open, recompute the gate so lost UI permission closes it even without a store event.
+        R.useLayoutEffect(() => {
+          if (!open) return undefined;
+          let cancelled = false;
+          let timer = null;
+          const tick = () => {
+            if (cancelled) return;
+            timer = null;
+            setGateTick((value) => value + 1);
+            if (cancelled) return;
+            timer = setTimeout(tick, EFFORT_GATE_POLL_MS);
+          };
+          timer = setTimeout(tick, EFFORT_GATE_POLL_MS);
+          return () => {
+            cancelled = true;
+            if (timer !== null) {
+              try { clearTimeout(timer); } catch { /* already fired */ }
+              timer = null;
+            }
+          };
+        }, [open]);
+
+        // Losing UI permission closes the view only; an already-sent request keeps its shared controller lock.
+        R.useLayoutEffect(() => {
+          if (!open || !openedWithWriteUiRef.current || liveGate.uiAllowed === true) return;
+          cancelActiveDrag(null, { suppress: false, clearDraft: true });
+          setOpen(false);
+          openedWithWriteUiRef.current = false;
+        }, [open, liveGate.uiAllowed]);
+
+        R.useLayoutEffect(() => {
+          if (open && liveGate.uiAllowed === true) openedWithWriteUiRef.current = true;
+        }, [open, liveGate.uiAllowed]);
+
+        // The themed canvas lives only while the Portal content is mounted; every rAF is cancelled on close/unmount.
+        R.useLayoutEffect(() => {
+          if (!open || !Portal) return undefined;
+          const host = visualHostRef.current;
+          const root = visualRootRef.current;
+          const track = visualTrackRef.current;
+          const canvas = visualCanvasRef.current;
+          if (!host || !root || !track || !canvas) return undefined;
+          const visual = createStandaloneEffortVisual({
+            host, root, track, canvas,
+            resolveNodes: () => ({
+              host: visualHostRef.current,
+              root: visualRootRef.current,
+              track: visualTrackRef.current,
+              canvas: visualCanvasRef.current,
+            }),
+            readStyle: readVisualStyle,
+            getFraction: () => visualFractionRef.current,
+          });
+          if (!visual) return undefined;
+          visualRef.current = visual;
+          try { visual.start(); } catch { /* static CSS fill/knob still render */ }
+          return () => {
+            if (visualRef.current === visual) visualRef.current = null;
+            visual.dispose();
+          };
+        }, [open, Portal]);
+
+        // A saved model or candidate change invalidates and clears any draft or live drag.
+        R.useLayoutEffect(() => {
+          if (!open) return;
+          const active = dragRef.current;
+          if (active && !active.done) {
+            let originalContext = null;
+            try { originalContext = readGateForTarget(active.originalDraft).context; } catch { originalContext = null; }
+            if (!originalContext || !sameEffortGateContext(active.startContext, originalContext)) {
+              cancelActiveDrag(active, { suppress: true, clearDraft: true });
+              return;
+            }
+          }
+          if (typeof draft === 'string' && draft !== '' && draftStartRef.current) {
+            if (!sameEffortGateContext(draftStartRef.current, liveGate.context)) {
+              cancelActiveDrag(null, { suppress: false, clearDraft: true });
+            }
+          }
+        }, [open, gateContextKey, draft]);
+
+        R.useLayoutEffect(() => {
+          if (!open || !controllerLocked) return;
+          cancelActiveDrag(null, { suppress: false, clearDraft: true });
+        }, [open, controllerLocked]);
+
+        R.useLayoutEffect(() => {
+          if (!dragging) return undefined;
+          const track = visualTrackRef.current;
+          const doc = (track && track.ownerDocument) || null;
+          const win = doc && doc.defaultView;
+          if (!win || typeof win.addEventListener !== 'function') return undefined;
+          const onWindowBlur = () => { cancelActiveDrag(dragRef.current, { suppress: true }); };
+          win.addEventListener('blur', onWindowBlur);
+          return () => {
+            try { win.removeEventListener('blur', onWindowBlur); } catch { /* already removed */ }
+          };
+        }, [dragging]);
+
+        // Unmounting the interactive subtree (takeover, host loss, Row teardown) closes the Portal.
+        R.useLayoutEffect(() => () => {
+          const active = dragRef.current;
+          if (active) {
+            active.done = true;
+            releaseDragCapture(active);
+            dragRef.current = null;
+          }
+          clearRangeSuppression();
+          if (!wasOpenRef.current) return;
+          restoreEffortTriggerFocus(lastTriggerRef.current);
+        }, []);
+
+        const onTriggerClick = (event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+          if (open) {
+            closeViewState();
+            return;
+          }
+          // Read at click time: the trigger ref is not populated during the first render's closure.
+          openedWithWriteUiRef.current = readGateForTarget(null).uiAllowed === true;
+          clearRangeSuppression();
+          setDraft(null);
+          setDragFraction(null);
+          draftStartRef.current = null;
+          setGateTick((value) => value + 1);
+          setOpen(true);
+        };
+        const onCloseClick = (event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+          closeViewState();
+          restoreEffortTriggerFocus(lastTriggerRef.current);
+        };
+        const onPortalKeyDownCapture = (event) => {
+          if (!event || event.key !== 'Escape' || event.isComposing) return;
+          if (typeof event.preventDefault === 'function') event.preventDefault();
+          if (typeof event.stopPropagation === 'function') event.stopPropagation();
+          closeViewState();
+          restoreEffortTriggerFocus(lastTriggerRef.current);
+        };
+        const chooseDraft = (levelId) => {
+          if (!draftSelectable || typeof levelId !== 'string' || levelId === '') return;
+          // Capture the draft's starting baseline: session/connection epoch, provider, model, raw effort, ordered offers and target.
+          draftStartRef.current = readGateForTarget(levelId).context;
+          openedWithWriteUiRef.current = true;
+          setDraft(levelId);
+          setGateTick((value) => value + 1);
+        };
+        const onLevelClick = (levelId, event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          chooseDraft(levelId);
+        };
+        // Native range input/change (keyboard and assistive technology) directly updates the draft.
+        const onRangeDraft = (event) => {
+          if (dragRef.current || rangeSuppressRef.current) return;
+          let index = NaN;
+          try { index = Number(event && event.target ? event.target.value : NaN); } catch { index = NaN; }
+          if (!Number.isInteger(index) || index < 0 || index >= view.levels.length) return;
+          chooseDraft(view.levels[index].id);
+        };
+        const onTrackPointerDown = (event) => {
+          if (!draftSelectable || dragRef.current || view.levels.length < 2) return;
+          if (!event || event.isPrimary === false) return;
+          if (event.button !== undefined && event.button !== 0) return;
+          const pointerId = event.pointerId;
+          const track = visualTrackRef.current;
+          if (!track || typeof pointerId !== 'number' || !Number.isFinite(pointerId)) return;
+          const fraction = effortDragFraction(track, event.clientX);
+          if (fraction === null) return;
+          const startGate = readGateForTarget(typeof draft === 'string' ? draft : null);
+          if (startGate.uiAllowed !== true || controllerLocked) return;
+          if (typeof event.preventDefault === 'function') event.preventDefault();
+          clearRangeSuppression();
+          rangeSuppressRef.current = true;
+          const session = {
+            pointerId, track,
+            originalDraft: draft,
+            originalBaseline: draftStartRef.current,
+            startContext: startGate.context,
+            orderedIds: view.levels.map((level) => level.id),
+            originalFraction: visualFractionRef.current,
+            captured: false,
+            done: false,
+          };
+          try {
+            if (typeof track.setPointerCapture === 'function') {
+              track.setPointerCapture(pointerId);
+              session.captured = true;
+            }
+          } catch {
+            rangeSuppressRef.current = false;
+            return;
+          }
+          dragRef.current = session;
+          visualFractionRef.current = fraction;
+          setDragFraction(fraction);
+        };
+        const onTrackPointerMove = (event) => {
+          const active = dragRef.current;
+          if (!active || active.done || !event || event.pointerId !== active.pointerId) return;
+          const fraction = effortDragFraction(active.track, event.clientX);
+          if (fraction === null) {
+            cancelActiveDrag(active, { suppress: true });
+            return;
+          }
+          if (typeof event.preventDefault === 'function') event.preventDefault();
+          visualFractionRef.current = fraction;
+          setDragFraction(fraction);
+        };
+        const onTrackPointerUp = (event) => {
+          const active = dragRef.current;
+          if (!active || active.done || !event || event.pointerId !== active.pointerId) return;
+          if (typeof event.preventDefault === 'function') event.preventDefault();
+          const fraction = effortDragFraction(active.track, event.clientX);
+          if (fraction === null) {
+            cancelActiveDrag(active, { suppress: true });
+            return;
+          }
+          active.done = true;
+          releaseDragCapture(active);
+          dragRef.current = null;
+          setDragFraction(null);
+          endRangeSuppression();
+          const index = active.orderedIds.length > 1 ? Math.round(fraction * (active.orderedIds.length - 1)) : -1;
+          const targetId = index >= 0 ? active.orderedIds[index] : null;
+          let valid = false;
+          if (targetId !== null) {
+            const startNow = readGateForTarget(typeof active.originalDraft === 'string' ? active.originalDraft : null);
+            const targetGate = readGateForTarget(targetId);
+            const expectedTargetContext = { ...active.startContext, targetId };
+            const phaseNow = controller ? controller.getSnapshot().phase : 'idle';
+            valid = !!active.startContext
+              && sameEffortGateContext(active.startContext, startNow.context)
+              && targetGate.uiAllowed === true
+              && !isEffortWritePhaseLocked(phaseNow)
+              && sameEffortGateContext(expectedTargetContext, targetGate.context);
+          }
+          if (valid) {
+            visualFractionRef.current = index / (active.orderedIds.length - 1);
+            chooseDraft(targetId);
+          } else {
+            visualFractionRef.current = active.originalFraction;
+            setGateTick((value) => value + 1);
+          }
+        };
+        const onTrackPointerCancel = (event) => {
+          const active = dragRef.current;
+          if (!active || active.done || !event || event.pointerId !== active.pointerId) return;
+          if (typeof event.preventDefault === 'function') event.preventDefault();
+          cancelActiveDrag(active, { suppress: true });
+        };
+        const onTrackLostPointerCapture = (event) => {
+          const active = dragRef.current;
+          if (!active || active.done || !event || event.pointerId !== active.pointerId) return;
+          cancelActiveDrag(active, { suppress: true });
+        };
+        const onTrackClick = (event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+        };
+        const onStyleToggleClick = (event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+          cycleVisualStyle();
+        };
+        // The Confirm button's onClick is the only place that hands a choice to the shared controller.
+        const onConfirmClick = (event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+          if (dragRef.current || !controller || !canConfirm || !draftFresh || liveGate.canWrite !== true) return;
+          if (typeof draft !== 'string' || draft === '') return;
+          const baseline = draftStartRef.current;
+          if (!baseline) return;
+          const result = controller.submit(draft, () => readGateForTarget(draft), baseline);
+          if (result && result.status === 'sent') {
+            clearRangeSuppression();
+            setDraft(null);
+            setDragFraction(null);
+            draftStartRef.current = null;
+          }
+          setGateTick((value) => value + 1);
+        };
+
+        // Surface read-only and unsettled states as visible text, never by color alone.
+        const triggerReadOnly = liveGate.uiAllowed !== true;
+        let triggerStateKey = null;
+        let triggerStateText = '';
+        let triggerStateHint = '';
+        if (controllerLocked) {
+          if (controllerPhase === 'conflict') {
+            triggerStateKey = 'conflict';
+            triggerStateText = 'Conflict';
+            triggerStateHint = 'Effort changed elsewhere; check the native model menu.';
+          } else if (controllerPhase === 'uncertain' || controllerPhase === 'blocked') {
+            triggerStateKey = 'unconfirmed';
+            triggerStateText = 'Unconfirmed';
+            triggerStateHint = 'Result not confirmed; check the native model menu.';
+          } else {
+            triggerStateKey = 'applying';
+            triggerStateText = 'Applying…';
+            triggerStateHint = 'Applying effort change.';
+          }
+        } else if (triggerReadOnly) {
+          triggerStateKey = 'read-only';
+          triggerStateText = 'Read-only';
+          triggerStateHint = 'Read-only preview.';
+        }
+        const triggerLongValue = displayText.length > 18;
+
+        const trigger = h('button', {
+          ref: assignTrigger,
+          type: 'button',
+          className: 'dg-effort-entry-trigger',
+          'data-dg-effort-entry': 'trigger',
+          'data-dg-effort-locked': controllerLocked ? 'true' : undefined,
+          'data-dg-effort-readonly': (!controllerLocked && triggerReadOnly) ? 'true' : undefined,
+          'data-dg-effort-state': triggerStateKey || undefined,
+          'data-dg-effort-phase': controllerPhase,
+          'data-dg-effort-long-value': triggerLongValue ? 'true' : undefined,
+          'aria-haspopup': 'dialog',
+          'aria-expanded': open ? 'true' : 'false',
+          'aria-label': 'Reasoning effort: ' + displayText
+            + (triggerStateKey ? ' (' + triggerStateText + ')' : '')
+            + ' (preview dialog)',
+          title: 'Reasoning effort: ' + displayText + (triggerStateKey ? '. ' + triggerStateHint : ''),
+          onClick: onTriggerClick,
+        },
+          valueText !== null ? h('span', {
+            className: 'dg-effort-entry-value',
+            'data-dg-effort-current': view.currentId || '',
+          }, valueText) : null,
+          triggerStateKey ? h('span', {
+            className: 'dg-effort-entry-state',
+            'data-dg-effort-state': triggerStateKey,
+            'aria-hidden': 'true',
+          }, triggerStateText) : null
+        );
+
+        let statusNode = null;
+        if (controllerPhase === 'inflight') {
+          statusNode = h('div', { className: 'dg-effort-dialog-status', 'data-tone': 'info', 'data-dg-effort-status': 'inflight', role: 'status' }, 'Applying effort change…');
+        } else if (controllerPhase === 'uncertain' || controllerPhase === 'blocked') {
+          statusNode = h('div', { className: 'dg-effort-dialog-status', 'data-tone': 'warn', 'data-dg-effort-status': controllerPhase, role: 'status' }, controllerSnapshot.message || EFFORT_UNCONFIRMED_TEXT);
+        } else if (controllerPhase === 'conflict') {
+          const conflictText = (controllerSnapshot.message || EFFORT_CONFLICT_TEXT) + (controllerSnapshot.timedOut ? ' ' + EFFORT_UNCONFIRMED_TEXT : '');
+          statusNode = h('div', { className: 'dg-effort-dialog-status', 'data-tone': 'warn', 'data-dg-effort-status': 'conflict', role: 'status' }, conflictText);
+        } else if (controllerPhase === 'confirmed' && draft === null) {
+          statusNode = h('div', {
+            className: 'dg-effort-dialog-status',
+            'data-tone': 'ok',
+            'data-dg-effort-status': 'confirmed',
+            'data-dg-effort-hidden': dragging ? 'true' : undefined,
+            'aria-hidden': dragging ? 'true' : undefined,
+            role: dragging ? undefined : 'status',
+          }, 'Effort change confirmed.');
+        } else if (controllerPhase === 'rejected' && draft === null) {
+          const detail = [controllerSnapshot.code, controllerSnapshot.message].filter((part) => typeof part === 'string' && part !== '').join(': ');
+          statusNode = h('div', {
+            className: 'dg-effort-dialog-status',
+            'data-tone': 'error',
+            'data-dg-effort-status': 'rejected',
+            'data-dg-effort-hidden': dragging ? 'true' : undefined,
+            'aria-hidden': dragging ? 'true' : undefined,
+            role: dragging ? undefined : 'status',
+          }, 'Not applied' + (detail !== '' ? ': ' + detail : '.'));
+        }
+
+        const dialogHint = effortHintText(liveGate, draft, draftFresh, view, controllerLocked, dragging, controllerPhase);
+        let dialog = null;
+        if (open && Portal) {
+          const readOnlyBadge = !(liveGate.uiAllowed === true && !controllerLocked);
+          const styleToggleIcon = h('svg', { viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true' },
+            h('path', { d: 'M10.6 3.1c.5 4.2 2.6 6.3 6.8 6.8-4.2.5-6.3 2.6-6.8 6.8-.5-4.2-2.6-6.3-6.8-6.8 4.2-.5 6.3-2.6 6.8-6.8Z', fill: 'currentColor' }),
+            h('path', { d: 'M17.8 14.2c.2 1.7 1.1 2.6 2.8 2.8-1.7.2-2.6 1.1-2.8 2.8-.2-1.7-1.1-2.6-2.8-2.8 1.7-.2 2.6-1.1 2.8-2.8Z', fill: 'currentColor', opacity: '.75' })
+          );
+          const modelChevron = h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+            h('path', { d: 'm9 6 6 6-6 6' })
+          );
+          dialog = h(Portal, { onKeyDownCapture: onPortalKeyDownCapture },
+            h('div', {
+              ref: assignDialog,
+              role: 'dialog',
+              'aria-modal': 'false',
+              'aria-label': 'Reasoning effort draft preview',
+              'data-dg-effort-dialog': '',
+              'data-dg-effort-phase': controllerPhase,
+              className: 'dg-effort-dialog',
+              style: dialogPos ? {
+                left: dialogPos.left + 'px',
+                bottom: dialogPos.bottom + 'px',
+                top: 'auto',
+                transform: 'none',
+                maxHeight: dialogPos.maxHeight + 'px',
+                overflowY: 'auto',
+              } : undefined,
+            },
+              h('div', {
+                ref: assignVisualHost,
+                className: 'dsh-claude-effort-popover dsh-claude-popover-card dg-effort-visual',
+                'data-dg-effort-visual': '',
+                'data-open': 'true',
+                'data-dg-effort-style-name': visualStyleName,
+              },
+                h('div', {
+                  ref: assignVisualRoot,
+                  className: 'dsh-claude-effort',
+                  'data-apex': visualApex ? '' : undefined,
+                  'data-dragging': dragging ? '' : undefined,
+                  'data-default': hasVisualPosition ? undefined : '',
+                  'data-empty': hasVisualPosition ? undefined : '',
+                  'data-dense': denseLevels ? '' : undefined,
+                  'data-interactive': trackInteractive ? 'true' : undefined,
+                  'data-single': levelCount === 1 ? '' : undefined,
+                  'data-effort-tier': visualApex ? 'apex' : 'rest',
+                },
+                  h('div', { className: 'dsh-claude-effort-head' },
+                    h('button', {
+                      type: 'button',
+                      className: 'dg-style-toggle',
+                      'data-dg-effort-style-toggle': '',
+                      'aria-label': 'Switch effort slider style, current ' + visualStyleName,
+                      title: 'Effort slider style: ' + visualStyleName + ' - click to switch',
+                      onClick: onStyleToggleClick,
+                    }, styleToggleIcon),
+                    h('div', { className: 'dg-effort-visual-value', 'data-dg-effort-preview-label': '', 'aria-live': 'polite' }, previewLabel),
+                    h('div', { className: 'dg-model', hidden: !view.modelName, 'aria-hidden': 'true' },
+                      h('span', { className: 'dg-model-name' }, view.modelName || ''),
+                      modelChevron
+                    ),
+                    readOnlyBadge ? h('span', { className: 'dg-effort-dialog-badge' }, 'Read-only') : null
+                  ),
+                  h('div', {
+                    ref: assignVisualTrack,
+                    className: 'dsh-claude-effort-track',
+                    'data-dg-effort-track': '',
+                    onPointerDown: onTrackPointerDown,
+                    onPointerMove: onTrackPointerMove,
+                    onPointerUp: onTrackPointerUp,
+                    onPointerCancel: onTrackPointerCancel,
+                    onLostPointerCapture: onTrackLostPointerCapture,
+                    onClick: onTrackClick,
+                  },
+                    h('div', { className: 'dsh-claude-effort-fill', style: { width: fillPercent + '%' } }),
+                    h('canvas', { ref: assignVisualCanvas, className: 'dg-canvas', 'aria-hidden': 'true' }),
+                    levelCount >= 2 ? h('div', { className: 'dg-effort-ticks', 'data-dg-effort-ticks': '', 'aria-hidden': 'true' },
+                      view.levels.map((level, index) => h('span', {
+                        key: 'tick:' + level.id,
+                        className: 'dg-effort-tick',
+                        'data-dg-effort-tick': '',
+                        'data-active': displayIndex === index ? 'true' : undefined,
+                        style: { left: effortTickLeft(index, levelCount) },
+                      })),
+                      denseLevels ? null : h('span', { className: 'dg-effort-tick-label', 'data-dg-effort-tick-label': 'first', 'aria-hidden': 'true' }, view.levels[0].label),
+                      denseLevels ? null : h('span', { className: 'dg-effort-tick-label', 'data-dg-effort-tick-label': 'last', 'aria-hidden': 'true' }, view.levels[levelCount - 1].label)
+                    ) : null,
+                    h('div', { className: 'dsh-claude-effort-knob', style: { left: knobLeft } }),
+                    rangeAvailable ? h('input', {
+                      type: 'range',
+                      className: 'dg-effort-range',
+                      'data-dg-effort-range': '',
+                      min: '0',
+                      max: String(levelCount - 1),
+                      step: '1',
+                      value: String(rangeValue),
+                      disabled: !draftSelectable,
+                      'aria-label': 'Effort draft preview slider',
+                      'aria-valuetext': (draftIndex >= 0 || previewIndex >= 0) ? previewLabel : 'Current ' + displayText,
+                      onChange: onRangeDraft,
+                      onInput: onRangeDraft,
+                    }) : null
+                  ),
+                  h('div', { className: 'dg-effort-visual-meta' },
+                    h('div', { className: 'dg-effort-dialog-current' },
+                      h('span', { className: 'dg-effort-dialog-caption' }, 'Current'),
+                      h('strong', { className: 'dg-effort-dialog-value', 'data-dg-effort-dialog-current': view.currentId || '' }, displayText)
+                    ),
+                    view.defaultLabel ? h('div', { className: 'dg-effort-dialog-note' }, 'Catalog default: ' + view.defaultLabel) : null,
+                    view.levels.length > 0 ? h('div', { className: 'dg-effort-levels', role: 'group', 'aria-label': 'Effort levels' },
+                      view.levels.map((level) => h('button', {
+                        key: level.id,
+                        type: 'button',
+                        className: 'dg-effort-level',
+                        'data-dg-effort-level': level.id,
+                        'data-current': view.currentOffered && view.currentId === level.id ? 'true' : undefined,
+                        'data-draft': draft === level.id ? 'true' : undefined,
+                        'aria-pressed': draft === level.id ? 'true' : 'false',
+                        disabled: !draftSelectable,
+                        onClick: (event) => { onLevelClick(level.id, event); },
+                      }, level.label))
+                    ) : null,
+                    statusNode,
+                    h('div', { className: 'dg-effort-dialog-hint-area', 'data-dg-effort-hint-area': '' },
+                      dialogHint ? h('p', {
+                        className: 'dg-effort-dialog-hint',
+                        'data-dg-effort-hint': liveGate.reason,
+                        'data-dg-effort-hidden': dragging ? 'true' : undefined,
+                        'aria-hidden': dragging ? 'true' : undefined,
+                      }, dialogHint) : null
+                    ),
+                    h('div', { className: 'dg-effort-dialog-actions' },
+                      h('button', { type: 'button', className: 'dg-effort-dialog-close', 'data-dg-effort-close': '', onClick: onCloseClick }, 'Close'),
+                      h('button', {
+                        type: 'button',
+                        className: 'dg-effort-dialog-confirm',
+                        'data-dg-effort-confirm': '',
+                        disabled: !canConfirm,
+                        onClick: onConfirmClick,
+                      }, 'Confirm')
+                    )
+                  )
+                )
+              )
+            )
+          );
+        }
+        return h(R.Fragment, null, trigger, dialog);
+      }
+      EffortStandaloneControl.displayName = 'DgEffortStandaloneControl';
+
+      function EffortEntry(props) {
+        const anchorRef = R.useRef(null);
+        const coordinatorRef = R.useRef(null);
+        const sessionId = props && typeof props.sessionId === 'string' && props.sessionId !== '' ? props.sessionId : null;
+        const statePair = R.useState(EFFORT_INITIAL_ENTRY_STATE);
+        const snapshot = statePair[0];
+        const setSnapshot = statePair[1];
+
+        R.useLayoutEffect(() => {
+          if (sessionId === null) {
+            setSnapshot((previous) => previous === EFFORT_INITIAL_ENTRY_STATE ? previous : EFFORT_INITIAL_ENTRY_STATE);
+            return undefined;
+          }
+          setSnapshot((previous) => (previous.sessionId === sessionId && previous.state === EFFORT_MODE.WAITING && previous.epoch === 0)
+            ? previous
+            : { state: EFFORT_MODE.WAITING, epoch: 0, sessionId });
+          const coordinator = createEffortModeCoordinator({
+            anchor: anchorRef.current,
+            onChange(next) {
+              setSnapshot({ state: next.state, epoch: next.epoch, sessionId });
+            },
+          });
+          coordinatorRef.current = coordinator;
+          coordinator.start();
+          return () => {
+            if (coordinatorRef.current === coordinator) coordinatorRef.current = null;
+            coordinator.dispose();
+          };
+        }, [sessionId]);
+
+        const standalone = sessionId !== null && snapshot.sessionId === sessionId && snapshot.state === EFFORT_MODE.STANDALONE;
+        // The hidden anchor is permanent for the Row lifetime; only the interactive subtree is conditional.
+        return h(R.Fragment, null,
+          h('span', {
+            ref: anchorRef,
+            hidden: true,
+            'aria-hidden': 'true',
+            'data-dg-effort-anchor': '',
+            style: { display: 'none' },
+          }),
+          standalone ? h(EffortStandaloneControl, {
+            key: sessionId + ':' + String(snapshot.epoch),
+            sessionId,
+            epoch: snapshot.epoch,
+            directoryHub,
+            coordinatorRef,
+            anchorRef,
+            useDocumentPortal: props ? props.useDocumentPortal : undefined,
+          }) : null
+        );
+      }
+      EffortEntry.displayName = 'DgEffortEntry';
+
+      return { EffortEntry, EffortStandaloneControl };
+    }
+
+    function loadEffortReact() {
+      try {
+        if (typeof require !== 'function') return null;
+        const R = require('react');
+        if (!R || typeof R.createElement !== 'function') return null;
+        if (typeof R.useLayoutEffect !== 'function' || typeof R.useState !== 'function' || typeof R.useRef !== 'function') return null;
+        if (typeof R.useCallback !== 'function' || typeof R.useSyncExternalStore !== 'function') return null;
+        return R;
+      } catch {
+        return null;
+      }
+    }
+
     return {
       inject: [],
       apply(ctx, config) {
         const effortBridge = createEffortBridge();
+        const directoryHub = createDirectoryHub();
+        const effortWrite = createEffortWriteService(directoryHub);
         const ref = config && typeof config === 'object' ? config.style : undefined;
         const readConfigured = () => {
           try {
@@ -1629,8 +3894,15 @@ window.__ModuleLoader__.load({
         };
         if (ctx && typeof ctx.inject === 'function') {
           try {
-            ctx.inject(['uiSession', 'modelDirectories'], (scope) => {
-              const attach = () => effortBridge.attach(scope);
+            ctx.inject(['uiSession', 'modelDirectories', 'sessions'], (scope) => {
+              const attach = () => {
+                const detachBridge = effortBridge.attach(scope);
+                const detachHub = directoryHub.attach(scope);
+                return () => {
+                  try { detachBridge(); } catch { /* already released */ }
+                  try { detachHub(); } catch { /* already released */ }
+                };
+              };
               if (scope && typeof scope.effect === 'function') scope.effect(attach, 'dsh-effort-gpt-skin: effort labels');
               else attach();
             });
@@ -1638,8 +3910,35 @@ window.__ModuleLoader__.load({
             // Label mapping stays inactive when model selection services are unavailable.
           }
         }
-        if (ctx && typeof ctx.effect === 'function') ctx.effect(boot, 'dsh-effort-gpt-skin: effort slider overlay');
-        else boot();
+        const reactApi = loadEffortReact();
+        if (reactApi && ctx && typeof ctx.inject === 'function') {
+          const components = createEffortEntryComponent(reactApi, directoryHub, effortWrite, { readStyle, cycleStyle });
+          try {
+            ctx.inject(['slots'], (scope) => {
+              const slots = scope && scope.slots;
+              if (!slots || typeof slots.inject !== 'function' || typeof slots.register !== 'function') return;
+              slots.inject('conversation.input.right', () => {
+                try {
+                  // One registration follows the plugin scope; the coordinator keeps the hidden anchor mounted per Row.
+                  return slots.register({ name: 'conversation.input.right', id: 'dsh-effort-gpt-skin.effort-entry', order: 500 }, components.EffortEntry);
+                } catch (err) {
+                  console.warn('[dsh-effort-gpt-skin] effort entry registration failed:', err);
+                  return () => {};
+                }
+              });
+            });
+          } catch (err) {
+            console.warn('[dsh-effort-gpt-skin] effort entry injection failed:', err);
+          }
+        }
+        if (ctx && typeof ctx.effect === 'function') {
+          try {
+            ctx.effect(() => () => effortWrite.dispose(), 'dsh-effort-gpt-skin: effort write locks');
+          } catch {
+            // The write-lock registry is scoped to this plugin activation.
+          }
+          ctx.effect(boot, 'dsh-effort-gpt-skin: effort slider overlay');
+        } else boot();
       },
     };
   },
