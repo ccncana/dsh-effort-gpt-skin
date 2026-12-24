@@ -1,6 +1,6 @@
 {
   "name": "dsh-effort-gpt-skin",
-  "version": "2.0.0-beta.1",
+  "version": "2.0.0",
   "description": "DSH reasoning-effort skin with a standalone Effort entry, draft-preview and explicit confirm flow, shared per-session write safety, and three switchable looks (GPT, Aurora, Nebula). Also keeps the original gradient trigger and GPT-style effort labels when dsh-claude-style is active.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "the dsh-effort-gpt-skin authors",
