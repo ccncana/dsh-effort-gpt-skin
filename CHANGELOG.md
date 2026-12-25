@@ -2,6 +2,25 @@
 
 本项目采用语义化版本号。以下按版本记录用户可见的变化。
 
+## 2.0.1 — 2026-12-25 · 适配 DSH 0.4.x
+
+**作者**：ccncana、DeepSeek V4.1 Flash（小 D）、GPT（ChatGPT / OpenAI；早期版本署名 GPT-6.3 Astra）。  
+**许可**：MITNC-1.0（`LicenseRef-MITNC-1.0`）；1.0.0、1.1.0 发行物仍按原 MIT 提供。  
+**状态**：正式兼容性维护版，接替 `2.0.0` 作为最新稳定发行；`2.0.0` 与 `2.0.0-beta.1` 保留为历史。
+
+### 兼容性更新
+
+- **放宽 DSH 版本声明**：`package.json` 的 `engines.dsh` 与 `dsh.engines.dsh` 同步由 `^0.3.0-rc.4` 更新为 `^0.3.0-rc.4 || ^0.4.0-alpha.1`。旧的 `^0.3.0-rc.4` 按 0.x 规则只接受到 `<0.4.0`；而单独写成 `>=0.3.0-rc.4 <0.5.0` 会因 SemVer 预发布规则漏掉 `0.4.0-alpha.1`。并集保留对 `0.3.0-rc.4`、`0.3.0-rc.5`、`0.3.0` 的支持，接受从 `0.4.0-alpha.1` 起的 0.4.x 预发布与正式版，并拒绝 `0.3.0-rc.3`、`0.5.0-alpha.1` 及更高版本。
+- **官方指南复核**：截至 2026-12-25，官方 0.4.x 仅发布预发布 `0.4.0-alpha.1`。核对其官方升级指南后，未发现涉及本插件所用槽位、服务或事件监听的破坏项：`conversation.input.right` / `conversation.input.model` 仍由输入栏渲染，渲染器仍写入 `data-slot`，`data-composer-card`、`data-conversation-scroll` 保留；`useDocumentPortal` 仍是标准属性，`slots.inject()` / `slots.register()`、`ctx.inject()` / `ctx.effect()` 用法不变。Cordis 关联服务键名分隔符、监听器选项等 0.4 调整不涉及本插件（本插件未使用关联服务键，也未调用 `ctx.on()` / `ctx.once()`）。
+- **模型选择与写入链复核**：0.4.0-alpha.1 仍提供 `uiSession.adapter.current`、`sessions.subagentAddress()`、`modelDirectories.directoryFor(sessionId)` 及其 `directory.store` / `select()`；`ModelDirectory.select()` 的异步 `RemoteResult` 返回结构与 rc.5 相同，插件的写入控制器已按该结构结算。原生模型选择器仍只有一个 `button[type=button][aria-haspopup="menu"]`，仍带 `aria-expanded`、`disabled={locked}` 与内联 `--dsh-model-anchor`。`SessionController.selectModel` 的写入顺序与安全拒绝码保持，插件仍只把 `session/writer-held`、`session/not-found` 作为“明确未应用”释放，白名单未扩大。
+- **Claude 皮肤协调**：作者已实测 `dsh-claude-style` 与 DSH 0.4 无冲突；启用时继续 Claude 优先，独立模式在未启用或未接管时工作。
+
+### 验证与范围
+
+- `client.body.js`、`styles.css` 未改，重建的 `client.js` 与 `2.0.0` 字节一致（SHA-256 `18b9135cd34b42f9745496b5c3ea85d25695e64e125d7c775827b57998f3ac84`）。自动测试重新通过：v2 行为 `68` 项、文案映射回归 `16` 项。
+- 作者在另一台 0.4.x 机器强制加载实测无使用障碍。本机安装为 DSH Desktop `0.3.0-rc.5`，未在本机安装 `0.4.0-alpha.1` 做完整真机矩阵；0.4.x 结论来自官方升级指南、发布源码与作者实机反馈。
+- 版本范围按 SemVer 覆盖整个 0.4.x，但后续 0.4.x 若改动原生选择器 DOM、目录服务或错误语义仍需复核。此前跳过的触屏、高对比/强制颜色、极窄输入区/200% 缩放、多会话并发窗口、热重载等专项矩阵仍属于已知限制，不因本版改变。
+
 ## 2.0.0 — 2026-12-24 · 独立模式正式版
 
 **作者**：ccncana、DeepSeek V4.1 Flash（小 D）、GPT（ChatGPT / OpenAI；早期版本署名 GPT-6.3 Astra）。  
