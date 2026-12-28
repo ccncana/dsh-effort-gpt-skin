@@ -1,6 +1,6 @@
 # dsh-effort-gpt-skin
 
-`dsh-effort-gpt-skin` · **v2.0.1** · MITNC-1.0
+`dsh-effort-gpt-skin` · **v2.0.2** · MITNC-1.0
 
 > **作者**：**ccncana**、**DeepSeek V4.1 Flash（小 D）**、**GPT（ChatGPT / OpenAI；早期版本署名 GPT-6.3 Astra）**。详见[分工与致谢](#分工与致谢)。
 > 本项目为独立社区作品，未经 DeepSeek、DSH、Anthropic、Claude 或 OpenAI 官方背书。
@@ -13,8 +13,8 @@
 
 ## 版本状态
 
-- 当前为正式版 **`v2.0.1`**（2026-12-25）。这是面向 DSH 0.4.x 的兼容性适配：只更新 DSH 版本声明与文档，运行时逻辑与 `v2.0.0` 相同；`v2.0.0`、`v2.0.0-beta.1` 作为历史保留。
-- 自动测试覆盖：v2 行为 `68` 项、既有文案映射回归 `16` 项通过；并用重建后的 `client.js` 复跑 `68` 项。`2.0.1` 重新构建的 `client.js` 与 `2.0.0` 字节一致，并重新通过上述测试。桌面主路径、拖动、吸附、弹层尺寸与外观已做过实际使用确认。
+- 当前为正式版 **`v2.0.2`**（2026-12-28）。这是面向官方最新 DSH **`0.4.0-rc.1`** 的兼容性核对维护版：只更新版本号与文档，运行时与 `v2.0.1` 相同；`v2.0.1`、`v2.0.0`、`v2.0.0-beta.1` 作为历史保留。`0.4.0-rc.1` 的复核由 ccncana 与 DeepSeek V4.1 Flash（小 D）完成，无外部评审参与。
+- 自动测试覆盖：v2 行为 `68` 项、rc.4 状态测试 `33` 项、既有文案映射回归 `16` 项通过；并用重建后的 `client.js` 复跑 `68` 项。`2.0.2` 重新构建的 `client.js` 与 `2.0.0`、`2.0.1` 字节一致，并重新通过上述测试。桌面主路径、拖动、吸附、弹层尺寸与外观已做过实际使用确认（0.3.0-rc.4 / rc.5 时期）。
 - 本项目聚焦 DSH Desktop 的鼠标键盘桌面使用，**不做完整的跨环境适配矩阵**；未专项验证的环境见[已知限制](#已知限制)。遇到问题请到 [Issues](https://github.com/ccncana/dsh-effort-gpt-skin/issues) 反馈。
 - **旧版 `v1.1.0`（MIT）发行物继续保留**，不追溯变更许可；自正式 `2.0.0` 起适用 MITNC-1.0。
 
@@ -44,12 +44,13 @@
 
 ## 兼容性与安装
 
-- **适用 DSH**：`^0.3.0-rc.4 || ^0.4.0-alpha.1`，覆盖 `0.3.0-rc.4` 及之后的 0.3.x，以及从 `0.4.0-alpha.1` 起的 0.4.x 预发布和正式版；不包含 `0.5.0-alpha.1` 及更高版本。`^0.3.0-rc.4` 单独使用不会匹配 `0.4.0-alpha.1`，因此使用两个范围的并集。
-- **0.4.x 适配依据**：截至 2026-12-25，官方 npm `alpha` 渠道与 GitHub Releases 的 0.4.x 为 `0.4.0-alpha.1`。已对照其官方升级指南与发布源码：插件使用的 `conversation.input.right` / `conversation.input.model` 槽位与 `data-slot`、`data-composer-card`、`data-conversation-scroll` 标记，`useDocumentPortal`、`uiSession.adapter.current`、`sessions.subagentAddress`、`modelDirectories.directoryFor()`、`directory.store`、异步 `directory.select()` 的返回结构与原生模型选择器的关键 DOM 特征均保持。作者已在另一台 0.4.x 机器强制加载实测无使用障碍，并确认 `dsh-claude-style` 与 0.4 无冲突；本机未安装 0.4.0-alpha.1 做完整真机矩阵。
+- **适用 DSH**：`^0.3.0-rc.4 || ^0.4.0-alpha.1`，覆盖 `0.3.0-rc.4` 及之后的 0.3.x，以及从 `0.4.0-alpha.1` 起的 0.4.x 预发布和正式版；不包含 `0.5.0-alpha.1` 及更高版本。`^0.3.0-rc.4` 单独使用不会匹配 `0.4.0-alpha.1`，因此使用两个范围的并集。截至 **2026-12-28**，官方 npm `latest` / `next` 与 GitHub 最新 Release 为 **`0.4.0-rc.1`**（npm `alpha` 为 `0.4.0-alpha.3`）；官方没有 `0.4.1-rc.1`。现有范围已直接接受 `0.4.0-rc.1`，本次不需要也不应该缩窄它。
+- **0.4.0-alpha.1 适配依据（2026-12-25）**：对照该版本官方升级指南与发布源码，插件使用的 `conversation.input.right` / `conversation.input.model` 槽位与 `data-slot`、`data-composer-card`、`data-conversation-scroll` 标记，`useDocumentPortal`、`uiSession.adapter.current`、`sessions.subagentAddress`、`modelDirectories.directoryFor()`、`directory.store`、异步 `directory.select()` 的返回结构与原生模型选择器的关键 DOM 特征均保持。作者已在另一台 0.4.x 机器实测加载无使用障碍，并确认 `dsh-claude-style` 与 0.4 无冲突。
+- **0.4.0-rc.1 复核（2026-12-28）**：已下载官方 `@deepseek-ai/dsh@0.4.0-rc.1`（tarball SHA-512 与 registry integrity 一致）并比对发布源码。`api-session-controller` 的 `commands.ts`（含 `selectModel`）、模型选择 `ModelSelect.tsx` / `directory.ts`、`client-ui-session`、`client-ui-slots`、`client-ui-renderer`（`useDocumentPortal`、`scoped-slots`、`document-portal`）与 `0.4.0-alpha.1` 逐字节相同。`InputBar.tsx` 只新增 `data-composer-session`、attachments 外层容器、向 `DraftEditor` 传入 `renderSlot`，并为 `conversation.input.model` 加了一层 `div.model` 包裹；本插件依赖的槽位、composer 卡片、滚动容器与原生模型按钮指纹均保持。`selectModel` 顺序、`RemoteResult` 结构与 `session/writer-held` / `session/not-found` 白名单未变（`session/agent-busy` 仍保守锁定）。官方 rc.1 的 `dsh-app-boot` 以 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })` 检查 `engines.dsh`；semver 7.7.4 实测现有范围接受 `0.4.0-rc.1`。官方原生菜单自 alpha.1 起也允许 continuable 子代理选择模型，本插件仍只对普通会话（`subagentAddress === undefined`）放开写入，continuable 子代理保持只读，由其原生菜单承担选择。
 - **依赖**：`dsh-claude-style` **变为可选**（0.23.5 参考）。
   - 启用它：保留 Claude 优先的原弹层/触发按钮增强与档位显示名映射。
   - 不启用或未安装：使用独立 Effort 入口、独立弹层与三套主题；不会报错。
-- **安装**：在 DSH 中打开「插件 → 添加插件」，添加本仓库地址 `https://github.com/ccncana/dsh-effort-gpt-skin` 或本地目录（包含 `package.json`）。命令行：`dsh plugin add https://github.com/ccncana/dsh-effort-gpt-skin`。`main` 分支与最新发行版为正式 `2.0.1`；历史发行 `v2.0.0`、`v2.0.0-beta.1` 与旧稳定版 `v1.1.0` 仍可从各自发行页获取。
+- **安装**：在 DSH 中打开「插件 → 添加插件」，添加本仓库地址 `https://github.com/ccncana/dsh-effort-gpt-skin` 或本地目录（包含 `package.json`）。命令行：`dsh plugin add https://github.com/ccncana/dsh-effort-gpt-skin`。`main` 分支与最新发行版为正式 `2.0.2`；历史发行 `v2.0.1`、`v2.0.0`、`v2.0.0-beta.1` 与旧稳定版 `v1.1.0` 仍可从各自发行页获取。
 - **首次使用**：默认 GPT 风格。未启用 Claude 皮肤时，在输入框底部找到只显示档位的入口按钮（例如 `High`）；点击打开预览弹层。启用 Claude 皮肤时沿用原皮肤入口与弹层，由本插件增强显示。
 
 ## 2.0 主要能力
@@ -116,12 +117,12 @@
 
 ## 已知限制
 
-- **适配范围**：核心实测环境是 DSH Desktop 0.3.0-rc.4 / rc.5 + 鼠标键盘的单会话桌面使用；0.4.x 的兼容结论来自官方 `0.4.0-alpha.1` 升级指南与发布源码核对，以及作者另一台 0.4.x 机器的实际使用反馈。本项目是轻量社区插件，**未做**触屏、高对比/强制颜色、极窄输入区/200% 缩放、多会话并发窗口、热重载等专项适配矩阵；相关的少量 CSS/逻辑或自动化替身覆盖不等同于真实环境保证。第三方部署如遇特定环境问题，可自行调整，或到 Issues 反馈。
+- **适配范围**：核心实测环境是 DSH Desktop 0.3.0-rc.4 / rc.5 + 鼠标键盘的单会话桌面使用；0.4.x 的兼容结论来自官方 `0.4.0-alpha.1` 升级指南与发布源码核对、作者另一台 0.4.x 机器的实际使用反馈，以及 2026-12-28 对官方 `0.4.0-rc.1` 发布源码的核对。**`0.4.0-rc.1` 尚未在本机或另一台机器上真机运行**：本机当前运行 `0.4.0-alpha.1`，未安装 rc.1 做 UI 交互验证。本项目是轻量社区插件，**未做**触屏、高对比/强制颜色、极窄输入区/200% 缩放、多会话并发窗口、热重载等专项适配矩阵；相关的少量 CSS/逻辑或自动化替身覆盖不等同于真实环境保证。第三方部署如遇特定环境问题，可自行调整，或到 Issues 反馈。
 - **中文输入法**：作者日常中文输入使用中未发现问题；未单独建立系统化 IME 自动化矩阵。
-- 0.4.x 目前官方只发布了预发布 `0.4.0-alpha.1`。版本范围按 SemVer 覆盖整个 0.4.x，但后续 0.4.x 若改动原生模型选择器 DOM、目录服务或 SessionController 的错误语义，仍需复核；未知或不匹配的宿主指纹下不会猜测写入。
+- 0.4.x 发布节奏较快：`0.4.0-alpha.1` 之后已有 `0.4.0-alpha.2`、`0.4.0-alpha.3`、`0.4.0-rc.1` 等预发布。版本范围按 SemVer 接受 0.4.0 系列及其后的 0.4.x；`0.4.0-alpha.2` 至 `0.4.0-alpha.3` 未逐版单独复核。若后续版本改动原生模型选择器 DOM、目录服务或 SessionController 的错误语义，仍需重新核对；未知或不匹配的宿主指纹下不会猜测写入。
 - 超时、未知失败或冲突后，本插件的会话入口可能一直保持只读直到重载插件；原生模型菜单始终可用于核对与修改，本插件不会自动重试。
 - 被原生菜单过滤的档位、未知自定义值、单档/零档与密集档位的显示按可用档位自适应；原生关闭项保留源名称或隐藏，不强行改写。
-- Claude 皮肤改写 DOM 时依赖其公开行为之外的结构（不是官方接口）；作者已确认当前使用的 `dsh-claude-style` 与 DSH 0.4 无冲突，但皮肤未来升级仍可能需要适配；未复制其源码，其自身仍按 MIT 许可。
+- Claude 皮肤改写 DOM 时依赖其公开行为之外的结构（不是官方接口）；作者已确认当前使用的 `dsh-claude-style` 与 DSH 0.4（`0.4.0-alpha.1` 时期）无冲突，但 `0.4.0-rc.1` 组合未真机复核，皮肤未来升级仍可能需要适配；未复制其源码，其自身仍按 MIT 许可。
 - 仓库内旧截图拍摄于 1.0.0，仅作三套视觉风格参考；2.0 的真实界面以安装后的独立入口/弹层为准。
 
 ## 开发与构建
@@ -131,7 +132,7 @@ node build.mjs
 ```
 
 - 源码：`client.body.js`（逻辑与视觉）、`styles.css`（主题与覆盖规则）；`client.js` 为 `build.mjs` 生成的自包含产物，不要直接改它。
-- 自动化测试位于工作区 `_scratch-effort-skin/`（不随插件发行）：`test-effort-readonly.mjs`（68 项）、`test-effort-labels.mjs`（16 项）。
+- 自动化测试位于工作区 `_scratch-effort-skin/`（不随插件发行）：`test-effort-readonly.mjs`（68 项）、`gpt-rc4-state-tests.mjs`（33 项）、`test-effort-labels.mjs`（16 项）。
 - 修改后重建 `client.js` 并在 DSH 中重载插件生效。
 
 ## 分工与致谢

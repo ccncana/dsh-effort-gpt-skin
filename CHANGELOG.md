@@ -2,6 +2,26 @@
 
 本项目采用语义化版本号。以下按版本记录用户可见的变化。
 
+## 2.0.2 — 2026-12-28 · 核对支持 DSH 0.4.0-rc.1
+
+**作者**：ccncana、DeepSeek V4.1 Flash（小 D）。本次核对没有 GPT 参与，项目历史贡献署名与版权行不变。  
+**许可**：MITNC-1.0（`LicenseRef-MITNC-1.0`）；1.0.0、1.1.0 发行物仍按原 MIT 提供。  
+**状态**：正式兼容性核对维护版，接替 `2.0.1` 作为最新稳定发行；`2.0.1`、`2.0.0`、`2.0.0-beta.1` 保留为历史。
+
+### 兼容性核对（目标：官方最新 `0.4.0-rc.1`）
+
+- **版本确认**：截至 2026-12-28，`@deepseek-ai/dsh` 的 npm `latest` / `next` 均为 `0.4.0-rc.1`（`alpha` 为 `0.4.0-alpha.3`），GitHub 最新 Release 为 `dsh-v0.4.0-rc.1`；官方没有发布 `0.4.1-rc.1`。本次按实际最新的 `0.4.0-rc.1` 核对。官方 npm tarball 已下载，SHA-512 与 registry integrity 一致。
+- **不需要改版本声明**：`engines.dsh` 与 `dsh.engines.dsh` 保持 `^0.3.0-rc.4 || ^0.4.0-alpha.1`。用 semver 7.7.4 实测：该范围接受 `0.4.0-alpha.1`、`0.4.0-alpha.3`、`0.4.0-rc.1`、`0.4.0`、`0.4.1`，拒绝 `0.5.0-alpha.1`；官方 rc.1 的 `dsh-app-boot` 实际以 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })` 检查 `engines.dsh`。若改成 `^0.4.0-rc.1` 反而会拒绝仍受支持的 alpha 预发布，因此保持并集不变。
+- **运行时接口复核**：对照 npm 官方 `0.4.0-rc.1` 发布源码，`api-session-controller` 的 `commands.ts`（含 `selectModel`）、模型选择 `ModelSelect.tsx` / `directory.ts`、`client-ui-session`、`client-ui-slots`、`client-ui-renderer`（含 `useDocumentPortal`、`scoped-slots`、`document-portal`）与 `0.4.0-alpha.1` 逐字节相同（SHA-256 一致）。`selectModel` 顺序仍为 `resolveAgent → serializeImageAdmission → requireModel → resolveCallConfig → agent.model.select`；安全拒绝白名单仍只认 `session/writer-held`、`session/not-found`，未扩大；`session/agent-busy` 仍保守锁定。`ModelDirectory.select()` 仍返回异步 `RemoteResult`。官方原生菜单自 alpha.1 起也允许 continuable 子代理选择模型（`modelSelectable`），本插件继续只对普通会话（`subagentAddress === undefined`）放开写入，continuable 子代理保持只读，让原生菜单承担该场景的选择。
+- **输入区 DOM 复核**：`client-ui-conversation` 的 `InputBar.tsx` 相对 alpha.1 仅新增 `data-composer-session`、attachments 外层 `div`、向 `DraftEditor` 传入 `renderSlot`，并为 `conversation.input.model` 加一层 `div.model` 包裹；`conversation.input.right` / `conversation.input.model` 槽位、`[data-composer-card]`、`[data-conversation-scroll]` 与原生单 button 触发器（`type=button`、`aria-haspopup="menu"`、`aria-expanded`、`disabled={locked}`、内联 `--dsh-model-anchor`）保持不变。`Off` 隐藏集合仍为 `deepseek-account` / `deepseek-official`。
+- **附带核对**：`@deepseek-ai/dsh-web-app` 的 `standard.patch.yml` 在 rc.1 与 alpha.1 无差异；独立的自制 `dsh-claude-preset-lite` 的引擎范围同样接受 rc.1，其记忆层所用 `defineTool` 与 `systemPrompt.section()` 在 rc.1 仍存在。本版不修改该独立插件。
+
+### 未改与验证
+
+- **未改运行时**：`client.body.js`、`styles.css`、`index.js`、`cordis.patch.yml`、`LICENSE` 不变；重建 `client.js` 与 `2.0.0` / `2.0.1` 字节一致（222,188 bytes，SHA-256 `18b9135cd34b42f9745496b5c3ea85d25695e64e125d7c775827b57998f3ac84`）。
+- **自动测试**：`test-effort-readonly.mjs` 68 项、`gpt-rc4-state-tests.mjs` 33 项、`test-effort-labels.mjs` 16 项全部通过。
+- **未做真机**：本机运行的是 `0.4.0-alpha.1`（Desktop 内置），没有安装 `0.4.0-rc.1`，因此 rc.1 的结论来自官方发布源码比对与 semver 检查，不是 rc.1 真机 UI 验证。此前跳过的触屏、高对比/强制颜色、极窄输入区/200% 缩放、多会话并发窗口、热重载等专项矩阵仍属于已知限制，不因本版改变。
+
 ## 2.0.1 — 2026-12-25 · 适配 DSH 0.4.x
 
 **作者**：ccncana、DeepSeek V4.1 Flash（小 D）、GPT（ChatGPT / OpenAI；早期版本署名 GPT-6.3 Astra）。  
