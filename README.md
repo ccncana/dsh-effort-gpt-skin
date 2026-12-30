@@ -1,6 +1,6 @@
 # dsh-effort-gpt-skin
 
-`dsh-effort-gpt-skin` · **v2.0.2** · MITNC-1.0
+`dsh-effort-gpt-skin` · **v2.0.2** · MITNC-1.1
 
 > **作者**：**ccncana**、**DeepSeek V4.1 Flash（小 D）**、**GPT（ChatGPT / OpenAI；早期版本署名 GPT-6.3 Astra）**。详见[分工与致谢](#分工与致谢)。
 > 本项目为独立社区作品，未经 DeepSeek、DSH、Anthropic、Claude 或 OpenAI 官方背书。
@@ -16,7 +16,7 @@
 - 当前为正式版 **`v2.0.2`**（2026-12-28）。这是面向官方最新 DSH **`0.4.0-rc.1`** 的兼容性核对维护版：只更新版本号与文档，运行时与 `v2.0.1` 相同；`v2.0.1`、`v2.0.0`、`v2.0.0-beta.1` 作为历史保留。`0.4.0-rc.1` 的复核由 ccncana 与 DeepSeek V4.1 Flash（小 D）完成，无外部评审参与。
 - 自动测试覆盖：v2 行为 `68` 项、rc.4 状态测试 `33` 项、既有文案映射回归 `16` 项通过；并用重建后的 `client.js` 复跑 `68` 项。`2.0.2` 重新构建的 `client.js` 与 `2.0.0`、`2.0.1` 字节一致，并重新通过上述测试。桌面主路径、拖动、吸附、弹层尺寸与外观已做过实际使用确认（0.3.0-rc.4 / rc.5 时期）。
 - 本项目聚焦 DSH Desktop 的鼠标键盘桌面使用，**不做完整的跨环境适配矩阵**；未专项验证的环境见[已知限制](#已知限制)。遇到问题请到 [Issues](https://github.com/ccncana/dsh-effort-gpt-skin/issues) 反馈。
-- **旧版 `v1.1.0`（MIT）发行物继续保留**，不追溯变更许可；自正式 `2.0.0` 起适用 MITNC-1.0。
+- **旧版 `v1.1.0`（MIT）发行物继续保留**，不追溯变更许可；自正式 `2.0.0` 起采用 MITNC 系列许可；`2.0.0`–`2.0.2` 已发布版本仍按当时版本（1.0）提供，自 `2.0.2` 之后的新提交起适用 MITNC-1.1。
 
 ## 预览
 
@@ -145,8 +145,8 @@ node build.mjs
 
 ## 许可证
 
-- 自 **`2.0.0-beta.1`** 起，本项目采用 **MIT + NO CLAUDE License（MITNC-1.0）**，SPDX：`LicenseRef-MITNC-1.0`；完整条款见 [LICENSE](LICENSE)。
-- 该许可对除 Anthropic, PBC 及其关联方、代表其行事的系统之外的任何人授予 MIT 风格的广泛权利；属于 **source-available（源码可用）**，因针对特定组织限制，不属于 OSI 定义的开源许可。
-- 许可原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)（Copyright (c) 2026 The Shop）；本项目仅将版权人行替换为项目作者集体，条款未改。`package.json` 按官方 README 对 npm/Node 的建议使用 `SEE LICENSE IN LICENSE`。
-- 旧版本 `v1.0.0`、`v1.1.0` 的发行物继续按其原 **MIT** 许可提供，不追溯变更。
+- 自 **`2.0.0-beta.1`** 起，本项目采用 MITNC 系列许可：`2.0.0-beta.1` 至 `2.0.2` 按 **MIT + NO CLAUDE License（MITNC-1.0）**，2026-12-30 起仓库改用 **MIT + No Capture License（MITNC-1.1）**，SPDX：`LicenseRef-MITNC-1.1`；完整条款见 [LICENSE](LICENSE)。已发布版本的许可不追溯改变。
+- 1.1 改为按行为排除、不点名任何公司：对不属于 Excluded Party 的个人、公司和研究者授予 MIT 风格的广泛权利（含商用、修改、分发与出售），仅对“以公开第三方作品训练通用模型、却非对称限制合法研究或 VIP 门控前沿模型”的受控集团保留权利；非排除方仍可将作品用于自己的 AI 工具会话。属于 **source-available（源码可用）**，因对特定行为方限制，不属于 OSI 定义的开源许可。
+- 许可原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 [`v1.1` 标签](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)（Copyright (c) 2026 The Shop）；本项目仅将版权人行替换为项目作者集体，条款未改。`package.json` 按官方 README 对 npm/Node 的建议使用 `SEE LICENSE IN LICENSE`。
+- 旧版本 `v1.0.0`、`v1.1.0` 的发行物继续按其原 **MIT** 许可提供，`2.0.0-beta.1`–`2.0.2` 继续按 MITNC-1.0 提供，均不追溯变更。
 - 本 README 不构成法律意见；如有合规要求请咨询专业律师。

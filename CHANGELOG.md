@@ -2,6 +2,17 @@
 
 本项目采用语义化版本号。以下按版本记录用户可见的变化。
 
+## Unreleased — 2026-12-30 · 许可证升级为 MITNC-1.1
+
+**许可**：`MIT + No Capture License（MITNC-1.1，LicenseRef-MITNC-1.1）` 替换原 MITNC-1.0；此前已发布版本（`2.0.0-beta.1`–`2.0.2`）继续按 MITNC-1.0 提供，`1.0.0`、`1.1.0` 继续按 MIT 提供；版本号与运行时未变。
+
+### 许可变更
+
+- **`LICENSE` 替换为官方 v1.1 全文**：取自 [the-shop/mitnc v1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)（SHA-256 与官方发布清单一致），仅将版权行替换为 `the dsh-effort-gpt-skin authors`，条款未改。
+- **1.1 要点**：由点名排除 Anthropic 改为按行为排除（以公开第三方作品训练通用模型，却非对称限制合法研究，或对前沿模型做非对称 VIP 门控）；新增云中间商有限覆盖、明确安全港、30 天可验证纠正后的自动恢复，以及非排除方临时使用 AI 服务的边界。
+- **许可仍属 source-available**，不是 OSI 开源许可；`package.json` 继续使用 `SEE LICENSE IN LICENSE`，无需改动。
+- **文档同步**：README 版本行与“许可证”段落同步为 1.1，并注明 1.0 发行物不追溯；本次不改 `client.body.js`、`styles.css`、`index.js`、`client.js`、`cordis.patch.yml`，无需重建。
+
 ## 2.0.2 — 2026-12-28 · 核对支持 DSH 0.4.0-rc.1
 
 **作者**：ccncana、DeepSeek V4.1 Flash（小 D）。本次核对没有 GPT 参与，项目历史贡献署名与版权行不变。  
