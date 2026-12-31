@@ -1,4 +1,4 @@
-window.__DSH_EFFORT_GPT_SKIN_CSS__ = "/* dsh-effort-gpt-skin — overlay styles for the Claude-style reasoning effort popup.\n   Three looks (gpt / aurora / nebula), each with a dark and a light variant. */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover *{box-sizing:border-box;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#b9a4ff;--dg-accent-strong:#a78bfa;--dg-accent-glow:rgba(167,139,250,.60);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(147,112,255,.42);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 20px rgba(167,139,250,.85),0 0 42px rgba(124,58,237,.5);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 26px rgba(183,156,255,1),0 0 56px rgba(139,92,246,.75);\n  --dg-knob-pulse:dg-knob-pulse 1.5s ease-in-out infinite;\n  --dg-bolt-color:#c4b5fd;--dg-bolt-bg:linear-gradient(150deg,rgba(139,92,246,.30),rgba(76,29,149,.14));\n  --dg-bolt-border:rgba(167,139,250,.26);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(109,40,217,.24);\n  --dg-model-color:rgba(226,224,240,.60);--dg-value-glow:rgba(139,92,246,.50);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#3f8cff 0%,#5b7cff 28%,#7c5cff 55%,#a25cff 78%,#c06bff 100%);\n  --dg-fill-glow:0 0 12px rgba(110,104,255,.34),0 0 24px rgba(160,92,255,.16),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 2px rgba(30,20,90,.32);\n  --dg-fill-glow-apex:0 0 16px rgba(124,108,255,.55),0 0 32px rgba(176,92,255,.28),inset 0 1px 0 rgba(255,255,255,.55);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1c1b24 0%,#14131a 55%,#101017 100%);\n  --dg-card-border:rgba(255,255,255,.09);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.07);\n  --dg-track-bg:rgba(255,255,255,.075);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(59,130,246,.20) 0%,rgba(99,102,241,.22) 45%,rgba(168,85,247,.24) 100%);\n  --dg-reset-color:#8e8ca0;--dg-reset-hover:#e4e0f5;--dg-reset-bg:rgba(255,255,255,.09);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#9befff;--dg-accent-strong:#67e8f9;--dg-accent-glow:rgba(103,232,249,.62);\n  --dg-knob-ring:#f2feff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.60),0 0 16px rgba(103,232,249,.55);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 22px rgba(103,232,249,.92),0 0 44px rgba(52,211,153,.58);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 28px rgba(103,232,249,1),0 0 56px rgba(59,130,246,.72);\n  --dg-knob-pulse:dg-knob-pulse 1.3s ease-in-out infinite;\n  --dg-bolt-color:#a5f3fc;--dg-bolt-bg:linear-gradient(150deg,rgba(34,211,238,.26),rgba(8,145,178,.12));\n  --dg-bolt-border:rgba(103,232,249,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(8,145,178,.28);\n  --dg-model-color:rgba(214,240,248,.62);--dg-value-glow:rgba(34,211,238,.50);\n  --dg-sheen:rgba(214,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b82f6 26%,#8b5cf6 50%,#34d399 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 14px rgba(56,189,248,.48),0 0 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(8,47,73,.42);\n  --dg-fill-glow-apex:0 0 24px rgba(103,232,249,.80),0 0 46px rgba(52,211,153,.46),inset 0 1px 0 rgba(255,255,255,.56);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-card-bg:linear-gradient(155deg,#101c25 0%,#0d1520 55%,#0a1018 100%);\n  --dg-card-border:rgba(125,211,252,.14);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(165,243,252,.08);\n  --dg-track-bg:rgba(165,243,252,.07);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.58),inset 0 0 0 1px rgba(165,243,252,.09),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.17) 0%,rgba(59,130,246,.20) 42%,rgba(52,211,153,.17) 100%);\n  --dg-reset-color:#86aab6;--dg-reset-hover:#e0f8ff;--dg-reset-bg:rgba(125,211,252,.12);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#e4b8ff;--dg-accent-strong:#d8b4fe;--dg-accent-glow:rgba(216,180,254,.65);\n  --dg-knob-ring:#fff5ff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.58),0 0 16px rgba(232,121,249,.58);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(244,114,182,.92),0 0 46px rgba(168,85,247,.62);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 30px rgba(244,114,182,1),0 0 58px rgba(192,132,252,.8);\n  --dg-knob-pulse:dg-knob-pulse 1.4s ease-in-out infinite;\n  --dg-bolt-color:#f0abfc;--dg-bolt-bg:linear-gradient(150deg,rgba(217,70,239,.26),rgba(126,34,206,.14));\n  --dg-bolt-border:rgba(240,171,252,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(162,28,175,.30);\n  --dg-model-color:rgba(236,224,248,.62);--dg-value-glow:rgba(217,70,239,.52);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.20),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 14px rgba(192,132,252,.34),0 0 26px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1b1329 0%,#130e1f 55%,#0d0a16 100%);\n  --dg-card-border:rgba(216,180,254,.15);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.60),0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(243,232,255,.08);\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.18) 0%,rgba(236,72,153,.18) 48%,rgba(99,102,241,.20) 100%);\n  --dg-reset-color:#9d92b0;--dg-reset-hover:#fbeaff;--dg-reset-bg:rgba(240,171,252,.12);\n}\n\n/* Dark uses the same attribute DSH sets on <body>; light is the fallback. */\nbody[data-dg-effort-skin][data-ds-dark-theme] .dsh-claude-effort-popover.dsh-claude-popover-card{color-scheme:dark;}\n\n/* ===== light variants (system light, or DSH switched to light) ===== */\nbody[data-dg-effort-skin]:not([data-ds-dark-theme]) .dsh-claude-effort-popover.dsh-claude-popover-card{\n  color-scheme:light;\n  --dg-accent:#6d4df2;--dg-accent-strong:#5b3df0;--dg-accent-glow:rgba(109,77,242,.08);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(60,40,140,.22),0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(109,77,242,.12),0 0 14px rgba(124,108,255,.32);\n  --dg-knob-shadow-apex:0 3px 12px rgba(60,40,140,.28),0 0 0 1px rgba(255,255,255,.98),0 0 20px rgba(124,92,255,.62),0 0 40px rgba(160,92,255,.34);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(60,40,140,.28),0 0 0 1px #fff,0 0 26px rgba(139,92,246,.88),0 0 54px rgba(124,58,237,.48);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-bolt-color:#7c5cff;--dg-bolt-bg:linear-gradient(150deg,#efeaff,#e4dcff);\n  --dg-bolt-border:rgba(124,92,255,.24);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(109,77,242,.18);\n  --dg-model-color:rgba(28,25,44,.78);--dg-value-glow:rgba(124,92,255,.22);\n  --dg-sheen:rgba(255,255,255,.18);\n  --dg-fill-bg:linear-gradient(90deg,#4f8cff 0%,#6478ff 30%,#8b5cff 58%,#b463ff 82%,#cf7bff 100%);\n  --dg-fill-glow:0 0 10px rgba(110,104,255,.22),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(30,20,90,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(124,108,255,.42),0 0 26px rgba(176,92,255,.20),inset 0 1px 0 rgba(255,255,255,.58);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f7f5ff 58%,#f1effc 100%);\n  --dg-card-border:rgba(40,30,90,.10);\n  --dg-card-shadow:0 22px 48px rgba(40,30,90,.12),0 4px 12px rgba(40,30,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(40,30,90,.075);--dg-track-inset:inset 0 1px 3px rgba(40,30,90,.16),inset 0 0 0 1px rgba(40,30,90,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(79,140,255,.16) 0%,rgba(105,110,255,.16) 45%,rgba(168,92,255,.17) 100%);\n  --dg-reset-color:#5f5a73;--dg-reset-hover:#2a2540;--dg-reset-bg:rgba(40,30,90,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#0e7490;--dg-accent-strong:#0e7490;--dg-accent-glow:rgba(8,145,178,.08);\n  --dg-knob-shadow:0 2px 8px rgba(10,70,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(8,145,178,.14),0 0 14px rgba(34,211,238,.40);\n  --dg-knob-shadow-apex:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 20px rgba(34,211,238,.78),0 0 40px rgba(52,211,153,.42);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 26px rgba(34,211,238,.95),0 0 54px rgba(59,130,246,.55);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-bolt-color:#0e7490;--dg-bolt-bg:linear-gradient(150deg,#dffaff,#ccf5fb);\n  --dg-bolt-border:rgba(8,145,178,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(8,145,178,.16);\n  --dg-model-color:rgba(16,36,46,.80);--dg-value-glow:rgba(8,145,178,.22);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b9bf6 26%,#7c7cf8 50%,#2fd1a0 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 10px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 2px rgba(8,47,73,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(34,211,238,.36),0 0 26px rgba(52,211,153,.18),inset 0 1px 0 rgba(255,255,255,.62);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f1fbfd 58%,#ebf6fb 100%);\n  --dg-card-border:rgba(10,80,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(10,60,80,.12),0 4px 12px rgba(10,60,80,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(10,80,100,.075);--dg-track-inset:inset 0 1px 3px rgba(10,60,80,.17),inset 0 0 0 1px rgba(10,80,100,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.15) 0%,rgba(59,130,246,.15) 42%,rgba(52,211,153,.15) 100%);\n  --dg-reset-color:#4c6b78;--dg-reset-hover:#1e3a47;--dg-reset-bg:rgba(10,80,100,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#a21caf;--dg-accent-strong:#86198f;--dg-accent-glow:rgba(162,28,175,.09);\n  --dg-knob-shadow:0 2px 8px rgba(90,20,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(162,28,175,.14),0 0 14px rgba(232,121,249,.42);\n  --dg-knob-shadow-apex:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 20px rgba(236,72,153,.74),0 0 40px rgba(168,85,247,.46);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 26px rgba(236,72,153,.92),0 0 54px rgba(192,132,252,.62);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-bolt-color:#c026d3;--dg-bolt-bg:linear-gradient(150deg,#fce8ff,#f7d8fb);\n  --dg-bolt-border:rgba(192,38,211,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(162,28,175,.16);\n  --dg-model-color:rgba(38,22,52,.80);--dg-value-glow:rgba(162,28,175,.22);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 12px rgba(192,132,252,.30),0 0 22px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#fbf3ff 58%,#f5effc 100%);\n  --dg-card-border:rgba(70,30,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(60,20,90,.12),0 4px 12px rgba(60,20,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.14) 0%,rgba(236,72,153,.14) 48%,rgba(99,102,241,.15) 100%);\n  --dg-reset-color:#675577;--dg-reset-hover:#3b2448;--dg-reset-bg:rgba(70,30,100,.08);\n}\n\n/* ===== card ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  background:var(--dg-card-bg) !important;\n  border:1px solid var(--dg-card-border) !important;\n  border-radius:20px !important;\n  padding:11px 11px 10px !important;\n  min-width:min(332px,calc(100vw - 16px)) !important;\n  max-width:min(372px,calc(100vw - 16px)) !important;\n  box-shadow:var(--dg-card-shadow) !important;\n  -webkit-backdrop-filter:blur(18px) saturate(135%);\n  backdrop-filter:blur(18px) saturate(135%);\n}\n\n/* ===== structure ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-label,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ends,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ticks,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-matrix,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fx{\n  display:none !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort{\n  position:relative;\n  display:flex;\n  flex-direction:column;\n  gap:0;\n  padding:0;\n  min-width:0;\n  --dsh-claude-effort-knob-width:28px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-head{\n  position:relative;\n  display:block;\n  height:46px;\n  min-width:0;\n  padding:0 26px;\n  margin:0;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value-preview{\n  position:absolute;\n  left:0;\n  right:0;\n  top:0;\n  display:block;\n  text-align:center;\n  font-size:23px;\n  line-height:31px;\n  font-weight:650;\n  letter-spacing:.01em;\n  color:var(--dg-accent) !important;\n  text-shadow:0 0 22px var(--dg-value-glow);\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value-preview,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value-preview{\n  color:var(--dg-model-color) !important;\n  text-shadow:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model{\n  position:absolute;\n  left:0;\n  right:0;\n  top:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:3px;\n  min-width:0;\n  padding:0 30px;\n  font-size:12px;\n  line-height:18px;\n  font-weight:500;\n  letter-spacing:.01em;\n  color:var(--dg-model-color);\n  text-align:center;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model[hidden]{display:none !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model svg{flex:none;width:12px;height:12px;opacity:.55;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle{\n  position:absolute;\n  left:0;\n  top:1px;\n  width:30px;\n  height:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  padding:0;\n  border-radius:9px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:5;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:active{transform:scale(.94);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle svg{\n  display:block;\n  width:17px;\n  height:17px;\n  filter:drop-shadow(0 0 3px var(--dg-accent-glow));\n  transition:transform .3s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover svg{transform:rotate(18deg) scale(1.06);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]){\n  position:absolute;\n  right:0;\n  top:1px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:30px;\n  height:30px;\n  margin:0;\n  padding:0;\n  border:0 !important;\n  border-radius:50%;\n  background:transparent !important;\n  color:transparent !important;\n  font-size:0 !important;\n  line-height:0;\n  cursor:pointer;\n  transition:background-color .16s ease,transform .16s ease;\n  z-index:4;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden])::before{\n  content:\"\";\n  width:17px;\n  height:17px;\n  background-color:var(--dg-reset-color);\n  -webkit-mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  transition:background-color .16s ease,transform .35s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover{background:var(--dg-reset-bg) !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover::before{background-color:var(--dg-reset-hover);transform:rotate(-40deg);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):active{transform:scale(.92);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default[aria-pressed=\"true\"]:not([hidden])::before{background-color:var(--dg-accent-strong);}\n\n/* ===== track, fill, canvas, knob ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track{\n  position:relative;\n  height:32px;\n  margin-top:8px;\n  cursor:pointer;\n  touch-action:none;\n  border-radius:999px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track::before{\n  content:\"\";\n  position:absolute;\n  left:0;\n  right:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  background:var(--dg-track-bg) !important;\n  box-shadow:var(--dg-track-inset) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  overflow:hidden;\n  background:var(--dg-fill-bg) !important;\n  background-size:200% 100% !important;\n  box-shadow:var(--dg-fill-glow) !important;\n  animation:var(--dg-flow) !important;\n  will-change:background-position;\n  pointer-events:none;\n  z-index:1;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill{\n  opacity:1 !important;\n  background-size:220% 100% !important;\n  box-shadow:var(--dg-fill-glow-apex) !important;\n  animation:var(--dg-flow-apex) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:inherit;\n  pointer-events:none;\n  background:linear-gradient(105deg,transparent 18%,var(--dg-sheen) 42%,rgba(255,255,255,.06) 54%,transparent 74%);\n  background-size:260% 100%;\n  background-repeat:no-repeat;\n  animation:dg-sheen 1.9s linear infinite;\n  mix-blend-mode:screen;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-canvas{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  width:100%;\n  display:block;\n  border-radius:999px;\n  overflow:hidden;\n  pointer-events:none;\n  z-index:2;\n  transition:opacity .2s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dg-canvas,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dg-canvas{opacity:.25;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  position:absolute;\n  left:0;\n  top:50%;\n  width:28px !important;\n  height:28px !important;\n  margin-top:-14px !important;\n  border-radius:50% !important;\n  corner-shape:round;\n  background-color:var(--dg-knob-ring) !important;\n  box-shadow:var(--dg-knob-shadow);\n  z-index:3;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{\n  box-shadow:var(--dg-knob-shadow-apex);\n  animation:var(--dg-knob-pulse) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-knob{opacity:0;pointer-events:none;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-fill{opacity:0;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track:focus-visible{\n  outline:2px solid var(--dg-accent-strong) !important;\n  outline-offset:3px;\n  border-radius:999px;\n}\n\n@keyframes dg-flow-x{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}\n@keyframes dg-sheen{0%{background-position:220% 0;}100%{background-position:-120% 0;}}\n@keyframes dg-knob-pulse{0%,100%{box-shadow:var(--dg-knob-shadow-apex);}50%{box-shadow:var(--dg-knob-shadow-pulse);}}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n\n/* ===== themed knob skins ===== */\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #fbfaff 50%, #ede9ff 76%, #cdc2ff 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(124,92,255,.18),0 2px 6px rgba(30,20,80,.32),0 0 16px rgba(124,108,255,.42);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #f5ffff 50%, #d2f7f0 76%, #9fe5df 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(8,145,178,.16),0 2px 6px rgba(10,60,70,.30),0 0 16px rgba(34,211,238,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:radial-gradient(circle at 50% 50%, #000000 0%, #000000 46%, #070210 58%, #180a2c 76%, #2a1145 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 12px rgba(236,72,153,.62),0 0 24px rgba(168,85,247,.45);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  left:-9px;\n  right:-9px;\n  top:1px;\n  bottom:1px;\n  border-radius:50%;\n  pointer-events:none;\n  background:conic-gradient(from 205deg,rgba(255,255,255,0) 0deg,rgba(255,228,186,.92) 32deg,rgba(255,154,213,.98) 78deg,rgba(232,121,249,.96) 122deg,rgba(168,85,247,.92) 166deg,rgba(125,211,252,.8) 212deg,rgba(255,255,255,.08) 264deg,rgba(255,255,255,0) 312deg,rgba(255,255,255,0) 360deg);\n  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));\n  transform:rotate(-14deg) scaleY(.4);\n  filter:blur(.25px) drop-shadow(0 0 3px rgba(236,72,153,.78));\n  opacity:.9;\n  z-index:-1;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  inset:4.6px;\n  border-radius:50%;\n  pointer-events:none;\n  border:1.15px solid rgba(255,236,255,.92);\n  box-shadow:0 0 5px rgba(244,114,182,.95),0 0 10px rgba(192,132,252,.65),inset 0 0 4px rgba(255,255,255,.4);\n  opacity:.9;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::before{\n  opacity:1;\n  filter:blur(.25px) drop-shadow(0 0 5px rgba(255,154,213,1));\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{\n  box-shadow:0 0 7px rgba(255,180,240,1),0 0 14px rgba(192,132,252,.8),inset 0 0 5px rgba(255,255,255,.5);\n  animation:dg-blackhole-pulse 2.6s ease-in-out infinite;\n}\n@keyframes dg-blackhole-pulse{\n  0%,100%{opacity:.82;}\n  50%{opacity:1;}\n}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob::after{animation:none !important;}\n\n/* ===== composer trigger: tint the effort label with the active style ===== */\nbody[data-dg-effort-skin]{\n  --dg-trigger-ink:linear-gradient(90deg,#2563eb 0%,#4f46e5 48%,#9333ea 100%);\n  --dg-trigger-glow:rgba(109,77,242,.30);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(79,70,229,.36);\n  --dg-trigger-border-hover:rgba(79,70,229,.56);\n  --dg-trigger-ring:rgba(109,77,242,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme]{\n  --dg-trigger-ink:linear-gradient(90deg,#7cc4ff 0%,#a79bff 48%,#e0a6ff 100%);\n  --dg-trigger-glow:rgba(167,139,250,.45);\n  --dg-trigger-surface:rgba(167,139,250,.06);\n  --dg-trigger-surface-hover:rgba(167,139,250,.09);\n  --dg-trigger-border:rgba(167,139,250,.38);\n  --dg-trigger-border-hover:rgba(196,181,253,.62);\n  --dg-trigger-ring:rgba(167,139,250,.20);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#0e7490 0%,#2563eb 48%,#047857 100%);\n  --dg-trigger-glow:rgba(8,145,178,.26);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(8,145,178,.38);\n  --dg-trigger-border-hover:rgba(8,145,178,.58);\n  --dg-trigger-ring:rgba(8,145,178,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#67e8f9 0%,#7dd3fc 48%,#6ee7b7 100%);\n  --dg-trigger-glow:rgba(103,232,249,.42);\n  --dg-trigger-surface:rgba(103,232,249,.06);\n  --dg-trigger-surface-hover:rgba(103,232,249,.09);\n  --dg-trigger-border:rgba(103,232,249,.36);\n  --dg-trigger-border-hover:rgba(165,243,252,.62);\n  --dg-trigger-ring:rgba(103,232,249,.18);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#be185d 0%,#a21caf 48%,#7c3aed 100%);\n  --dg-trigger-glow:rgba(162,28,175,.26);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(162,28,175,.36);\n  --dg-trigger-border-hover:rgba(162,28,175,.56);\n  --dg-trigger-ring:rgba(162,28,175,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#f9a8d4 0%,#e879f9 48%,#b69cff 100%);\n  --dg-trigger-glow:rgba(232,121,249,.44);\n  --dg-trigger-surface:rgba(232,121,249,.06);\n  --dg-trigger-surface-hover:rgba(232,121,249,.09);\n  --dg-trigger-border:rgba(232,121,249,.36);\n  --dg-trigger-border-hover:rgba(249,168,212,.62);\n  --dg-trigger-ring:rgba(232,121,249,.18);\n}\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  body[data-dg-effort-skin] .dsh-claude-effort-btn .dsh-claude-effort-btn-label{\n    color:transparent;\n    -webkit-text-fill-color:transparent;\n    background-image:var(--dg-trigger-ink);\n    -webkit-background-clip:text;\n    background-clip:text;\n    background-repeat:no-repeat;\n    filter:drop-shadow(0 0 6px var(--dg-trigger-glow));\n  }\n}\n\n/* ===== v2 standalone effort entry: themed pill trigger (independent class names only) ===== */\nbody[data-dg-effort-skin] .dg-effort-entry-trigger{\n  display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;max-width:100%;height:28px;margin:0 4px;padding:0 9px;\n  border:1px solid var(--dg-trigger-border,rgba(127,127,140,.24));border-radius:999px;\n  background:var(--dg-trigger-surface,rgba(255,255,255,.72));\n  color:var(--dsw-alias-label-secondary,#5f5f6b);\n  font-family:inherit;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;\n  box-shadow:0 1px 2px rgba(20,20,40,.05);\n  transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger:hover{\n  background:var(--dg-trigger-surface-hover,rgba(255,255,255,.94));\n  border-color:var(--dg-trigger-border-hover,rgba(127,127,140,.36));\n  color:var(--dsw-alias-label-primary,#1f1f24);\n  box-shadow:0 0 0 3px var(--dg-trigger-ring,rgba(127,127,140,.12)),0 1px 2px rgba(20,20,40,.06);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger:focus-visible{\n  outline:2px solid var(--dg-accent-strong,currentColor);outline-offset:3px;\n}\nbody[data-dg-effort-skin] .dg-effort-entry-value{font-weight:650;color:var(--dsw-alias-label-primary,#1f1f24);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger{\n  color:var(--dsw-alias-label-secondary,#b7b7c4);\n  background:var(--dg-trigger-surface,rgba(167,139,250,.06));\n  border-color:var(--dg-trigger-border,rgba(167,139,250,.38));\n  box-shadow:0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger:hover{\n  background:var(--dg-trigger-surface-hover,rgba(167,139,250,.09));\n  border-color:var(--dg-trigger-border-hover,rgba(196,181,253,.62));\n  color:var(--dsw-alias-label-primary,#f2f2f7);\n  box-shadow:0 0 0 3px var(--dg-trigger-ring,rgba(167,139,250,.20)),0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-value{color:var(--dsw-alias-label-primary,#f2f2f7);}\n\n/* Themed gradient value: only in the normal standalone state; solid fallback for read-only, locked, long names and forced colors. */\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  @media (forced-colors: none){\n    body[data-dg-effort-skin] .dg-effort-entry-trigger:not([data-dg-effort-locked=\"true\"]):not([data-dg-effort-readonly=\"true\"]):not([data-dg-effort-long-value=\"true\"]) .dg-effort-entry-value{\n      color:transparent;-webkit-text-fill-color:transparent;\n      background-image:var(--dg-trigger-ink);\n      -webkit-background-clip:text;background-clip:text;\n      background-repeat:no-repeat;\n      filter:drop-shadow(0 0 4px var(--dg-trigger-glow));\n    }\n  }\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value{color:var(--dsw-alias-label-secondary,#5f5f6b);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value{color:var(--dsw-alias-label-secondary,#b7b7c4);}\n\n/* Visible state label in addition to color, so read-only and unsettled states are never color-only. */\nbody[data-dg-effort-skin] .dg-effort-entry-state{\n  display:inline-flex;align-items:center;flex:none;height:17px;margin-left:1px;padding:0 5px;border-radius:999px;\n  border:1px solid currentColor;color:var(--dsw-alias-label-secondary,#5f5f6b);font-size:10px;font-weight:650;line-height:1;letter-spacing:.02em;white-space:nowrap;\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-state{color:var(--dsw-alias-label-secondary,#b7b7c4);}\n\nbody[data-dg-effort-skin] .dg-effort-dialog{\n  position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:2147483000;width:min(360px,calc(100vw - 16px));max-width:calc(100vw - 16px);\n  padding:0;border:0;border-radius:0;background:transparent;color:var(--dsw-alias-label-primary,#1f1f24);box-shadow:none;\n  font-family:inherit;font-size:13px;line-height:1.5;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog *{box-sizing:border-box;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog{color:var(--dsw-alias-label-primary,#f2f2f7);}\nbody[data-dg-effort-skin] .dg-effort-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-title{font-size:13px;font-weight:650;letter-spacing:.01em;}\nbody[data-dg-effort-skin] .dg-effort-dialog-badge{\n  flex:none;padding:1px 7px;border-radius:999px;border:1px solid rgba(127,127,140,.28);\n  color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-current{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 9px;border-radius:8px;background:rgba(127,127,140,.10);}\nbody[data-dg-effort-skin] .dg-effort-dialog-caption{color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-value{font-size:13px;font-weight:650;text-align:right;overflow-wrap:anywhere;}\nbody[data-dg-effort-skin] .dg-effort-dialog-note{margin-top:5px;color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;}\nbody[data-dg-effort-skin] .dg-effort-levels{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-level{\n  padding:2px 9px;border-radius:999px;border:1px solid rgba(127,127,140,.24);background:transparent;color:var(--dsw-alias-label-secondary,#6b6b76);\n  font-family:inherit;font-size:11px;font-weight:500;line-height:1.4;white-space:nowrap;cursor:pointer;\n  transition:background-color .14s ease,border-color .14s ease,color .14s ease;\n}\nbody[data-dg-effort-skin] .dg-effort-level:hover:not(:disabled){background:rgba(127,127,140,.12);color:var(--dsw-alias-label-primary,#1f1f24);}\nbody[data-dg-effort-skin] .dg-effort-level:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7c6cff);outline-offset:1px;}\nbody[data-dg-effort-skin] .dg-effort-level:disabled{opacity:.55;cursor:not-allowed;}\nbody[data-dg-effort-skin] .dg-effort-level[data-current=\"true\"]{\n  border-color:rgba(124,108,255,.55);color:var(--dsw-alias-label-primary,#1f1f24);background:rgba(124,108,255,.10);font-weight:650;\n}\nbody[data-dg-effort-skin] .dg-effort-level[data-draft=\"true\"]{\n  border-color:#6d5df6;background:#6d5df6;color:#ffffff;font-weight:650;box-shadow:0 1px 3px rgba(76,58,180,.28);\n}\nbody[data-dg-effort-skin] .dg-effort-level[data-draft=\"true\"][data-current=\"true\"]{border-color:#6d5df6;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level{color:var(--dsw-alias-label-secondary,#b7b7c4);border-color:rgba(255,255,255,.16);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level:hover:not(:disabled){background:rgba(255,255,255,.09);color:var(--dsw-alias-label-primary,#f2f2f7);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level[data-current=\"true\"]{color:var(--dsw-alias-label-primary,#f2f2f7);background:rgba(124,108,255,.18);border-color:rgba(160,148,255,.55);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level[data-draft=\"true\"]{border-color:#8b7cff;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status{\n  margin-top:7px;padding:6px 8px;border-radius:7px;font-size:12px;line-height:1.45;overflow-wrap:anywhere;\n  border:1px solid transparent;background:rgba(127,127,140,.10);color:var(--dsw-alias-label-secondary,#5f5f6b);\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"info\"]{border-color:rgba(96,120,255,.28);background:rgba(96,120,255,.09);}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"ok\"]{border-color:rgba(22,163,74,.30);background:rgba(22,163,74,.10);color:#166534;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"warn\"]{border-color:rgba(217,119,6,.32);background:rgba(217,119,6,.10);color:#92400e;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"error\"]{border-color:rgba(220,38,38,.30);background:rgba(220,38,38,.08);color:#991b1b;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"ok\"]{color:#86efac;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"warn\"]{color:#fcd34d;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"error\"]{color:#fca5a5;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-dg-effort-hidden=\"true\"],\nbody[data-dg-effort-skin] .dg-effort-dialog-hint[data-dg-effort-hidden=\"true\"]{visibility:hidden;}\nbody[data-dg-effort-skin] .dg-effort-dialog-hint-area{margin-top:7px;min-height:1.45em;font-size:12px;line-height:1.45;}\nbody[data-dg-effort-skin] .dg-effort-dialog-hint{margin:0;color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;line-height:1.45;}\nbody[data-dg-effort-skin] .dg-effort-dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-close,\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm{\n  height:27px;padding:0 11px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2,rgba(20,20,30,.16));\n  background:transparent;color:inherit;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-close:hover{background:rgba(127,127,140,.12);}\nbody[data-dg-effort-skin] .dg-effort-dialog-close:focus-visible,\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7c6cff);outline-offset:1px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm{border-color:#6d5df6;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:hover:not(:disabled){background:#5c4be8;border-color:#5c4be8;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:disabled{opacity:.45;cursor:not-allowed;background:rgba(124,108,255,.16);border-color:rgba(124,108,255,.26);color:var(--dsw-alias-label-secondary,#6b6b76);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-close{border-color:var(--dsw-alias-border-l2,rgba(255,255,255,.2));}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-close:hover{background:rgba(255,255,255,.09);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-confirm:disabled{color:var(--dsw-alias-label-secondary,#b7b7c4);background:rgba(124,108,255,.14);border-color:rgba(160,148,255,.24);}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n  border-color:rgba(217,119,6,.46);background:rgba(217,119,6,.08);\n  box-shadow:0 1px 2px rgba(120,53,15,.06);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]:hover{\n  border-color:rgba(180,83,9,.60);background:rgba(217,119,6,.12);\n  box-shadow:0 0 0 3px rgba(217,119,6,.12),0 1px 2px rgba(120,53,15,.08);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{color:#b45309;}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:#92400e;border-color:rgba(146,64,14,.55);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n  border-color:rgba(252,211,77,.36);background:rgba(252,211,77,.10);\n  box-shadow:0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]:hover{\n  border-color:rgba(252,211,77,.60);background:rgba(252,211,77,.15);\n  box-shadow:0 0 0 3px rgba(252,211,77,.14),0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{color:#fcd34d;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:#fcd34d;border-color:rgba(252,211,77,.55);}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dg-effort-entry-trigger{transition:none;}\n}\n@media (forced-colors: active){\n  body[data-dg-effort-skin] .dg-effort-entry-trigger,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"],\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n    background:ButtonFace;border-color:ButtonText;color:ButtonText;box-shadow:none;\n  }\n  body[data-dg-effort-skin] .dg-effort-entry-trigger:hover,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger:hover{border-color:Highlight;color:ButtonText;box-shadow:none;}\n  body[data-dg-effort-skin] .dg-effort-entry-trigger .dg-effort-entry-value,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{\n    color:ButtonText;-webkit-text-fill-color:ButtonText;background-image:none;filter:none;\n  }\n  body[data-dg-effort-skin] .dg-effort-entry-state,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-state,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:ButtonText;border-color:ButtonText;}\n}\n\n/* ===== v2 standalone themed slider: GPT / Aurora / Nebula reuse the existing card variables and particle engines ===== */\nbody[data-dg-effort-skin] .dg-effort-visual{position:relative;width:min(360px,calc(100vw - 16px)) !important;max-width:calc(100vw - 16px) !important;color:var(--dsw-alias-label-primary,#1f1f24);font-family:inherit;font-size:13px;line-height:1.5;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-head{position:relative;display:block;height:46px;min-width:0;padding:0 26px;margin:0;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-visual-value{\n  position:absolute;left:0;right:0;top:0;display:block;text-align:center;font-size:23px;line-height:31px;font-weight:650;letter-spacing:.01em;\n  color:var(--dg-accent) !important;text-shadow:0 0 22px var(--dg-value-glow);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-default] .dg-effort-visual-value,\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-empty] .dg-effort-visual-value{color:var(--dg-model-color) !important;text-shadow:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-badge{\n  position:absolute;right:0;top:4px;z-index:6;padding:1px 7px;border-radius:999px;border:1px solid var(--dg-card-border,rgba(127,127,140,.28));\n  background:rgba(127,127,140,.10);color:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));font-size:9px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-track{cursor:default;touch-action:none;user-select:none;-webkit-user-select:none;height:44px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-interactive=\"true\"] .dsh-claude-effort-track{cursor:pointer;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-track{cursor:grabbing;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging]{user-select:none;-webkit-user-select:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-range{\n  position:absolute;left:0;top:50%;width:100%;height:38px;margin:-19px 0 0;padding:0;z-index:8;opacity:0;pointer-events:none;\n  -webkit-appearance:none;appearance:none;background:transparent;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-track:has(.dg-effort-range:focus-visible){outline:2px solid var(--dg-accent-strong) !important;outline-offset:3px;border-radius:999px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-ticks{position:absolute;inset:0;z-index:4;pointer-events:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick{\n  position:absolute;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;\n  background:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));opacity:.55;\n  transition:width .15s ease-out,height .15s ease-out,margin .15s ease-out,opacity .15s ease-out,background-color .15s ease-out;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick[data-active=\"true\"]{\n  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;opacity:1;background:var(--dg-accent-strong);box-shadow:0 0 8px var(--dg-value-glow);\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label{\n  position:absolute;bottom:1px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\n  color:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));font-size:9px;font-weight:600;line-height:1;letter-spacing:.02em;opacity:.74;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label[data-dg-effort-tick-label=\"first\"]{left:0;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label[data-dg-effort-tick-label=\"last\"]{right:0;text-align:right;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dense] .dg-effort-tick-label{display:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-fill{transition:width .15s ease-out;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-knob{transition:left .15s ease-out;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-knob{transition:none !important;}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick{transition:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dg-effort-tick{transition:none !important;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-visual-meta{display:block;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-current{padding:6px 9px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-status{margin-top:6px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-levels{margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-hint-area{margin-top:6px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-actions{margin-top:7px;}\n";
+window.__DSH_EFFORT_GPT_SKIN_CSS__ = "/* dsh-effort-gpt-skin — overlay styles for the Claude-style reasoning effort popup.\n   Three looks (gpt / aurora / nebula), each with a dark and a light variant. */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover *{box-sizing:border-box;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#b9a4ff;--dg-accent-strong:#a78bfa;--dg-accent-glow:rgba(167,139,250,.60);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(147,112,255,.42);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 20px rgba(167,139,250,.85),0 0 42px rgba(124,58,237,.5);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 26px rgba(183,156,255,1),0 0 56px rgba(139,92,246,.75);\n  --dg-knob-pulse:dg-knob-pulse 1.5s ease-in-out infinite;\n  --dg-bolt-color:#c4b5fd;--dg-bolt-bg:linear-gradient(150deg,rgba(139,92,246,.30),rgba(76,29,149,.14));\n  --dg-bolt-border:rgba(167,139,250,.26);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(109,40,217,.24);\n  --dg-model-color:rgba(226,224,240,.60);--dg-value-glow:rgba(139,92,246,.50);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#3f8cff 0%,#5b7cff 28%,#7c5cff 55%,#a25cff 78%,#c06bff 100%);\n  --dg-fill-glow:0 0 12px rgba(110,104,255,.34),0 0 24px rgba(160,92,255,.16),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 2px rgba(30,20,90,.32);\n  --dg-fill-glow-apex:0 0 16px rgba(124,108,255,.55),0 0 32px rgba(176,92,255,.28),inset 0 1px 0 rgba(255,255,255,.55);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1c1b24 0%,#14131a 55%,#101017 100%);\n  --dg-card-border:rgba(255,255,255,.09);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.07);\n  --dg-track-bg:rgba(255,255,255,.075);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(59,130,246,.20) 0%,rgba(99,102,241,.22) 45%,rgba(168,85,247,.24) 100%);\n  --dg-reset-color:#8e8ca0;--dg-reset-hover:#e4e0f5;--dg-reset-bg:rgba(255,255,255,.09);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#9befff;--dg-accent-strong:#67e8f9;--dg-accent-glow:rgba(103,232,249,.62);\n  --dg-knob-ring:#f2feff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.60),0 0 16px rgba(103,232,249,.55);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 22px rgba(103,232,249,.92),0 0 44px rgba(52,211,153,.58);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 28px rgba(103,232,249,1),0 0 56px rgba(59,130,246,.72);\n  --dg-knob-pulse:dg-knob-pulse 1.3s ease-in-out infinite;\n  --dg-bolt-color:#a5f3fc;--dg-bolt-bg:linear-gradient(150deg,rgba(34,211,238,.26),rgba(8,145,178,.12));\n  --dg-bolt-border:rgba(103,232,249,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(8,145,178,.28);\n  --dg-model-color:rgba(214,240,248,.62);--dg-value-glow:rgba(34,211,238,.50);\n  --dg-sheen:rgba(214,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b82f6 26%,#8b5cf6 50%,#34d399 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 14px rgba(56,189,248,.48),0 0 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(8,47,73,.42);\n  --dg-fill-glow-apex:0 0 24px rgba(103,232,249,.80),0 0 46px rgba(52,211,153,.46),inset 0 1px 0 rgba(255,255,255,.56);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-card-bg:linear-gradient(155deg,#101c25 0%,#0d1520 55%,#0a1018 100%);\n  --dg-card-border:rgba(125,211,252,.14);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.58),0 6px 18px rgba(0,0,0,.40),inset 0 1px 0 rgba(165,243,252,.08);\n  --dg-track-bg:rgba(165,243,252,.07);--dg-track-inset:inset 0 1px 3px rgba(0,0,0,.58),inset 0 0 0 1px rgba(165,243,252,.09),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.17) 0%,rgba(59,130,246,.20) 42%,rgba(52,211,153,.17) 100%);\n  --dg-reset-color:#86aab6;--dg-reset-hover:#e0f8ff;--dg-reset-bg:rgba(125,211,252,.12);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#e4b8ff;--dg-accent-strong:#d8b4fe;--dg-accent-glow:rgba(216,180,254,.65);\n  --dg-knob-ring:#fff5ff;\n  --dg-knob-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.58),0 0 16px rgba(232,121,249,.58);\n  --dg-knob-shadow-apex:0 2px 10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(244,114,182,.92),0 0 46px rgba(168,85,247,.62);\n  --dg-knob-shadow-pulse:0 2px 10px rgba(0,0,0,.5),0 0 0 1px #fff,0 0 30px rgba(244,114,182,1),0 0 58px rgba(192,132,252,.8);\n  --dg-knob-pulse:dg-knob-pulse 1.4s ease-in-out infinite;\n  --dg-bolt-color:#f0abfc;--dg-bolt-bg:linear-gradient(150deg,rgba(217,70,239,.26),rgba(126,34,206,.14));\n  --dg-bolt-border:rgba(240,171,252,.28);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 14px rgba(162,28,175,.30);\n  --dg-model-color:rgba(236,224,248,.62);--dg-value-glow:rgba(217,70,239,.52);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.20),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 14px rgba(192,132,252,.34),0 0 26px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-card-bg:linear-gradient(155deg,#1b1329 0%,#130e1f 55%,#0d0a16 100%);\n  --dg-card-border:rgba(216,180,254,.15);\n  --dg-card-shadow:0 22px 56px rgba(0,0,0,.60),0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(243,232,255,.08);\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.18) 0%,rgba(236,72,153,.18) 48%,rgba(99,102,241,.20) 100%);\n  --dg-reset-color:#9d92b0;--dg-reset-hover:#fbeaff;--dg-reset-bg:rgba(240,171,252,.12);\n}\n\n/* Dark uses the same attribute DSH sets on <body>; light is the fallback. */\nbody[data-dg-effort-skin][data-ds-dark-theme] .dsh-claude-effort-popover.dsh-claude-popover-card{color-scheme:dark;}\n\n/* ===== light variants (system light, or DSH switched to light) ===== */\nbody[data-dg-effort-skin]:not([data-ds-dark-theme]) .dsh-claude-effort-popover.dsh-claude-popover-card{\n  color-scheme:light;\n  --dg-accent:#6d4df2;--dg-accent-strong:#5b3df0;--dg-accent-glow:rgba(109,77,242,.08);\n  --dg-knob-ring:#ffffff;\n  --dg-knob-shadow:0 2px 8px rgba(60,40,140,.22),0 0 0 1px rgba(255,255,255,.95),0 0 0 2px rgba(109,77,242,.12),0 0 14px rgba(124,108,255,.32);\n  --dg-knob-shadow-apex:0 3px 12px rgba(60,40,140,.28),0 0 0 1px rgba(255,255,255,.98),0 0 20px rgba(124,92,255,.62),0 0 40px rgba(160,92,255,.34);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(60,40,140,.28),0 0 0 1px #fff,0 0 26px rgba(139,92,246,.88),0 0 54px rgba(124,58,237,.48);\n  --dg-flow:dg-flow-x 7s ease-in-out infinite;--dg-flow-apex:dg-flow-x 2.2s ease-in-out infinite;\n  --dg-bolt-color:#7c5cff;--dg-bolt-bg:linear-gradient(150deg,#efeaff,#e4dcff);\n  --dg-bolt-border:rgba(124,92,255,.24);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(109,77,242,.18);\n  --dg-model-color:rgba(28,25,44,.78);--dg-value-glow:rgba(124,92,255,.22);\n  --dg-sheen:rgba(255,255,255,.18);\n  --dg-fill-bg:linear-gradient(90deg,#4f8cff 0%,#6478ff 30%,#8b5cff 58%,#b463ff 82%,#cf7bff 100%);\n  --dg-fill-glow:0 0 10px rgba(110,104,255,.22),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 2px rgba(30,20,90,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(124,108,255,.42),0 0 26px rgba(176,92,255,.20),inset 0 1px 0 rgba(255,255,255,.58);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f7f5ff 58%,#f1effc 100%);\n  --dg-card-border:rgba(40,30,90,.10);\n  --dg-card-shadow:0 22px 48px rgba(40,30,90,.12),0 4px 12px rgba(40,30,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(40,30,90,.075);--dg-track-inset:inset 0 1px 3px rgba(40,30,90,.16),inset 0 0 0 1px rgba(40,30,90,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(79,140,255,.16) 0%,rgba(105,110,255,.16) 45%,rgba(168,92,255,.17) 100%);\n  --dg-reset-color:#5f5a73;--dg-reset-hover:#2a2540;--dg-reset-bg:rgba(40,30,90,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#0e7490;--dg-accent-strong:#0e7490;--dg-accent-glow:rgba(8,145,178,.08);\n  --dg-knob-shadow:0 2px 8px rgba(10,70,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(8,145,178,.14),0 0 14px rgba(34,211,238,.40);\n  --dg-knob-shadow-apex:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 20px rgba(34,211,238,.78),0 0 40px rgba(52,211,153,.42);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(10,70,90,.28),0 0 0 1px #fff,0 0 26px rgba(34,211,238,.95),0 0 54px rgba(59,130,246,.55);\n  --dg-flow:dg-flow-x 5s linear infinite;--dg-flow-apex:dg-flow-x 1.7s linear infinite;\n  --dg-bolt-color:#0e7490;--dg-bolt-bg:linear-gradient(150deg,#dffaff,#ccf5fb);\n  --dg-bolt-border:rgba(8,145,178,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(8,145,178,.16);\n  --dg-model-color:rgba(16,36,46,.80);--dg-value-glow:rgba(8,145,178,.22);\n  --dg-sheen:rgba(255,255,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#22d3ee 0%,#3b9bf6 26%,#7c7cf8 50%,#2fd1a0 78%,#22d3ee 100%);\n  --dg-fill-glow:0 0 10px rgba(56,189,248,.22),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 2px rgba(8,47,73,.28);\n  --dg-fill-glow-apex:0 0 14px rgba(34,211,238,.36),0 0 26px rgba(52,211,153,.18),inset 0 1px 0 rgba(255,255,255,.62);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#f1fbfd 58%,#ebf6fb 100%);\n  --dg-card-border:rgba(10,80,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(10,60,80,.12),0 4px 12px rgba(10,60,80,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:rgba(10,80,100,.075);--dg-track-inset:inset 0 1px 3px rgba(10,60,80,.17),inset 0 0 0 1px rgba(10,80,100,.06),0 1px 0 #fff;\n  --dg-canvas-wash:linear-gradient(90deg,rgba(34,211,238,.15) 0%,rgba(59,130,246,.15) 42%,rgba(52,211,153,.15) 100%);\n  --dg-reset-color:#4c6b78;--dg-reset-hover:#1e3a47;--dg-reset-bg:rgba(10,80,100,.08);\n}\nbody[data-dg-effort-skin]:not([data-ds-dark-theme])[data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  --dg-accent:#a21caf;--dg-accent-strong:#86198f;--dg-accent-glow:rgba(162,28,175,.09);\n  --dg-knob-shadow:0 2px 8px rgba(90,20,90,.24),0 0 0 1px #fff,0 0 0 2px rgba(162,28,175,.14),0 0 14px rgba(232,121,249,.42);\n  --dg-knob-shadow-apex:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 20px rgba(236,72,153,.74),0 0 40px rgba(168,85,247,.46);\n  --dg-knob-shadow-pulse:0 3px 12px rgba(90,20,90,.28),0 0 0 1px #fff,0 0 26px rgba(236,72,153,.92),0 0 54px rgba(192,132,252,.62);\n  --dg-flow:dg-flow-x 9s ease-in-out infinite;--dg-flow-apex:dg-flow-x 4.5s ease-in-out infinite;\n  --dg-bolt-color:#c026d3;--dg-bolt-bg:linear-gradient(150deg,#fce8ff,#f7d8fb);\n  --dg-bolt-border:rgba(192,38,211,.22);--dg-bolt-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 10px rgba(162,28,175,.16);\n  --dg-model-color:rgba(38,22,52,.80);--dg-value-glow:rgba(162,28,175,.22);\n  --dg-sheen:rgba(255,235,255,.16);\n  --dg-fill-bg:linear-gradient(90deg,#090616 0%,#130b28 28%,#1d0e36 52%,#2b1145 76%,#381456 100%);\n  --dg-fill-glow:0 0 8px rgba(168,85,247,.18),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 2px rgba(0,0,0,.6);\n  --dg-fill-glow-apex:0 0 12px rgba(192,132,252,.30),0 0 22px rgba(124,58,237,.18),inset 0 1px 0 rgba(255,255,255,.10);\n  --dg-card-bg:linear-gradient(155deg,#ffffff 0%,#fbf3ff 58%,#f5effc 100%);\n  --dg-card-border:rgba(70,30,100,.11);\n  --dg-card-shadow:0 22px 48px rgba(60,20,90,.12),0 4px 12px rgba(60,20,90,.07),inset 0 1px 0 #fff;\n  --dg-track-bg:linear-gradient(90deg,#04030a 0%,#070512 50%,#04030a 100%);--dg-track-inset:inset 0 1px 4px rgba(0,0,0,.9),inset 0 0 0 1px rgba(216,180,254,.14),0 1px 0 rgba(255,255,255,.04);\n  --dg-canvas-wash:linear-gradient(90deg,rgba(168,85,247,.14) 0%,rgba(236,72,153,.14) 48%,rgba(99,102,241,.15) 100%);\n  --dg-reset-color:#675577;--dg-reset-hover:#3b2448;--dg-reset-bg:rgba(70,30,100,.08);\n}\n\n/* ===== card ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover.dsh-claude-popover-card{\n  background:var(--dg-card-bg) !important;\n  border:1px solid var(--dg-card-border) !important;\n  border-radius:20px !important;\n  padding:11px 11px 10px !important;\n  min-width:min(332px,calc(100vw - 16px)) !important;\n  max-width:min(372px,calc(100vw - 16px)) !important;\n  box-shadow:var(--dg-card-shadow) !important;\n  -webkit-backdrop-filter:blur(18px) saturate(135%);\n  backdrop-filter:blur(18px) saturate(135%);\n}\n\n/* ===== structure ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-label,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ends,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-ticks,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-matrix,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fx{\n  display:none !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort{\n  position:relative;\n  display:flex;\n  flex-direction:column;\n  gap:0;\n  padding:0;\n  min-width:0;\n  --dsh-claude-effort-knob-width:28px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-head{\n  position:relative;\n  display:block;\n  height:46px;\n  min-width:0;\n  padding:0 26px;\n  margin:0;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-value-preview{\n  position:absolute;\n  left:0;\n  right:0;\n  top:0;\n  display:block;\n  text-align:center;\n  font-size:23px;\n  line-height:31px;\n  font-weight:650;\n  letter-spacing:.01em;\n  color:var(--dg-accent) !important;\n  text-shadow:0 0 22px var(--dg-value-glow);\n  overflow:hidden;\n  text-overflow:ellipsis;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-value-preview,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dsh-claude-effort-value-preview{\n  color:var(--dg-model-color) !important;\n  text-shadow:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model{\n  position:absolute;\n  left:0;\n  right:0;\n  top:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  gap:3px;\n  min-width:0;\n  padding:0 30px;\n  font-size:12px;\n  line-height:18px;\n  font-weight:500;\n  letter-spacing:.01em;\n  color:var(--dg-model-color);\n  text-align:center;\n  white-space:nowrap;\n  pointer-events:none;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model[hidden]{display:none !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-model svg{flex:none;width:12px;height:12px;opacity:.55;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle{\n  position:absolute;\n  left:0;\n  top:1px;\n  width:30px;\n  height:30px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  padding:0;\n  border-radius:9px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:5;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:active{transform:scale(.94);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle svg{\n  display:block;\n  width:17px;\n  height:17px;\n  filter:drop-shadow(0 0 3px var(--dg-accent-glow));\n  transition:transform .3s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-style-toggle:hover svg{transform:rotate(18deg) scale(1.06);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-lightning-toggle,\nbody[data-dg-effort-skin] .dg-effort-visual .dg-lightning-toggle{\n  position:absolute;\n  left:38px;\n  top:4px;\n  height:24px;\n  padding:0 8px;\n  display:inline-flex;\n  align-items:center;\n  justify-content:center;\n  margin:0;\n  border-radius:999px;\n  background:var(--dg-bolt-bg);\n  border:1px solid var(--dg-bolt-border);\n  box-shadow:var(--dg-bolt-shadow);\n  color:var(--dg-bolt-color);\n  font-size:9px;\n  font-weight:700;\n  letter-spacing:.06em;\n  line-height:1;\n  text-transform:uppercase;\n  white-space:nowrap;\n  cursor:pointer;\n  pointer-events:auto;\n  z-index:6;\n  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-lightning-toggle:hover,\nbody[data-dg-effort-skin] .dg-effort-visual .dg-lightning-toggle:hover{\n  filter:brightness(1.08);\n  transform:translateY(-1px);\n  box-shadow:var(--dg-bolt-shadow),0 0 0 1px var(--dg-bolt-border);\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-lightning-toggle:active,\nbody[data-dg-effort-skin] .dg-effort-visual .dg-lightning-toggle:active{transform:scale(.95);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-lightning-toggle:focus-visible,\nbody[data-dg-effort-skin] .dg-effort-visual .dg-lightning-toggle:focus-visible{\n  outline:2px solid var(--dg-accent-strong);\n  outline-offset:2px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]){\n  position:absolute;\n  right:0;\n  top:1px;\n  display:flex;\n  align-items:center;\n  justify-content:center;\n  width:30px;\n  height:30px;\n  margin:0;\n  padding:0;\n  border:0 !important;\n  border-radius:50%;\n  background:transparent !important;\n  color:transparent !important;\n  font-size:0 !important;\n  line-height:0;\n  cursor:pointer;\n  transition:background-color .16s ease,transform .16s ease;\n  z-index:4;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden])::before{\n  content:\"\";\n  width:17px;\n  height:17px;\n  background-color:var(--dg-reset-color);\n  -webkit-mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  mask:url(\"__RESET_MASK__\") center / contain no-repeat;\n  transition:background-color .16s ease,transform .35s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover{background:var(--dg-reset-bg) !important;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):hover::before{background-color:var(--dg-reset-hover);transform:rotate(-40deg);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default:not([hidden]):active{transform:scale(.92);}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-default[aria-pressed=\"true\"]:not([hidden])::before{background-color:var(--dg-accent-strong);}\n\n/* ===== track, fill, canvas, knob ===== */\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track{\n  position:relative;\n  height:32px;\n  margin-top:8px;\n  cursor:pointer;\n  touch-action:none;\n  border-radius:999px;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track::before{\n  content:\"\";\n  position:absolute;\n  left:0;\n  right:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  background:var(--dg-track-bg) !important;\n  box-shadow:var(--dg-track-inset) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  border-radius:999px !important;\n  corner-shape:round;\n  overflow:hidden;\n  background:var(--dg-fill-bg) !important;\n  background-size:200% 100% !important;\n  box-shadow:var(--dg-fill-glow) !important;\n  animation:var(--dg-flow) !important;\n  will-change:background-position;\n  pointer-events:none;\n  z-index:1;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill{\n  opacity:1 !important;\n  background-size:220% 100% !important;\n  box-shadow:var(--dg-fill-glow-apex) !important;\n  animation:var(--dg-flow-apex) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:inherit;\n  pointer-events:none;\n  background:linear-gradient(105deg,transparent 18%,var(--dg-sheen) 42%,rgba(255,255,255,.06) 54%,transparent 74%);\n  background-size:260% 100%;\n  background-repeat:no-repeat;\n  animation:dg-sheen 1.9s linear infinite;\n  mix-blend-mode:screen;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dg-canvas{\n  position:absolute;\n  left:0;\n  top:50%;\n  height:26px;\n  margin-top:-13px;\n  width:100%;\n  display:block;\n  border-radius:999px;\n  overflow:hidden;\n  pointer-events:none;\n  z-index:2;\n  transition:opacity .2s ease;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dg-canvas,\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-empty] .dg-canvas{opacity:.25;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  position:absolute;\n  left:0;\n  top:50%;\n  width:28px !important;\n  height:28px !important;\n  margin-top:-14px !important;\n  border-radius:50% !important;\n  corner-shape:round;\n  background-color:var(--dg-knob-ring) !important;\n  box-shadow:var(--dg-knob-shadow);\n  z-index:3;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{\n  box-shadow:var(--dg-knob-shadow-apex);\n  animation:var(--dg-knob-pulse) !important;\n}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-knob{opacity:0;pointer-events:none;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-default] .dsh-claude-effort-fill{opacity:0;}\nbody[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-track:focus-visible{\n  outline:2px solid var(--dg-accent-strong) !important;\n  outline-offset:3px;\n  border-radius:999px;\n}\n\n@keyframes dg-flow-x{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}\n@keyframes dg-sheen{0%{background-position:220% 0;}100%{background-position:-120% 0;}}\n@keyframes dg-knob-pulse{0%,100%{box-shadow:var(--dg-knob-shadow-apex);}50%{box-shadow:var(--dg-knob-shadow-pulse);}}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\n  body[data-dg-effort-skin] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-knob{animation:none !important;}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort[data-apex] .dsh-claude-effort-fill::after{display:none !important;}\n\n/* ===== themed knob skins ===== */\n/* GPT theme: ball-lightning knob (jagged filament sphere: outer arc ring + radial tendrils + hot core) */\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nR3JhZCIgeDE9IjYiIHkxPSIxNCIgeDI9IjU4IiB5Mj0iNTAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2M2Q5ZmYiLz48c3RvcCBvZmZzZXQ9IjAuMjgiIHN0b3AtY29sb3I9IiM2ZjlkZmYiLz48c3RvcCBvZmZzZXQ9IjAuNTIiIHN0b3AtY29sb3I9IiNiMjhmZmYiLz48c3RvcCBvZmZzZXQ9IjAuNzYiIHN0b3AtY29sb3I9IiNmZjhmZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YWE0ZmYiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ibm9kZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjMiIHN0b3AtY29sb3I9IiNjZmU4ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNiIgc3RvcC1jb2xvcj0iIzZjYWVmZiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGI2YmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNNjAuMyAzMi4wIEw1OC44IDM3LjAgTDU3LjYgNDEuOSBMNTYuOSA0Ny40IEw1Mi4xIDUwLjMgTDQ4LjQgNTMuNyBMNDQuMiA1Ni40IEwzOS43IDU4LjkgTDM0LjYgNTkuNSBMMjkuMyA2MS4wIEwyMy44IDYwLjcgTDE5LjcgNTYuNiBMMTQuNCA1NS4zIEwxMC45IDUxLjIgTDcuNyA0Ny4wIEw1LjYgNDIuMiBMNC4wIDM3LjIgTDQuNCAzMi4wIEw1LjYgMjcuMSBMNC43IDIxLjQgTDcuOSAxNy4xIEwxMC44IDEyLjcgTDE0LjQgOC43IEwxOS43IDcuMyBMMjQuNCA1LjMgTDI5LjMgMy4xIEwzNC43IDMuMyBMNDAuMiAzLjMgTDQ1LjAgNS44IEw0OC40IDEwLjMgTDUzLjkgMTIuMCBMNTcuNCAxNi4zIEw1OS40IDIxLjQgTDYxLjIgMjYuNSBaIiBmaWxsPSJub25lIiBzdHJva2U9IiM1ZjZjZmYiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMiIvPjxwYXRoIGQ9Ik02MC4zIDMyLjAgTDU4LjggMzcuMCBMNTcuNiA0MS45IEw1Ni45IDQ3LjQgTDUyLjEgNTAuMyBMNDguNCA1My43IEw0NC4yIDU2LjQgTDM5LjcgNTguOSBMMzQuNiA1OS41IEwyOS4zIDYxLjAgTDIzLjggNjAuNyBMMTkuNyA1Ni42IEwxNC40IDU1LjMgTDEwLjkgNTEuMiBMNy43IDQ3LjAgTDUuNiA0Mi4yIEw0LjAgMzcuMiBMNC40IDMyLjAgTDUuNiAyNy4xIEw0LjcgMjEuNCBMNy45IDE3LjEgTDEwLjggMTIuNyBMMTQuNCA4LjcgTDE5LjcgNy4zIEwyNC40IDUuMyBMMjkuMyAzLjEgTDM0LjcgMy4zIEw0MC4yIDMuMyBMNDUuMCA1LjggTDQ4LjQgMTAuMyBMNTMuOSAxMi4wIEw1Ny40IDE2LjMgTDU5LjQgMjEuNCBMNjEuMiAyNi41IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhiN2JmZiIgc3Ryb2tlLXdpZHRoPSIwLjg1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNNTguNiAzMi4wIEw1Ni4xIDM1LjMgTDU1LjEgMzguNSBMNTUuNSA0Mi4yIEw1NC43IDQ1LjggTDUyLjAgNDguMyBMNDguNyA0OS45IEw0Ni45IDUzLjIgTDQzLjUgNTQuMiBMNDAuOCA1Ni45IEwzNy40IDU3LjggTDMzLjcgNTYuMiBMMzAuMyA1Ny4zIEwyNi44IDU3LjAgTDIzLjQgNTYuMyBMMjAuNSA1NC4zIEwxOC4yIDUxLjYgTDE0LjcgNTAuNSBMMTEuNCA0OC43IEw5LjQgNDUuOCBMOS40IDQxLjggTDcuNSAzOC45IEw2LjQgMzUuNSBMNS43IDMyLjAgTDguMSAyOC43IEw5LjEgMjUuNiBMOC44IDIxLjkgTDEwLjYgMTkuMCBMMTIuNyAxNi4zIEwxNC43IDEzLjUgTDE2LjkgMTAuNiBMMTkuOSA4LjcgTDIzLjEgNy4xIEwyNi42IDYuMCBMMzAuMiA2LjAgTDMzLjggNS41IEwzNi45IDguMyBMNDAuMyA4LjYgTDQzLjggOS4yIEw0Ni42IDExLjMgTDQ4LjUgMTQuNCBMNTIuNyAxNS4yIEw1Mi45IDE5LjMgTDU2LjMgMjEuNSBMNTYuOSAyNS4wIEw1NS44IDI4LjcgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2M4NmZmIiBzdHJva2Utd2lkdGg9IjUuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBhdGggZD0iTTU4LjYgMzIuMCBMNTYuMSAzNS4zIEw1NS4xIDM4LjUgTDU1LjUgNDIuMiBMNTQuNyA0NS44IEw1Mi4wIDQ4LjMgTDQ4LjcgNDkuOSBMNDYuOSA1My4yIEw0My41IDU0LjIgTDQwLjggNTYuOSBMMzcuNCA1Ny44IEwzMy43IDU2LjIgTDMwLjMgNTcuMyBMMjYuOCA1Ny4wIEwyMy40IDU2LjMgTDIwLjUgNTQuMyBMMTguMiA1MS42IEwxNC43IDUwLjUgTDExLjQgNDguNyBMOS40IDQ1LjggTDkuNCA0MS44IEw3LjUgMzguOSBMNi40IDM1LjUgTDUuNyAzMi4wIEw4LjEgMjguNyBMOS4xIDI1LjYgTDguOCAyMS45IEwxMC42IDE5LjAgTDEyLjcgMTYuMyBMMTQuNyAxMy41IEwxNi45IDEwLjYgTDE5LjkgOC43IEwyMy4xIDcuMSBMMjYuNiA2LjAgTDMwLjIgNi4wIEwzMy44IDUuNSBMMzYuOSA4LjMgTDQwLjMgOC42IEw0My44IDkuMiBMNDYuNiAxMS4zIEw0OC41IDE0LjQgTDUyLjcgMTUuMiBMNTIuOSAxOS4zIEw1Ni4zIDIxLjUgTDU2LjkgMjUuMCBMNTUuOCAyOC43IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyaW5nR3JhZCkiIHN0cm9rZS13aWR0aD0iMi4yNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjk2Ii8+PHBhdGggZD0iTTUxLjIgMzIuMCBMNTEuMCAzNS44IEw1MC45IDM5LjggTDQ4LjUgNDMuMSBMNDcuMSA0Ny4xIEw0My4zIDQ4LjkgTDQwLjMgNTIuMSBMMzUuOCA1MS4xIEwzMi4wIDUxLjEgTDI4LjMgNTAuOCBMMjQuMSA1MS4xIEwyMS4yIDQ4LjIgTDE3LjkgNDYuMSBMMTUuOCA0Mi44IEwxMi42IDQwLjAgTDExLjcgMzYuMCBMMTIuNSAzMi4wIEwxMC43IDI3LjggTDEyLjAgMjMuNyBMMTUuNiAyMS4wIEwxNy40IDE3LjQgTDIxLjAgMTUuNSBMMjQuMSAxMy4wIEwyOC4wIDExLjggTDMyLjAgMTEuNiBMMzUuOCAxMi45IEw0MC4xIDEyLjQgTDQzLjUgMTQuNyBMNDcuMCAxNy4wIEw0OS45IDIwLjAgTDUwLjggMjQuMiBMNTIuMyAyOC4wIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4YTZmZiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yOCIvPjxwYXRoIGQ9Ik01MS4yIDMyLjAgTDUxLjAgMzUuOCBMNTAuOSAzOS44IEw0OC41IDQzLjEgTDQ3LjEgNDcuMSBMNDMuMyA0OC45IEw0MC4zIDUyLjEgTDM1LjggNTEuMSBMMzIuMCA1MS4xIEwyOC4zIDUwLjggTDI0LjEgNTEuMSBMMjEuMiA0OC4yIEwxNy45IDQ2LjEgTDE1LjggNDIuOCBMMTIuNiA0MC4wIEwxMS43IDM2LjAgTDEyLjUgMzIuMCBMMTAuNyAyNy44IEwxMi4wIDIzLjcgTDE1LjYgMjEuMCBMMTcuNCAxNy40IEwyMS4wIDE1LjUgTDI0LjEgMTMuMCBMMjguMCAxMS44IEwzMi4wIDExLjYgTDM1LjggMTIuOSBMNDAuMSAxMi40IEw0My41IDE0LjcgTDQ3LjAgMTcuMCBMNDkuOSAyMC4wIEw1MC44IDI0LjIgTDUyLjMgMjguMCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiM4NmU2ZmYiIHN0cm9rZS13aWR0aD0iMS4xNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjgyIi8+PHBhdGggZD0iTTQ1LjkgMzIuMCBMNDQuNSAzNS40IEw0My45IDM4LjkgTDQwLjcgNDAuNyBMMzguOCA0My43IEwzNS41IDQ1LjEgTDMyLjAgNDUuMyBMMjguOSA0My40IEwyNS4wIDQ0LjEgTDIyLjMgNDEuNyBMMjAuOSAzOC40IEwxOS4yIDM1LjQgTDE5LjcgMzIuMCBMMTcuOSAyOC4yIEwyMC4zIDI1LjIgTDIxLjYgMjEuNiBMMjUuNCAyMC41IEwyOC4xIDE3LjUgTDMyLjAgMjAuMCBMMzUuNCAxOS4zIEwzNy45IDIxLjggTDQxLjQgMjIuNiBMNDIuNiAyNS45IEw0NS45IDI4LjMgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2E2YmZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjE4Ii8+PHBhdGggZD0iTTQ1LjkgMzIuMCBMNDQuNSAzNS40IEw0My45IDM4LjkgTDQwLjcgNDAuNyBMMzguOCA0My43IEwzNS41IDQ1LjEgTDMyLjAgNDUuMyBMMjguOSA0My40IEwyNS4wIDQ0LjEgTDIyLjMgNDEuNyBMMjAuOSAzOC40IEwxOS4yIDM1LjQgTDE5LjcgMzIuMCBMMTcuOSAyOC4yIEwyMC4zIDI1LjIgTDIxLjYgMjEuNiBMMjUuNCAyMC41IEwyOC4xIDE3LjUgTDMyLjAgMjAuMCBMMzUuNCAxOS4zIEwzNy45IDIxLjggTDQxLjQgMjIuNiBMNDIuNiAyNS45IEw0NS45IDI4LjMgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjA5NWZmIiBzdHJva2Utd2lkdGg9IjAuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zNCIvPjxwYXRoIGQ9Ik0zMy40IDMxLjggTDM3LjYgMzAuOSBMNDEuMyAzMC4yIEw0NS4wIDMxLjUgTDQ4LjMgMzAuNSBMNTEuMyAyNy44IEw1NC43IDI4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSI0LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zIi8+PHBhdGggZD0iTTMzLjQgMzEuOCBMMzcuNiAzMC45IEw0MS4zIDMwLjIgTDQ1LjAgMzEuNSBMNDguMyAzMC41IEw1MS4zIDI3LjggTDU0LjcgMjguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjEuNjMzMDUxMzg2MzM1ODY0NyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg2Ii8+PHBhdGggZD0iTTQ1LjAgMzEuNSBMNDcuOSAyOS4wIEw0OS44IDI2LjcgTDUxLjcgMjMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yNCIvPjxwYXRoIGQ9Ik00NS4wIDMxLjUgTDQ3LjkgMjkuMCBMNDkuOCAyNi43IEw1MS43IDIzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNzIiLz48cGF0aCBkPSJNMzIuOSAzMy4xIEwzNi4xIDM2LjIgTDM4LjkgMzguOSBMNDAuOCA0Mi4xIEw0My43IDQ0LjMgTDQ1LjggNDcuMSBMNDguNCA0OS4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjkzZjAiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMyIvPjxwYXRoIGQ9Ik0zMi45IDMzLjEgTDM2LjEgMzYuMiBMMzguOSAzOC45IEw0MC44IDQyLjEgTDQzLjcgNDQuMyBMNDUuOCA0Ny4xIEw0OC40IDQ5LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmOTNmMCIgc3Ryb2tlLXdpZHRoPSIxLjQ2NjE1ODg4NDE4MTY0MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg2Ii8+PHBhdGggZD0iTTQwLjggNDIuMSBMNDQuOCA0My4wIEw0Ny4xIDQ0LjcgTDUwLjMgNDUuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY5M2YwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yNCIvPjxwYXRoIGQ9Ik00MC44IDQyLjEgTDQ0LjggNDMuMCBMNDcuMSA0NC43IEw1MC4zIDQ1LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmOTNmMCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNzIiLz48cGF0aCBkPSJNMzIuNCAzMy4zIEwzNC40IDM3LjEgTDM1LjEgNDAuOSBMMzUuMSA0NC42IEwzNi44IDQ3LjYgTDM4LjcgNTAuNSBMMzguNiA1NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2NmI0ZmYiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMyIvPjxwYXRoIGQ9Ik0zMi40IDMzLjMgTDM0LjQgMzcuMSBMMzUuMSA0MC45IEwzNS4xIDQ0LjYgTDM2LjggNDcuNiBMMzguNyA1MC41IEwzOC42IDU0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY2YjRmZiIgc3Ryb2tlLXdpZHRoPSIxLjgwMzU0ODgyOTE2NDM1NiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg2Ii8+PHBhdGggZD0iTTM2LjggNDcuNiBMMzguMyA0OS4yIEw0MS4zIDUyLjEgTDQzLjEgNTQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjZiNGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yNCIvPjxwYXRoIGQ9Ik0zNi44IDQ3LjYgTDM4LjMgNDkuMiBMNDEuMyA1Mi4xIEw0My4xIDU0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY2YjRmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNzIiLz48cGF0aCBkPSJNMzEuMSAzMy4xIEwyOC45IDM2LjkgTDI2LjMgMzkuOCBMMjMuMyA0Mi4xIEwyMC42IDQ0LjMgTDIwLjMgNDguNSBMMjAuNSA1Mi42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMmZiZmYiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMyIvPjxwYXRoIGQ9Ik0zMS4xIDMzLjEgTDI4LjkgMzYuOSBMMjYuMyAzOS44IEwyMy4zIDQyLjEgTDIwLjYgNDQuMyBMMjAuMyA0OC41IEwyMC41IDUyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YyZmJmZiIgc3Ryb2tlLXdpZHRoPSIxLjY4MzYzMDA0NDU5NTMzODMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC44NiIvPjxwYXRoIGQ9Ik0yMC42IDQ0LjMgTDE3LjUgNDYuMyBMMTQuNyA0Ny4wIEwxMS44IDQ4LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YyZmJmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMjQiLz48cGF0aCBkPSJNMjAuNiA0NC4zIEwxNy41IDQ2LjMgTDE0LjcgNDcuMCBMMTEuOCA0OC45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMmZiZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjcyIi8+PHBhdGggZD0iTTMwLjYgMzIuMiBMMjYuNyAzMy43IEwyMy4zIDM1LjEgTDE5LjUgMzQuNiBMMTYuMiAzNS4xIEwxMy4xIDM2LjMgTDkuOSAzNi41IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMyIvPjxwYXRoIGQ9Ik0zMC42IDMyLjIgTDI2LjcgMzMuNyBMMjMuMyAzNS4xIEwxOS41IDM0LjYgTDE2LjIgMzUuMSBMMTMuMSAzNi4zIEw5LjkgMzYuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjEuNzk1NDMyMTYwMDAzMTEwNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg2Ii8+PHBhdGggZD0iTTE2LjIgMzUuMSBMMTIuMSAzMy43IEw5LjQgMzMuNiBMNS4yIDMzLjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMjQiLz48cGF0aCBkPSJNMTYuMiAzNS4xIEwxMi4xIDMzLjcgTDkuNCAzMy42IEw1LjIgMzMuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC43MiIvPjxwYXRoIGQ9Ik0zMS4zIDMwLjggTDI4LjYgMjcuNSBMMjUuNSAyNS40IEwyMy4xIDIzLjAgTDIyLjUgMTkuMiBMMjAuOCAxNi40IEwyMS4xIDEyLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSI0LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zIi8+PHBhdGggZD0iTTMxLjMgMzAuOCBMMjguNiAyNy41IEwyNS41IDI1LjQgTDIzLjEgMjMuMCBMMjIuNSAxOS4yIEwyMC44IDE2LjQgTDIxLjEgMTIuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjEuODExNjIzODE4NjgzNDM4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuODYiLz48cGF0aCBkPSJNMjIuNSAxOS4yIEwxOC44IDE2LjggTDE0LjMgMTYuMSBMMTAuNSAxMy44IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjI0Ii8+PHBhdGggZD0iTTIyLjUgMTkuMiBMMTguOCAxNi44IEwxNC4zIDE2LjEgTDEwLjUgMTMuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC43MiIvPjxwYXRoIGQ9Ik0zMS45IDMwLjYgTDMxLjMgMjYuNCBMMzEuNCAyMi43IEwzMC42IDE5LjIgTDMxLjMgMTUuOCBMMjkuMyAxMi43IEwzMi4wIDkuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjMiLz48cGF0aCBkPSJNMzEuOSAzMC42IEwzMS4zIDI2LjQgTDMxLjQgMjIuNyBMMzAuNiAxOS4yIEwzMS4zIDE1LjggTDI5LjMgMTIuNyBMMzIuMCA5LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSIxLjUxMDA5MDYwODE0OTc2NyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg2Ii8+PHBhdGggZD0iTTMwLjYgMTkuMiBMMjkuOSAxNi4zIEwyOC4zIDEyLjAgTDI2LjQgOS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjI0Ii8+PHBhdGggZD0iTTMwLjYgMTkuMiBMMjkuOSAxNi4zIEwyOC4zIDEyLjAgTDI2LjQgOS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjcyIi8+PHBhdGggZD0iTTMzLjAgMzEuMCBMMzUuOSAyNy42IEwzOC4yIDI0LjUgTDQwLjggMjEuOCBMNDIuMSAxOC40IEw0NC40IDE1LjcgTDQzLjUgMTEuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjMiLz48cGF0aCBkPSJNMzMuMCAzMS4wIEwzNS45IDI3LjYgTDM4LjIgMjQuNSBMNDAuOCAyMS44IEw0Mi4xIDE4LjQgTDQ0LjQgMTUuNyBMNDMuNSAxMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMS42Mzc4NjI5OTY2ODcxODEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuODYiLz48cGF0aCBkPSJNNDAuOCAyMS44IEw0My44IDIwLjEgTDQ3LjAgMTguNSBMNTAuOCAxNi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjI0Ii8+PHBhdGggZD0iTTQwLjggMjEuOCBMNDMuOCAyMC4xIEw0Ny4wIDE4LjUgTDUwLjggMTYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC43MiIvPjxwYXRoIGQ9Ik0yOC43IDQ4LjMgTDIwLjkgNDQuOCBMMTcuMCAzNi41IiBmaWxsPSJub25lIiBzdHJva2U9IiM2Yzc4ZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjE0Ii8+PHBhdGggZD0iTTI4LjcgNDguMyBMMjAuOSA0NC44IEwxNy4wIDM2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliOGNmZiIgc3Ryb2tlLXdpZHRoPSIwLjcyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDIiLz48cGF0aCBkPSJNMjcuNCAyMi42IEwyMS41IDI2LjggTDE2LjUgMjkuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmM3OGZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4xNCIvPjxwYXRoIGQ9Ik0yNy40IDIyLjYgTDIxLjUgMjYuOCBMMTYuNSAyOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YjhjZmYiIHN0cm9rZS13aWR0aD0iMC43MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQyIi8+PHBhdGggZD0iTTE4LjUgMzUuNCBMMTUuNiA0MC43IEwxOS4wIDQ2LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZjNzhmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMTQiLz48cGF0aCBkPSJNMTguNSAzNS40IEwxNS42IDQwLjcgTDE5LjAgNDYuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI4Y2ZmIiBzdHJva2Utd2lkdGg9IjAuNzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40MiIvPjxwYXRoIGQ9Ik0yMy4zIDQ0LjMgTDMzLjUgNTAuNyBMNDAuMyA1MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2Yzc4ZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjE0Ii8+PHBhdGggZD0iTTIzLjMgNDQuMyBMMzMuNSA1MC43IEw0MC4zIDUwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzliOGNmZiIgc3Ryb2tlLXdpZHRoPSIwLjcyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDIiLz48cGF0aCBkPSJNMzMuNiA0NC43IEwzOS4xIDQ3LjggTDQ5LjggNDMuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmM3OGZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4xNCIvPjxwYXRoIGQ9Ik0zMy42IDQ0LjcgTDM5LjEgNDcuOCBMNDkuOCA0My42IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YjhjZmYiIHN0cm9rZS13aWR0aD0iMC43MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQyIi8+PHBhdGggZD0iTTMxLjQgMjEuOSBMMzQuNSAxOC4zIEw0MC4zIDE4LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZjNzhmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMTQiLz48cGF0aCBkPSJNMzEuNCAyMS45IEwzNC41IDE4LjMgTDQwLjMgMTguNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWI4Y2ZmIiBzdHJva2Utd2lkdGg9IjAuNzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40MiIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDM1LjAgMzEuMyBMMzcuNSAzMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiM3Y2M5ZmYiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNCIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDM1LjAgMzEuMyBMMzcuNSAzMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGZiZmYiIHN0cm9rZS13aWR0aD0iMS40NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjkiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwzNS41IDM0LjEgTDM4LjAgMzQuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NjOWZmIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwzNS41IDM0LjEgTDM4LjAgMzQuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmYmZmIiBzdHJva2Utd2lkdGg9IjEuNDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC45Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMzMuNCAzNC41IEwzNC42IDM2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjYzlmZiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMzMuNCAzNC41IEwzNC42IDM2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0ZmJmZiIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOSIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDMxLjUgMzYuMSBMMzEuMyAzOS40IiBmaWxsPSJub25lIiBzdHJva2U9IiM3Y2M5ZmYiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNCIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDMxLjUgMzYuMSBMMzEuMyAzOS40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGZiZmYiIHN0cm9rZS13aWR0aD0iMS40NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjkiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwyOS43IDM1LjAgTDI5LjAgMzcuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NjOWZmIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwyOS43IDM1LjAgTDI5LjAgMzcuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmYmZmIiBzdHJva2Utd2lkdGg9IjEuNDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC45Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMjguNSAzMy4yIEwyNC44IDM1LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjYzlmZiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMjguNSAzMy4yIEwyNC44IDM1LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0ZmJmZiIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOSIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDI4LjIgMzIuNCBMMjUuMSAzMi4yIiBmaWxsPSJub25lIiBzdHJva2U9IiM3Y2M5ZmYiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNCIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDI4LjIgMzIuNCBMMjUuMSAzMi4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGZiZmYiIHN0cm9rZS13aWR0aD0iMS40NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjkiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwyOS45IDMwLjkgTDI4LjMgMzAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NjOWZmIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwyOS45IDMwLjkgTDI4LjMgMzAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmYmZmIiBzdHJva2Utd2lkdGg9IjEuNDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC45Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMzAuMCAyOS45IEwyOS4yIDI3LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjYzlmZiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMzAuMCAyOS45IEwyOS4yIDI3LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0ZmJmZiIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOSIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDMzLjEgMjguMSBMMzIuNyAyNC40IiBmaWxsPSJub25lIiBzdHJva2U9IiM3Y2M5ZmYiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNCIvPjxwYXRoIGQ9Ik0zMi4wIDMyLjAgTDMzLjEgMjguMSBMMzIuNyAyNC40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGZiZmYiIHN0cm9rZS13aWR0aD0iMS40NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjkiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwzNC40IDI4LjIgTDM1LjQgMjQuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2NjOWZmIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQiLz48cGF0aCBkPSJNMzIuMCAzMi4wIEwzNC40IDI4LjIgTDM1LjQgMjQuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRmYmZmIiBzdHJva2Utd2lkdGg9IjEuNDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC45Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMzUuNyAzMC40IEwzOC45IDI4LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjYzlmZiIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40Ii8+PHBhdGggZD0iTTMyLjAgMzIuMCBMMzUuNyAzMC40IEwzOC45IDI4LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0ZmJmZiIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOSIvPjxjaXJjbGUgY3g9IjM5LjgiIGN5PSIzNy4xIiByPSI0LjIiIGZpbGw9InVybCgjbm9kZSkiLz48Y2lyY2xlIGN4PSIzOS44IiBjeT0iMzcuMSIgcj0iMS4xNSIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjIwLjYiIGN5PSIzMi41IiByPSI0LjIiIGZpbGw9InVybCgjbm9kZSkiLz48Y2lyY2xlIGN4PSIyMC42IiBjeT0iMzIuNSIgcj0iMS4xNSIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjM5LjAiIGN5PSIyNS41IiByPSI0LjIiIGZpbGw9InVybCgjbm9kZSkiLz48Y2lyY2xlIGN4PSIzOS4wIiBjeT0iMjUuNSIgcj0iMS4xNSIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjMyLjMiIGN5PSI0MS41IiByPSI0LjIiIGZpbGw9InVybCgjbm9kZSkiLz48Y2lyY2xlIGN4PSIzMi4zIiBjeT0iNDEuNSIgcj0iMS4xNSIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjM1LjQiIGN5PSI0Ni4wIiByPSI0LjIiIGZpbGw9InVybCgjbm9kZSkiLz48Y2lyY2xlIGN4PSIzNS40IiBjeT0iNDYuMCIgcj0iMS4xNSIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjUuNCIgZmlsbD0idXJsKCNub2RlKSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjEuOSIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==\") center/100% 100% no-repeat,radial-gradient(circle at 50% 50%,rgba(232,244,255,.92) 0%,rgba(156,198,255,.88) 12%,rgba(104,138,255,.82) 28%,rgba(78,76,224,.8) 46%,rgba(62,48,172,.82) 66%,rgba(44,32,118,.88) 84%,rgba(28,20,78,.94) 100%) !important;\n  border:1px solid rgba(210,228,255,.78) !important;\n  box-shadow:0 0 8px 2px rgba(120,180,255,.88),0 0 16px 5px rgba(120,130,255,.55),0 0 28px 10px rgba(160,120,255,.4),inset 0 0 8px rgba(170,205,255,.55) !important;\n  animation:dg-ball-breathe 4.2s ease-in-out infinite !important;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:50%;\n  pointer-events:none;\n  z-index:2;\n  background:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyaW5nR3JhZCIgeDE9IjYiIHkxPSIxNCIgeDI9IjU4IiB5Mj0iNTAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2M2Q5ZmYiLz48c3RvcCBvZmZzZXQ9IjAuMjgiIHN0b3AtY29sb3I9IiM2ZjlkZmYiLz48c3RvcCBvZmZzZXQ9IjAuNTIiIHN0b3AtY29sb3I9IiNiMjhmZmYiLz48c3RvcCBvZmZzZXQ9IjAuNzYiIHN0b3AtY29sb3I9IiNmZjhmZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YWE0ZmYiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ibm9kZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjMiIHN0b3AtY29sb3I9IiNjZmU4ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNiIgc3RvcC1jb2xvcj0iIzZjYWVmZiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGI2YmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMzIuOSAzMi40IEwzNS45IDMzLjkgTDM5LjEgMzQuOCBMNDEuNCAzNy41IEw0NS42IDM1LjkgTDQ5LjQgMzMuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ZmU4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMyLjkgMzIuNCBMMzUuOSAzMy45IEwzOS4xIDM0LjggTDQxLjQgMzcuNSBMNDUuNiAzNS45IEw0OS40IDMzLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmOGZlOCIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzEuMSAzMi40IEwyOC43IDMzLjAgTDI2LjMgMzMuNSBMMjMuNyAzMy4wIEwyMS42IDM0LjcgTDE4LjkgMzMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ZmU4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMxLjEgMzIuNCBMMjguNyAzMy4wIEwyNi4zIDMzLjUgTDIzLjcgMzMuMCBMMjEuNiAzNC43IEwxOC45IDMzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmOGZlOCIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzEuNSAzMi45IEwyOS4wIDM2LjAgTDI1LjMgMzguMSBMMjEuOSA0MC4zIEwyMC41IDQ0LjYgTDE2LjAgNDUuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmFhOGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMxLjUgMzIuOSBMMjkuMCAzNi4wIEwyNS4zIDM4LjEgTDIxLjkgNDAuMyBMMjAuNSA0NC42IEwxNi4wIDQ1LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhYThmZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzIuMCAzMy4wIEwzMS4xIDM2LjIgTDI5LjUgMzkuMSBMMjguMiA0Mi4yIEwyNi4yIDQ0LjkgTDI0LjIgNDcuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmFhOGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMyLjAgMzMuMCBMMzEuMSAzNi4yIEwyOS41IDM5LjEgTDI4LjIgNDIuMiBMMjYuMiA0NC45IEwyNC4yIDQ3LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhYThmZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzIuNCAzMS4xIEwzMi45IDI4LjYgTDM0LjIgMjYuMyBMMzYuOSAyNC44IEw0MC4xIDI0LjEgTDQ0LjEgMjUuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmFhOGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMyLjQgMzEuMSBMMzIuOSAyOC42IEwzNC4yIDI2LjMgTDM2LjkgMjQuOCBMNDAuMSAyNC4xIEw0NC4xIDI1LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhYThmZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzIuMyAzMS4wIEwzMy45IDI3LjggTDM1LjUgMjQuNSBMMzkuMCAyMi40IEw0NC4wIDIyLjEgTDQzLjMgMTYuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2ZlNGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMyLjMgMzEuMCBMMzMuOSAyNy44IEwzNS41IDI0LjUgTDM5LjAgMjIuNCBMNDQuMCAyMi4xIEw0My4zIDE2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdmZTRmZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzEuMSAzMi41IEwyOC4yIDMzLjIgTDI1LjEgMzMuMyBMMjIuMiAzMy42IEwxOS4yIDM0LjQgTDE2LjMgMzUuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmFhOGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMxLjEgMzIuNSBMMjguMiAzMy4yIEwyNS4xIDMzLjMgTDIyLjIgMzMuNiBMMTkuMiAzNC40IEwxNi4zIDM1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhYThmZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzMuMCAzMS43IEwzNS40IDMwLjkgTDM4LjAgMzEuMCBMNDAuMSAyOS4wIEw0MS43IDI2LjUgTDQ0LjIgMjUuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmFhOGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMzLjAgMzEuNyBMMzUuNCAzMC45IEwzOC4wIDMxLjAgTDQwLjEgMjkuMCBMNDEuNyAyNi41IEw0NC4yIDI1LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhYThmZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzEuMSAzMi41IEwyNy45IDMzLjkgTDI1LjMgMzYuNCBMMjIuMCAzNy44IEwxOC41IDM4LjcgTDE0LjEgMzcuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmFhOGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTMxLjEgMzIuNSBMMjcuOSAzMy45IEwyNS4zIDM2LjQgTDIyLjAgMzcuOCBMMTguNSAzOC43IEwxNC4xIDM3LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhYThmZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjIiLz48cGF0aCBkPSJNMzguNyAxOC41IEw0MC43IDIwLjMgTDQzLjcgMjEuMSBMNDMuNyAyNC41IEw0NC42IDI2LjggTDQ2LjkgMjguOCBMNDYuOCAzMS41IEw0OC4wIDM0LjQgTDQ2LjYgMzYuOSBMNDYuMSAzOS44IEw0My41IDQxLjQgTDQxLjggNDMuNSBMMzkuNiA0NS4xIEwzNi45IDQ1LjUgTDM0LjYgNDcuMiBMMzEuOSA0Ni40IEwyOS40IDQ1LjYgTDI2LjYgNDUuOSBMMjQuNyA0My45IEwyMi4xIDQzLjIgTDIwLjMgNDEuMiBMMTkuMyAzOC43IEwxOC4wIDM2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRlYTRmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTM4LjcgMTguNSBMNDAuNyAyMC4zIEw0My43IDIxLjEgTDQzLjcgMjQuNSBMNDQuNiAyNi44IEw0Ni45IDI4LjggTDQ2LjggMzEuNSBMNDguMCAzNC40IEw0Ni42IDM2LjkgTDQ2LjEgMzkuOCBMNDMuNSA0MS40IEw0MS44IDQzLjUgTDM5LjYgNDUuMSBMMzYuOSA0NS41IEwzNC42IDQ3LjIgTDMxLjkgNDYuNCBMMjkuNCA0NS42IEwyNi42IDQ1LjkgTDI0LjcgNDMuOSBMMjIuMSA0My4yIEwyMC4zIDQxLjIgTDE5LjMgMzguNyBMMTguMCAzNi40IiBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmU4ZmYiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNNDUuMyA0Ni4zIEw0My4xIDUwLjkgTDM4LjAgNTAuMyBMMzMuOSA1MS4zIEwyOS43IDUxLjEgTDI0LjkgNTIuMyBMMjEuMiA0OS42IEwxOC4xIDQ2LjQgTDEzLjkgNDQuMCBMMTMuMyAzOS4yIEwxMi40IDM1LjAgTDEwLjMgMzAuNiBMMTIuOCAyNi41IEwxNS4zIDIyLjkgTDE3LjAgMTkuMCBMMjAuNCAxNi40IEwyMy44IDEzLjcgTDI3LjggMTIuMCBMMzIuMiAxMC43IEwzNi44IDExLjQgTDQxLjIgMTIuNyBMNDQuNSAxNi4wIEw0Ny4xIDE5LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1NmJmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yIi8+PHBhdGggZD0iTTQ1LjMgNDYuMyBMNDMuMSA1MC45IEwzOC4wIDUwLjMgTDMzLjkgNTEuMyBMMjkuNyA1MS4xIEwyNC45IDUyLjMgTDIxLjIgNDkuNiBMMTguMSA0Ni40IEwxMy45IDQ0LjAgTDEzLjMgMzkuMiBMMTIuNCAzNS4wIEwxMC4zIDMwLjYgTDEyLjggMjYuNSBMMTUuMyAyMi45IEwxNy4wIDE5LjAgTDIwLjQgMTYuNCBMMjMuOCAxMy43IEwyNy44IDEyLjAgTDMyLjIgMTAuNyBMMzYuOCAxMS40IEw0MS4yIDEyLjcgTDQ0LjUgMTYuMCBMNDcuMSAxOS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjliZjAiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNTUiLz48Y2lyY2xlIGN4PSI0OC4yIiBjeT0iMzUuNCIgcj0iMy4yIiBmaWxsPSJ1cmwoI25vZGUpIi8+PGNpcmNsZSBjeD0iNDguMiIgY3k9IjM1LjQiIHI9IjAuOTUiIGZpbGw9IiNmZmZmZmYiLz48Y2lyY2xlIGN4PSIzOS43IiBjeT0iMjguNyIgcj0iMy4yIiBmaWxsPSJ1cmwoI25vZGUpIi8+PGNpcmNsZSBjeD0iMzkuNyIgY3k9IjI4LjciIHI9IjAuOTUiIGZpbGw9IiNmZmZmZmYiLz48Y2lyY2xlIGN4PSI0Mi44IiBjeT0iNDYuMSIgcj0iMy4yIiBmaWxsPSJ1cmwoI25vZGUpIi8+PGNpcmNsZSBjeD0iNDIuOCIgY3k9IjQ2LjEiIHI9IjAuOTUiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=\") center/100% 100% no-repeat;\n  mix-blend-mode:screen;\n  opacity:.96;\n  filter:brightness(1.22) saturate(1.15);\n  animation:dg-ball-orbit 6.8s linear infinite;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  inset:0;\n  border-radius:50%;\n  pointer-events:none;\n  z-index:3;\n  background:radial-gradient(circle at 50% 50%,rgba(210,235,255,.3) 0%,rgba(150,195,255,.2) 32%,rgba(255,255,255,0) 56%),radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 54%,rgba(150,195,255,.34) 72%,rgba(186,150,255,.38) 86%,rgba(190,160,255,0) 100%);\n  mix-blend-mode:screen;\n  animation:dg-ball-halo 4.2s ease-in-out infinite;\n}\n@keyframes dg-ball-breathe{\n  0%,100%{box-shadow:0 0 8px 2px rgba(120,180,255,.88),0 0 16px 5px rgba(120,130,255,.55),0 0 28px 10px rgba(160,120,255,.4),inset 0 0 8px rgba(170,205,255,.55);}\n  50%{box-shadow:0 0 11px 3px rgba(130,190,255,1),0 0 20px 7px rgba(130,140,255,.72),0 0 34px 13px rgba(170,130,255,.55),inset 0 0 9px rgba(190,220,255,.65);}\n}\n@keyframes dg-ball-orbit{to{transform:rotate(360deg);}}\n@keyframes dg-ball-halo{0%,100%{opacity:.55;}50%{opacity:1;}}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob,\n  body[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before,\n  body[data-dg-effort-skin][data-dg-effort-style=\"gpt\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before,\nbody[data-dg-effort-skin][data-dg-effort-style=\"gpt\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{animation:none !important;}\n\n/* ===== themed knob skins: Aurora + Nebula (black horizon knob with flat spiral accretion disk) ===== */\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover.dsh-claude-popover-card{overflow:hidden;}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  background:radial-gradient(circle at 34% 30%, #ffffff 0%, #f5ffff 50%, #d2f7f0 76%, #9fe5df 100%) !important;\n  box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2px rgba(8,145,178,.16),0 2px 6px rgba(10,60,70,.30),0 0 16px rgba(34,211,238,.45);\n}\n@property --dg-disk-angle{syntax:\"<angle>\";inherits:false;initial-value:0deg;}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob{\n  overflow:visible;\n  background:radial-gradient(circle at 50% 50%, #000000 0%, #000000 72%, #07020f 88%, #160a26 100%) !important;\n  box-sizing:border-box !important;\n  border:0 !important;\n  box-shadow:inset 0 0 0 1.6px rgba(255,250,236,.96),inset 0 0 0 2.8px rgba(255,226,176,.62),inset 0 0 5px rgba(255,200,130,.42),0 0 5px 1px rgba(255,236,200,.75),0 0 12px 3px rgba(255,184,104,.5),0 0 20px 7px rgba(236,120,90,.32),0 0 28px 10px rgba(140,80,255,.28) !important;\n  animation:dg-nebula-breathe 4.2s ease-in-out infinite !important;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n  content:\"\";\n  position:absolute;\n  left:-19px;\n  right:-19px;\n  top:7px;\n  bottom:7px;\n  border-radius:50%;\n  pointer-events:none;\n  z-index:2;\n  background:\n    conic-gradient(from var(--dg-disk-angle,0deg),\n      rgba(255,255,255,0) 0deg,\n      rgba(255,255,255,.5) 26deg,\n      rgba(255,220,165,.4) 48deg,\n      rgba(255,255,255,0) 76deg,\n      rgba(255,255,255,0) 124deg,\n      rgba(255,248,226,.46) 154deg,\n      rgba(255,204,132,.36) 176deg,\n      rgba(255,255,255,0) 202deg,\n      rgba(255,248,226,.46) 270deg,\n      rgba(255,255,255,0) 302deg,\n      rgba(255,226,176,.4) 342deg,\n      rgba(255,255,255,0) 360deg),\n    url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzIgMjgiPjxwb2x5bGluZSBwb2ludHM9Ijg3LjksMTQuMyA4OC4wLDE1LjIgODcuMywxNi4xIDg1LjgsMTYuOSA4My41LDE3LjcgODAuNSwxOC40IDc2LjksMTkuMCA3Mi42LDE5LjUgNjcuOSwxOS44IDYzLjAsMTkuOSA1Ny44LDE5LjkgNTIuNywxOS42IDQ3LjgsMTkuMSA0My4zLDE4LjUgMzkuMywxNy42IDM2LjEsMTYuNiAzMy43LDE1LjUgMzIuMywxNC4yIDMyLjAsMTIuOSAzMi43LDExLjYgMzQuNiwxMC4zIDM3LjcsOS4xIDQxLjgsOC4wIDQ2LjgsNy4xIDUyLjcsNi4zIDU5LjIsNS44IDY2LjIsNS41IDczLjQsNS41IDgwLjYsNS44IDg3LjYsNi40IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNTMiLz48cG9seWxpbmUgcG9pbnRzPSI4Ny42LDYuNCA5NC4wLDcuMiA5OS43LDguMiAxMDQuNiw5LjUgMTA4LjMsMTAuOSAxMTAuOSwxMi41IDExMi4wLDE0LjIgMTExLjgsMTYuMCAxMTAuMSwxNy43IDEwNy4wLDE5LjMgMTAyLjUsMjAuOSA5Ni43LDIyLjIgODkuOCwyMy40IDgyLjAsMjQuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iODIuMCwyNC4yIDcyLjgsMjQuOCA2My4yLDI1LjEgNTMuNCwyNC45IDQzLjgsMjQuNCAzNC43LDIzLjQgMjYuNSwyMi4xIDE5LjQsMjAuNSAxMy44LDE4LjYgMTAuMCwxNi41IDguMCwxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMjMiLz48cG9seWxpbmUgcG9pbnRzPSI4LjAsMTQuMyA4LjAsMTIuMiA5LjcsMTAuMCAxMy4yLDguMCAxOC4zLDYuMCAyNS4wLDQuMyAzMy4yLDIuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjA5Ii8+PHBvbHlsaW5lIHBvaW50cz0iODguMCwxNC4wIDg4LjMsMTQuOSA4Ny45LDE1LjcgODYuNywxNi42IDg0LjcsMTcuNCA4MS45LDE4LjIgNzguNSwxOC45IDc0LjQsMTkuNCA2OS45LDE5LjggNjQuOSwyMC4wIDU5LjgsMjAuMCA1NC42LDE5LjggNDkuNiwxOS40IDQ0LjgsMTguOCA0MC42LDE4LjAgMzcuMCwxNy4wIDM0LjMsMTUuOSAzMi41LDE0LjcgMzEuNywxMy40IDMyLjAsMTIuMSAzMy41LDEwLjggMzYuMSw5LjYgMzkuOSw4LjQgNDQuNiw3LjQgNTAuMiw2LjUgNTYuNSw1LjkgNjMuNCw1LjYgNzAuNiw1LjQgNzcuOSw1LjYgODUuMSw2LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC44OCIvPjxwb2x5bGluZSBwb2ludHM9Ijg1LjEsNi4xIDkxLjcsNi44IDk3LjgsNy43IDEwMy4wLDguOSAxMDcuMiwxMC4zIDExMC4zLDExLjkgMTEyLjAsMTMuNSAxMTIuNCwxNS4zIDExMS4yLDE3LjAgMTA4LjcsMTguNyAxMDQuNywyMC4zIDk5LjQsMjEuNyA5Mi44LDIzLjAgODUuMywyNC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjQiLz48cG9seWxpbmUgcG9pbnRzPSI4NS4zLDI0LjAgNzYuNCwyNC43IDY2LjksMjUuMSA1Ny4wLDI1LjEgNDcuMiwyNC43IDM3LjksMjMuOSAyOS4yLDIyLjcgMjEuNywyMS4yIDE1LjUsMTkuNCAxMS4wLDE3LjQgOC4zLDE1LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zOCIvPjxwb2x5bGluZSBwb2ludHM9IjguMywxNS4yIDcuNSwxMy4wIDguNSwxMC45IDExLjMsOC44IDE1LjgsNi44IDIyLjAsNS4wIDI5LjYsMy40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMTUiLz48cG9seWxpbmUgcG9pbnRzPSI3MS4zLDE4LjUgNjcuNSwxOC44IDYzLjQsMTguOSA1OS4xLDE4LjkgNTQuOCwxOC43IDUwLjYsMTguMyA0Ni43LDE3LjcgNDMuMywxNy4wIDQwLjUsMTYuMiAzOC40LDE1LjIgMzcuMSwxNC4yIDM2LjgsMTMuMSAzNy40LDExLjkgMzkuMCwxMC44IDQxLjUsOS43IDQ1LjEsOC44IDQ5LjQsNy45IDU0LjUsNy4zIDYwLjIsNi44IDY2LjQsNi42IDcyLjcsNi41IDc5LjEsNi44IDg1LjMsNy4zIDkxLjEsOC4wIDk2LjMsOC45IDEwMC43LDEwLjEgMTA0LjAsMTEuNCAxMDYuMywxMi45IDEwNy4zLDE0LjQgMTA2LjksMTYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjUzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTA2LjksMTYuMCAxMDUuMywxNy41IDEwMi4zLDE5LjAgOTguMSwyMC40IDkyLjgsMjEuNiA4Ni40LDIyLjYgNzkuMiwyMy40IDcxLjQsMjMuOCA2My4yLDI0LjAgNTQuOCwyMy45IDQ2LjUsMjMuNSAzOC42LDIyLjcgMzEuNCwyMS43IDI1LjEsMjAuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMjUuMSwyMC40IDE5LjUsMTguNyAxNS41LDE2LjkgMTMuMiwxNC44IDEyLjcsMTIuNyAxNC4wLDEwLjYgMTcuMyw4LjUgMjIuMyw2LjYgMjkuMSw0LjkgMzcuMywzLjUgNDYuNywyLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yMyIvPjxwb2x5bGluZSBwb2ludHM9IjQ2LjcsMi40IDU2LjMsMS43IDY2LjQsMS40IDc2LjcsMS41IDg3LjAsMS45IDk2LjgsMi44IDEwNS45LDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjA5Ii8+PHBvbHlsaW5lIHBvaW50cz0iNzIuOCwxOC40IDY5LjEsMTguOCA2NS4wLDE5LjAgNjAuNywxOS4wIDU2LjMsMTguOCA1Mi4xLDE4LjUgNDguMCwxOC4wIDQ0LjQsMTcuNCA0MS4zLDE2LjYgMzguOSwxNS42IDM3LjIsMTQuNiAzNi41LDEzLjUgMzYuNywxMi4zIDM4LjAsMTEuMiA0MC4yLDEwLjEgNDMuNCw5LjEgNDcuNSw4LjIgNTIuMyw3LjUgNTcuOSw2LjkgNjMuOSw2LjYgNzAuMyw2LjUgNzYuNyw2LjYgODMuMSw3LjAgODkuMSw3LjYgOTQuNiw4LjUgOTkuMyw5LjYgMTAzLjEsMTAuOSAxMDUuOCwxMi4zIDEwNy4zLDEzLjggMTA3LjUsMTUuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTA3LjUsMTUuNCAxMDYuMywxNy4wIDEwMy45LDE4LjUgMTAwLjEsMTkuOSA5NS4yLDIxLjIgODkuMiwyMi4zIDgyLjMsMjMuMSA3NC42LDIzLjcgNjYuNSwyNC4xIDU4LjEsMjQuMSA0OS43LDIzLjcgNDEuNiwyMy4xIDM0LjAsMjIuMiAyNy4zLDIxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC42NCIvPjxwb2x5bGluZSBwb2ludHM9IjI3LjMsMjEuMCAyMS4yLDE5LjQgMTYuNiwxNy42IDEzLjYsMTUuNiAxMi40LDEzLjUgMTMuMCwxMS40IDE1LjYsOS4zIDIwLjAsNy4zIDI2LjIsNS41IDMzLjksMy45IDQzLjAsMi43IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMzgiLz48cG9seWxpbmUgcG9pbnRzPSI0My4wLDIuNyA1Mi4zLDEuOSA2Mi4zLDEuNCA3Mi42LDEuNCA4Mi45LDEuNiA5My4wLDIuMyAxMDIuNCwzLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4xNSIvPjxwb2x5bGluZSBwb2ludHM9IjQ3LjMsMTYuNSA0NC45LDE1LjggNDMuMSwxNS4wIDQxLjksMTQuMSA0MS41LDEzLjIgNDIuMCwxMi4yIDQzLjIsMTEuMyA0NS40LDEwLjQgNDguMyw5LjUgNTIuMCw4LjggNTYuMyw4LjIgNjEuMiw3LjggNjYuNSw3LjYgNzIuMCw3LjYgNzcuNSw3LjggODMuMCw4LjIgODguMCw4LjggOTIuNiw5LjYgOTYuNSwxMC42IDk5LjUsMTEuOCAxMDEuNSwxMy4xIDEwMi40LDE0LjQgMTAyLjIsMTUuOCAxMDAuNywxNy4yIDk4LjAsMTguNSA5NC4yLDE5LjggODkuMywyMC45IDgzLjUsMjEuOCA3Ni45LDIyLjUgNjkuNywyMi45IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNTMiLz48cG9seWxpbmUgcG9pbnRzPSI2OS43LDIyLjkgNjIuMiwyMy4wIDU0LjcsMjIuOSA0Ny4zLDIyLjQgNDAuMiwyMS43IDMzLjgsMjAuOCAyOC4xLDE5LjYgMjMuNSwxOC4xIDIwLjEsMTYuNSAxOC4xLDE0LjggMTcuNSwxMy4wIDE4LjQsMTEuMiAyMC44LDkuNCAyNC43LDcuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMjQuNyw3LjcgMzAuNSw2LjEgMzcuNiw0LjcgNDYuMCwzLjYgNTUuMywyLjggNjUuMiwyLjUgNzUuNCwyLjUgODUuNiwyLjkgOTUuMywzLjcgMTA0LjMsNS4wIDExMi4xLDYuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjIzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTEyLjEsNi41IDExOC4wLDguMyAxMjIuNiwxMC4yIDEyNS41LDEyLjMgMTI2LjYsMTQuNSAxMjYuMCwxNi43IDEyMy41LDE4LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4wOSIvPjxwb2x5bGluZSBwb2ludHM9IjQ4LjIsMTYuNyA0NS42LDE2LjEgNDMuNSwxNS4zIDQyLjAsMTQuNSA0MS4zLDEzLjUgNDEuNCwxMi42IDQyLjQsMTEuNiA0NC4yLDEwLjcgNDYuOSw5LjggNTAuMyw5LjAgNTQuNCw4LjQgNTkuMiw3LjkgNjQuNCw3LjYgNjkuOCw3LjUgNzUuNSw3LjYgODEuMCw3LjkgODYuMyw4LjUgOTEuMSw5LjIgOTUuMywxMC4yIDk4LjcsMTEuMyAxMDEuMSwxMi41IDEwMi41LDEzLjkgMTAyLjcsMTUuMyAxMDEuNywxNi43IDk5LjUsMTguMSA5Ni4wLDE5LjQgOTEuNSwyMC41IDg2LjAsMjEuNSA3OS42LDIyLjMgNzIuNiwyMi44IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuODgiLz48cG9seWxpbmUgcG9pbnRzPSI3Mi42LDIyLjggNjUuMiwyMy4wIDU3LjcsMjMuMCA1MC4xLDIyLjcgNDIuOCwyMi4xIDM2LjEsMjEuMiAzMC4wLDIwLjEgMjUuMCwxOC43IDIxLjEsMTcuMiAxOC40LDE1LjUgMTcuMiwxMy43IDE3LjYsMTEuOSAxOS40LDEwLjEgMjIuOCw4LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC42NCIvPjxwb2x5bGluZSBwb2ludHM9IjIyLjgsOC4zIDI3LjksNi42IDM0LjYsNS4xIDQyLjYsMy45IDUxLjYsMy4wIDYxLjQsMi41IDcxLjYsMi40IDgxLjksMi43IDkxLjksMy4zIDEwMS4yLDQuNCAxMDkuNSw1LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zOCIvPjxwb2x5bGluZSBwb2ludHM9IjEwOS41LDUuOSAxMTYuMCw3LjUgMTIxLjIsOS40IDEyNC44LDExLjQgMTI2LjYsMTMuNiAxMjYuNywxNS44IDEyNS4wLDE4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4xNSIvPjxwb2x5bGluZSBwb2ludHM9IjQ5LjEsMTEuMCA1MS41LDEwLjMgNTQuNSw5LjcgNTguMSw5LjIgNjIuMSw4LjggNjYuNSw4LjYgNzEuMiw4LjYgNzUuOSw4LjcgODAuNiw5LjAgODQuOSw5LjYgODguOSwxMC4zIDkyLjMsMTEuMSA5NC45LDEyLjEgOTYuNywxMy4yIDk3LjYsMTQuNCA5Ny40LDE1LjYgOTYuMiwxNi44IDkzLjksMTguMCA5MC42LDE5LjEgODYuMywyMC4xIDgxLjIsMjAuOSA3NS40LDIxLjUgNjkuMCwyMS45IDYyLjMsMjIuMCA1NS41LDIxLjkgNDguOCwyMS41IDQyLjQsMjAuOCAzNi41LDE5LjkgMzEuNCwxOC44IDI3LjMsMTcuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjUzIi8+PHBvbHlsaW5lIHBvaW50cz0iMjcuMywxNy41IDI0LjQsMTYuMCAyMi43LDE0LjUgMjIuMywxMi44IDIzLjMsMTEuMiAyNS43LDkuNiAyOS40LDguMSAzNC4zLDYuNyA0MC41LDUuNSA0Ny42LDQuNiA1NS41LDMuOSA2My45LDMuNSA3Mi43LDMuNSA4MS40LDMuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iODEuNCwzLjcgOTAuNSw0LjQgOTguOSw1LjQgMTA2LjQsNi43IDExMi43LDguNCAxMTcuNSwxMC4zIDEyMC42LDEyLjMgMTIxLjgsMTQuNSAxMjEuMSwxNi43IDExOC40LDE4LjkgMTEzLjcsMjEuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjIzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTEzLjcsMjEuMCAxMDcuOCwyMi43IDEwMC41LDI0LjIgOTIuMCwyNS41IDgyLjUsMjYuNCA3Mi4zLDI2LjkgNjEuNywyNy4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMDkiLz48cG9seWxpbmUgcG9pbnRzPSI0OC4yLDExLjMgNTAuMywxMC41IDUzLjEsOS45IDU2LjUsOS4zIDYwLjQsOC45IDY0LjgsOC42IDY5LjQsOC41IDc0LjIsOC42IDc4LjksOC44IDgzLjQsOS4zIDg3LjYsOS45IDkxLjMsMTAuNyA5NC4yLDExLjcgOTYuNCwxMi44IDk3LjcsMTMuOSA5Ny45LDE1LjEgOTcuMSwxNi40IDk1LjIsMTcuNiA5Mi4yLDE4LjcgODguMywxOS43IDgzLjQsMjAuNiA3Ny44LDIxLjMgNzEuNiwyMS44IDY1LjAsMjIuMCA1OC4xLDIyLjAgNTEuMywyMS43IDQ0LjcsMjEuMiAzOC41LDIwLjMgMzMuMSwxOS4zIDI4LjYsMTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMjguNiwxOC4wIDI1LjIsMTYuNiAyMy4wLDE1LjEgMjIuMCwxMy41IDIyLjUsMTEuOCAyNC4zLDEwLjIgMjcuNSw4LjYgMzIuMCw3LjIgMzcuNyw1LjkgNDQuNSw0LjkgNTIuMiw0LjEgNjAuNSwzLjYgNjkuMiwzLjQgNzguMCwzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC42NCIvPjxwb2x5bGluZSBwb2ludHM9Ijc4LjAsMy41IDg3LjMsNC4xIDk2LjAsNC45IDEwMy45LDYuMiAxMTAuNyw3LjcgMTE2LjEsOS41IDExOS45LDExLjUgMTIxLjgsMTMuNyAxMjEuOCwxNS45IDExOS45LDE4LjEgMTE1LjksMjAuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTE1LjksMjAuMyAxMTAuNiwyMi4xIDEwMy44LDIzLjcgOTUuNywyNS4wIDg2LjYsMjYuMSA3Ni41LDI2LjggNjYuMCwyNy4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMTUiLz48cG9seWxpbmUgcG9pbnRzPSI3NC4yLDkuNyA3OC4xLDkuOSA4MS44LDEwLjMgODUuMiwxMC45IDg4LjEsMTEuNiA5MC40LDEyLjQgOTIuMCwxMy40IDkyLjgsMTQuNCA5Mi43LDE1LjQgOTEuNywxNi40IDg5LjgsMTcuNSA4Ny4wLDE4LjQgODMuNCwxOS4zIDc5LjAsMjAuMCA3NC4wLDIwLjUgNjguNSwyMC44IDYyLjYsMjEuMCA1Ni42LDIwLjkgNTAuNywyMC41IDQ1LjEsMjAuMCAzOS45LDE5LjIgMzUuNCwxOC4yIDMxLjcsMTcuMCAyOS4wLDE1LjcgMjcuNSwxNC4zIDI3LjEsMTIuOCAyOC4xLDExLjMgMzAuMyw5LjkgMzMuOCw4LjUgMzguNSw3LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC41MyIvPjxwb2x5bGluZSBwb2ludHM9IjM4LjUsNy4zIDQ0LjEsNi4yIDUwLjUsNS40IDU3LjcsNC44IDY1LjQsNC41IDczLjMsNC41IDgxLjIsNC44IDg4LjksNS40IDk2LjEsNi4yIDEwMi42LDcuNCAxMDguMCw4LjggMTEyLjMsMTAuMyAxMTUuMywxMi4xIDExNi44LDEzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zOCIvPjxwb2x5bGluZSBwb2ludHM9IjExNi44LDEzLjkgMTE2LjcsMTYuMCAxMTQuNywxOC4wIDExMS4wLDE5LjkgMTA1LjYsMjEuNyA5OC42LDIzLjIgOTAuMywyNC41IDgwLjksMjUuNCA3MC43LDI1LjkgNjAuMSwyNi4xIDQ5LjQsMjUuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjIzIi8+PHBvbHlsaW5lIHBvaW50cz0iNDkuNCwyNS44IDM5LjgsMjUuMSAzMC44LDI0LjEgMjIuNiwyMi44IDE1LjYsMjEuMiA5LjksMTkuMyA1LjgsMTcuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjA5Ii8+PHBvbHlsaW5lIHBvaW50cz0iNzIuOCw5LjYgNzYuNyw5LjggODAuNSwxMC4xIDg0LjEsMTAuNiA4Ny4yLDExLjMgODkuOCwxMi4xIDkxLjcsMTMuMCA5Mi44LDE0LjAgOTMuMSwxNS4wIDkyLjUsMTYuMSA5MC45LDE3LjEgODguNCwxOC4xIDg1LjEsMTkuMCA4MC45LDE5LjcgNzYuMSwyMC40IDcwLjcsMjAuOCA2NC45LDIxLjAgNTguOSwyMS4wIDUyLjksMjAuNyA0Ny4xLDIwLjMgNDEuNywxOS42IDM2LjgsMTguNiAzMi44LDE3LjUgMjkuNywxNi4zIDI3LjcsMTQuOSAyNi45LDEzLjQgMjcuMywxMS45IDI5LjAsMTAuNCAzMi4xLDkuMCAzNi4zLDcuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMzYuMyw3LjcgNDEuNiw2LjYgNDcuNyw1LjcgNTQuNyw1LjAgNjIuMyw0LjYgNzAuMiw0LjQgNzguMiw0LjYgODYuMCw1LjAgOTMuNSw1LjggMTAwLjMsNi45IDEwNi4yLDguMSAxMTEuMCw5LjcgMTE0LjYsMTEuNCAxMTYuNywxMy4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjQiLz48cG9seWxpbmUgcG9pbnRzPSIxMTYuNywxMy4yIDExNy4yLDE1LjIgMTE1LjksMTcuMiAxMTIuOSwxOS4yIDEwOC4wLDIxLjEgMTAxLjYsMjIuNyA5My43LDI0LjEgODQuNiwyNS4yIDc0LjYsMjUuOSA2NC4xLDI2LjEgNTMuMywyNi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMzgiLz48cG9seWxpbmUgcG9pbnRzPSI1My4zLDI2LjAgNDMuNSwyNS41IDM0LjIsMjQuNiAyNS42LDIzLjQgMTguMSwyMS45IDExLjgsMjAuMSA3LjAsMTguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjE1Ii8+PC9zdmc+\") center/100% 100% no-repeat,\n    radial-gradient(ellipse at 50% 50%,\n      rgba(255,255,255,1) 0%,\n      rgba(255,252,242,.99) 34%,\n      rgba(255,244,214,.98) 44%,\n      rgba(255,226,172,.95) 52%,\n      rgba(255,198,112,.92) 61%,\n      rgba(226,146,72,.9) 70%,\n      rgba(140,76,36,.88) 79%,\n      rgba(58,30,20,.86) 87%,\n      rgba(18,12,14,.72) 93%,\n      rgba(8,6,10,.3) 98%,\n      rgba(8,6,10,0) 100%);\n  background-blend-mode:screen,normal,normal;\n  -webkit-mask:radial-gradient(circle 16px at 50% 50%, transparent 0, transparent 13.6px, #000 15px, #000 100%);\n  mask:radial-gradient(circle 16px at 50% 50%, transparent 0, transparent 13.6px, #000 15px, #000 100%);\n  transform:rotate(-16deg);\n  filter:blur(.3px) drop-shadow(0 0 3px rgba(255,170,90,.4));\n  opacity:.95;\n  animation:dg-nebula-disk-spin 6.2s linear infinite;\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n  content:\"\";\n  position:absolute;\n  left:-19px;\n  right:-19px;\n  top:7px;\n  bottom:7px;\n  border-radius:50%;\n  pointer-events:none;\n  z-index:4;\n  background:\n    conic-gradient(from var(--dg-disk-angle,0deg),\n      rgba(255,255,255,0) 0deg,\n      rgba(255,255,255,.5) 26deg,\n      rgba(255,220,165,.4) 48deg,\n      rgba(255,255,255,0) 76deg,\n      rgba(255,255,255,0) 124deg,\n      rgba(255,248,226,.46) 154deg,\n      rgba(255,204,132,.36) 176deg,\n      rgba(255,255,255,0) 202deg,\n      rgba(255,248,226,.46) 270deg,\n      rgba(255,255,255,0) 302deg,\n      rgba(255,226,176,.4) 342deg,\n      rgba(255,255,255,0) 360deg),\n    url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzIgMjgiPjxwb2x5bGluZSBwb2ludHM9Ijg3LjksMTQuMyA4OC4wLDE1LjIgODcuMywxNi4xIDg1LjgsMTYuOSA4My41LDE3LjcgODAuNSwxOC40IDc2LjksMTkuMCA3Mi42LDE5LjUgNjcuOSwxOS44IDYzLjAsMTkuOSA1Ny44LDE5LjkgNTIuNywxOS42IDQ3LjgsMTkuMSA0My4zLDE4LjUgMzkuMywxNy42IDM2LjEsMTYuNiAzMy43LDE1LjUgMzIuMywxNC4yIDMyLjAsMTIuOSAzMi43LDExLjYgMzQuNiwxMC4zIDM3LjcsOS4xIDQxLjgsOC4wIDQ2LjgsNy4xIDUyLjcsNi4zIDU5LjIsNS44IDY2LjIsNS41IDczLjQsNS41IDgwLjYsNS44IDg3LjYsNi40IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNTMiLz48cG9seWxpbmUgcG9pbnRzPSI4Ny42LDYuNCA5NC4wLDcuMiA5OS43LDguMiAxMDQuNiw5LjUgMTA4LjMsMTAuOSAxMTAuOSwxMi41IDExMi4wLDE0LjIgMTExLjgsMTYuMCAxMTAuMSwxNy43IDEwNy4wLDE5LjMgMTAyLjUsMjAuOSA5Ni43LDIyLjIgODkuOCwyMy40IDgyLjAsMjQuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iODIuMCwyNC4yIDcyLjgsMjQuOCA2My4yLDI1LjEgNTMuNCwyNC45IDQzLjgsMjQuNCAzNC43LDIzLjQgMjYuNSwyMi4xIDE5LjQsMjAuNSAxMy44LDE4LjYgMTAuMCwxNi41IDguMCwxNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMjMiLz48cG9seWxpbmUgcG9pbnRzPSI4LjAsMTQuMyA4LjAsMTIuMiA5LjcsMTAuMCAxMy4yLDguMCAxOC4zLDYuMCAyNS4wLDQuMyAzMy4yLDIuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjA5Ii8+PHBvbHlsaW5lIHBvaW50cz0iODguMCwxNC4wIDg4LjMsMTQuOSA4Ny45LDE1LjcgODYuNywxNi42IDg0LjcsMTcuNCA4MS45LDE4LjIgNzguNSwxOC45IDc0LjQsMTkuNCA2OS45LDE5LjggNjQuOSwyMC4wIDU5LjgsMjAuMCA1NC42LDE5LjggNDkuNiwxOS40IDQ0LjgsMTguOCA0MC42LDE4LjAgMzcuMCwxNy4wIDM0LjMsMTUuOSAzMi41LDE0LjcgMzEuNywxMy40IDMyLjAsMTIuMSAzMy41LDEwLjggMzYuMSw5LjYgMzkuOSw4LjQgNDQuNiw3LjQgNTAuMiw2LjUgNTYuNSw1LjkgNjMuNCw1LjYgNzAuNiw1LjQgNzcuOSw1LjYgODUuMSw2LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC44OCIvPjxwb2x5bGluZSBwb2ludHM9Ijg1LjEsNi4xIDkxLjcsNi44IDk3LjgsNy43IDEwMy4wLDguOSAxMDcuMiwxMC4zIDExMC4zLDExLjkgMTEyLjAsMTMuNSAxMTIuNCwxNS4zIDExMS4yLDE3LjAgMTA4LjcsMTguNyAxMDQuNywyMC4zIDk5LjQsMjEuNyA5Mi44LDIzLjAgODUuMywyNC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjQiLz48cG9seWxpbmUgcG9pbnRzPSI4NS4zLDI0LjAgNzYuNCwyNC43IDY2LjksMjUuMSA1Ny4wLDI1LjEgNDcuMiwyNC43IDM3LjksMjMuOSAyOS4yLDIyLjcgMjEuNywyMS4yIDE1LjUsMTkuNCAxMS4wLDE3LjQgOC4zLDE1LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zOCIvPjxwb2x5bGluZSBwb2ludHM9IjguMywxNS4yIDcuNSwxMy4wIDguNSwxMC45IDExLjMsOC44IDE1LjgsNi44IDIyLjAsNS4wIDI5LjYsMy40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMTUiLz48cG9seWxpbmUgcG9pbnRzPSI3MS4zLDE4LjUgNjcuNSwxOC44IDYzLjQsMTguOSA1OS4xLDE4LjkgNTQuOCwxOC43IDUwLjYsMTguMyA0Ni43LDE3LjcgNDMuMywxNy4wIDQwLjUsMTYuMiAzOC40LDE1LjIgMzcuMSwxNC4yIDM2LjgsMTMuMSAzNy40LDExLjkgMzkuMCwxMC44IDQxLjUsOS43IDQ1LjEsOC44IDQ5LjQsNy45IDU0LjUsNy4zIDYwLjIsNi44IDY2LjQsNi42IDcyLjcsNi41IDc5LjEsNi44IDg1LjMsNy4zIDkxLjEsOC4wIDk2LjMsOC45IDEwMC43LDEwLjEgMTA0LjAsMTEuNCAxMDYuMywxMi45IDEwNy4zLDE0LjQgMTA2LjksMTYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjUzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTA2LjksMTYuMCAxMDUuMywxNy41IDEwMi4zLDE5LjAgOTguMSwyMC40IDkyLjgsMjEuNiA4Ni40LDIyLjYgNzkuMiwyMy40IDcxLjQsMjMuOCA2My4yLDI0LjAgNTQuOCwyMy45IDQ2LjUsMjMuNSAzOC42LDIyLjcgMzEuNCwyMS43IDI1LjEsMjAuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMjUuMSwyMC40IDE5LjUsMTguNyAxNS41LDE2LjkgMTMuMiwxNC44IDEyLjcsMTIuNyAxNC4wLDEwLjYgMTcuMyw4LjUgMjIuMyw2LjYgMjkuMSw0LjkgMzcuMywzLjUgNDYuNywyLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4yMyIvPjxwb2x5bGluZSBwb2ludHM9IjQ2LjcsMi40IDU2LjMsMS43IDY2LjQsMS40IDc2LjcsMS41IDg3LjAsMS45IDk2LjgsMi44IDEwNS45LDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjA5Ii8+PHBvbHlsaW5lIHBvaW50cz0iNzIuOCwxOC40IDY5LjEsMTguOCA2NS4wLDE5LjAgNjAuNywxOS4wIDU2LjMsMTguOCA1Mi4xLDE4LjUgNDguMCwxOC4wIDQ0LjQsMTcuNCA0MS4zLDE2LjYgMzguOSwxNS42IDM3LjIsMTQuNiAzNi41LDEzLjUgMzYuNywxMi4zIDM4LjAsMTEuMiA0MC4yLDEwLjEgNDMuNCw5LjEgNDcuNSw4LjIgNTIuMyw3LjUgNTcuOSw2LjkgNjMuOSw2LjYgNzAuMyw2LjUgNzYuNyw2LjYgODMuMSw3LjAgODkuMSw3LjYgOTQuNiw4LjUgOTkuMyw5LjYgMTAzLjEsMTAuOSAxMDUuOCwxMi4zIDEwNy4zLDEzLjggMTA3LjUsMTUuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTA3LjUsMTUuNCAxMDYuMywxNy4wIDEwMy45LDE4LjUgMTAwLjEsMTkuOSA5NS4yLDIxLjIgODkuMiwyMi4zIDgyLjMsMjMuMSA3NC42LDIzLjcgNjYuNSwyNC4xIDU4LjEsMjQuMSA0OS43LDIzLjcgNDEuNiwyMy4xIDM0LjAsMjIuMiAyNy4zLDIxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC42NCIvPjxwb2x5bGluZSBwb2ludHM9IjI3LjMsMjEuMCAyMS4yLDE5LjQgMTYuNiwxNy42IDEzLjYsMTUuNiAxMi40LDEzLjUgMTMuMCwxMS40IDE1LjYsOS4zIDIwLjAsNy4zIDI2LjIsNS41IDMzLjksMy45IDQzLjAsMi43IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMzgiLz48cG9seWxpbmUgcG9pbnRzPSI0My4wLDIuNyA1Mi4zLDEuOSA2Mi4zLDEuNCA3Mi42LDEuNCA4Mi45LDEuNiA5My4wLDIuMyAxMDIuNCwzLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4xNSIvPjxwb2x5bGluZSBwb2ludHM9IjQ3LjMsMTYuNSA0NC45LDE1LjggNDMuMSwxNS4wIDQxLjksMTQuMSA0MS41LDEzLjIgNDIuMCwxMi4yIDQzLjIsMTEuMyA0NS40LDEwLjQgNDguMyw5LjUgNTIuMCw4LjggNTYuMyw4LjIgNjEuMiw3LjggNjYuNSw3LjYgNzIuMCw3LjYgNzcuNSw3LjggODMuMCw4LjIgODguMCw4LjggOTIuNiw5LjYgOTYuNSwxMC42IDk5LjUsMTEuOCAxMDEuNSwxMy4xIDEwMi40LDE0LjQgMTAyLjIsMTUuOCAxMDAuNywxNy4yIDk4LjAsMTguNSA5NC4yLDE5LjggODkuMywyMC45IDgzLjUsMjEuOCA3Ni45LDIyLjUgNjkuNywyMi45IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNTMiLz48cG9seWxpbmUgcG9pbnRzPSI2OS43LDIyLjkgNjIuMiwyMy4wIDU0LjcsMjIuOSA0Ny4zLDIyLjQgNDAuMiwyMS43IDMzLjgsMjAuOCAyOC4xLDE5LjYgMjMuNSwxOC4xIDIwLjEsMTYuNSAxOC4xLDE0LjggMTcuNSwxMy4wIDE4LjQsMTEuMiAyMC44LDkuNCAyNC43LDcuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMjQuNyw3LjcgMzAuNSw2LjEgMzcuNiw0LjcgNDYuMCwzLjYgNTUuMywyLjggNjUuMiwyLjUgNzUuNCwyLjUgODUuNiwyLjkgOTUuMywzLjcgMTA0LjMsNS4wIDExMi4xLDYuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjIzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTEyLjEsNi41IDExOC4wLDguMyAxMjIuNiwxMC4yIDEyNS41LDEyLjMgMTI2LjYsMTQuNSAxMjYuMCwxNi43IDEyMy41LDE4LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4wOSIvPjxwb2x5bGluZSBwb2ludHM9IjQ4LjIsMTYuNyA0NS42LDE2LjEgNDMuNSwxNS4zIDQyLjAsMTQuNSA0MS4zLDEzLjUgNDEuNCwxMi42IDQyLjQsMTEuNiA0NC4yLDEwLjcgNDYuOSw5LjggNTAuMyw5LjAgNTQuNCw4LjQgNTkuMiw3LjkgNjQuNCw3LjYgNjkuOCw3LjUgNzUuNSw3LjYgODEuMCw3LjkgODYuMyw4LjUgOTEuMSw5LjIgOTUuMywxMC4yIDk4LjcsMTEuMyAxMDEuMSwxMi41IDEwMi41LDEzLjkgMTAyLjcsMTUuMyAxMDEuNywxNi43IDk5LjUsMTguMSA5Ni4wLDE5LjQgOTEuNSwyMC41IDg2LjAsMjEuNSA3OS42LDIyLjMgNzIuNiwyMi44IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuODgiLz48cG9seWxpbmUgcG9pbnRzPSI3Mi42LDIyLjggNjUuMiwyMy4wIDU3LjcsMjMuMCA1MC4xLDIyLjcgNDIuOCwyMi4xIDM2LjEsMjEuMiAzMC4wLDIwLjEgMjUuMCwxOC43IDIxLjEsMTcuMiAxOC40LDE1LjUgMTcuMiwxMy43IDE3LjYsMTEuOSAxOS40LDEwLjEgMjIuOCw4LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC42NCIvPjxwb2x5bGluZSBwb2ludHM9IjIyLjgsOC4zIDI3LjksNi42IDM0LjYsNS4xIDQyLjYsMy45IDUxLjYsMy4wIDYxLjQsMi41IDcxLjYsMi40IDgxLjksMi43IDkxLjksMy4zIDEwMS4yLDQuNCAxMDkuNSw1LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zOCIvPjxwb2x5bGluZSBwb2ludHM9IjEwOS41LDUuOSAxMTYuMCw3LjUgMTIxLjIsOS40IDEyNC44LDExLjQgMTI2LjYsMTMuNiAxMjYuNywxNS44IDEyNS4wLDE4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4xNSIvPjxwb2x5bGluZSBwb2ludHM9IjQ5LjEsMTEuMCA1MS41LDEwLjMgNTQuNSw5LjcgNTguMSw5LjIgNjIuMSw4LjggNjYuNSw4LjYgNzEuMiw4LjYgNzUuOSw4LjcgODAuNiw5LjAgODQuOSw5LjYgODguOSwxMC4zIDkyLjMsMTEuMSA5NC45LDEyLjEgOTYuNywxMy4yIDk3LjYsMTQuNCA5Ny40LDE1LjYgOTYuMiwxNi44IDkzLjksMTguMCA5MC42LDE5LjEgODYuMywyMC4xIDgxLjIsMjAuOSA3NS40LDIxLjUgNjkuMCwyMS45IDYyLjMsMjIuMCA1NS41LDIxLjkgNDguOCwyMS41IDQyLjQsMjAuOCAzNi41LDE5LjkgMzEuNCwxOC44IDI3LjMsMTcuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjUzIi8+PHBvbHlsaW5lIHBvaW50cz0iMjcuMywxNy41IDI0LjQsMTYuMCAyMi43LDE0LjUgMjIuMywxMi44IDIzLjMsMTEuMiAyNS43LDkuNiAyOS40LDguMSAzNC4zLDYuNyA0MC41LDUuNSA0Ny42LDQuNiA1NS41LDMuOSA2My45LDMuNSA3Mi43LDMuNSA4MS40LDMuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iODEuNCwzLjcgOTAuNSw0LjQgOTguOSw1LjQgMTA2LjQsNi43IDExMi43LDguNCAxMTcuNSwxMC4zIDEyMC42LDEyLjMgMTIxLjgsMTQuNSAxMjEuMSwxNi43IDExOC40LDE4LjkgMTEzLjcsMjEuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjIzIi8+PHBvbHlsaW5lIHBvaW50cz0iMTEzLjcsMjEuMCAxMDcuOCwyMi43IDEwMC41LDI0LjIgOTIuMCwyNS41IDgyLjUsMjYuNCA3Mi4zLDI2LjkgNjEuNywyNy4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzJhMTIiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMDkiLz48cG9seWxpbmUgcG9pbnRzPSI0OC4yLDExLjMgNTAuMywxMC41IDUzLjEsOS45IDU2LjUsOS4zIDYwLjQsOC45IDY0LjgsOC42IDY5LjQsOC41IDc0LjIsOC42IDc4LjksOC44IDgzLjQsOS4zIDg3LjYsOS45IDkxLjMsMTAuNyA5NC4yLDExLjcgOTYuNCwxMi44IDk3LjcsMTMuOSA5Ny45LDE1LjEgOTcuMSwxNi40IDk1LjIsMTcuNiA5Mi4yLDE4LjcgODguMywxOS43IDgzLjQsMjAuNiA3Ny44LDIxLjMgNzEuNiwyMS44IDY1LjAsMjIuMCA1OC4xLDIyLjAgNTEuMywyMS43IDQ0LjcsMjEuMiAzOC41LDIwLjMgMzMuMSwxOS4zIDI4LjYsMTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMjguNiwxOC4wIDI1LjIsMTYuNiAyMy4wLDE1LjEgMjIuMCwxMy41IDIyLjUsMTEuOCAyNC4zLDEwLjIgMjcuNSw4LjYgMzIuMCw3LjIgMzcuNyw1LjkgNDQuNSw0LjkgNTIuMiw0LjEgNjAuNSwzLjYgNjkuMiwzLjQgNzguMCwzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjZkYyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC42NCIvPjxwb2x5bGluZSBwb2ludHM9Ijc4LjAsMy41IDg3LjMsNC4xIDk2LjAsNC45IDEwMy45LDYuMiAxMTAuNyw3LjcgMTE2LjEsOS41IDExOS45LDExLjUgMTIxLjgsMTMuNyAxMjEuOCwxNS45IDExOS45LDE4LjEgMTE1LjksMjAuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjM4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTE1LjksMjAuMyAxMTAuNiwyMi4xIDEwMy44LDIzLjcgOTUuNywyNS4wIDg2LjYsMjYuMSA3Ni41LDI2LjggNjYuMCwyNy4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMTUiLz48cG9seWxpbmUgcG9pbnRzPSI3NC4yLDkuNyA3OC4xLDkuOSA4MS44LDEwLjMgODUuMiwxMC45IDg4LjEsMTEuNiA5MC40LDEyLjQgOTIuMCwxMy40IDkyLjgsMTQuNCA5Mi43LDE1LjQgOTEuNywxNi40IDg5LjgsMTcuNSA4Ny4wLDE4LjQgODMuNCwxOS4zIDc5LjAsMjAuMCA3NC4wLDIwLjUgNjguNSwyMC44IDYyLjYsMjEuMCA1Ni42LDIwLjkgNTAuNywyMC41IDQ1LjEsMjAuMCAzOS45LDE5LjIgMzUuNCwxOC4yIDMxLjcsMTcuMCAyOS4wLDE1LjcgMjcuNSwxNC4zIDI3LjEsMTIuOCAyOC4xLDExLjMgMzAuMyw5LjkgMzMuOCw4LjUgMzguNSw3LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC41MyIvPjxwb2x5bGluZSBwb2ludHM9IjM4LjUsNy4zIDQ0LjEsNi4yIDUwLjUsNS40IDU3LjcsNC44IDY1LjQsNC41IDczLjMsNC41IDgxLjIsNC44IDg4LjksNS40IDk2LjEsNi4yIDEwMi42LDcuNCAxMDguMCw4LjggMTEyLjMsMTAuMyAxMTUuMywxMi4xIDExNi44LDEzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMmExMiIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC4zOCIvPjxwb2x5bGluZSBwb2ludHM9IjExNi44LDEzLjkgMTE2LjcsMTYuMCAxMTQuNywxOC4wIDExMS4wLDE5LjkgMTA1LjYsMjEuNyA5OC42LDIzLjIgOTAuMywyNC41IDgwLjksMjUuNCA3MC43LDI1LjkgNjAuMSwyNi4xIDQ5LjQsMjUuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjIzIi8+PHBvbHlsaW5lIHBvaW50cz0iNDkuNCwyNS44IDM5LjgsMjUuMSAzMC44LDI0LjEgMjIuNiwyMi44IDE1LjYsMjEuMiA5LjksMTkuMyA1LjgsMTcuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWMyYTEyIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjA5Ii8+PHBvbHlsaW5lIHBvaW50cz0iNzIuOCw5LjYgNzYuNyw5LjggODAuNSwxMC4xIDg0LjEsMTAuNiA4Ny4yLDExLjMgODkuOCwxMi4xIDkxLjcsMTMuMCA5Mi44LDE0LjAgOTMuMSwxNS4wIDkyLjUsMTYuMSA5MC45LDE3LjEgODguNCwxOC4xIDg1LjEsMTkuMCA4MC45LDE5LjcgNzYuMSwyMC40IDcwLjcsMjAuOCA2NC45LDIxLjAgNTguOSwyMS4wIDUyLjksMjAuNyA0Ny4xLDIwLjMgNDEuNywxOS42IDM2LjgsMTguNiAzMi44LDE3LjUgMjkuNywxNi4zIDI3LjcsMTQuOSAyNi45LDEzLjQgMjcuMywxMS45IDI5LjAsMTAuNCAzMi4xLDkuMCAzNi4zLDcuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjg4Ii8+PHBvbHlsaW5lIHBvaW50cz0iMzYuMyw3LjcgNDEuNiw2LjYgNDcuNyw1LjcgNTQuNyw1LjAgNjIuMyw0LjYgNzAuMiw0LjQgNzguMiw0LjYgODYuMCw1LjAgOTMuNSw1LjggMTAwLjMsNi45IDEwNi4yLDguMSAxMTEuMCw5LjcgMTE0LjYsMTEuNCAxMTYuNywxMy4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNjQiLz48cG9seWxpbmUgcG9pbnRzPSIxMTYuNywxMy4yIDExNy4yLDE1LjIgMTE1LjksMTcuMiAxMTIuOSwxOS4yIDEwOC4wLDIxLjEgMTAxLjYsMjIuNyA5My43LDI0LjEgODQuNiwyNS4yIDc0LjYsMjUuOSA2NC4xLDI2LjEgNTMuMywyNi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY2ZGMiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuMzgiLz48cG9seWxpbmUgcG9pbnRzPSI1My4zLDI2LjAgNDMuNSwyNS41IDM0LjIsMjQuNiAyNS42LDIzLjQgMTguMSwyMS45IDExLjgsMjAuMSA3LjAsMTguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNmRjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjE1Ii8+PC9zdmc+\") center/100% 100% no-repeat,\n    radial-gradient(ellipse at 50% 50%,\n      rgba(255,255,255,1) 0%,\n      rgba(255,252,242,.99) 36%,\n      rgba(255,244,214,.98) 46%,\n      rgba(255,224,168,.96) 55%,\n      rgba(255,194,108,.94) 64%,\n      rgba(224,144,72,.92) 72%,\n      rgba(126,66,32,.9) 81%,\n      rgba(46,24,18,.86) 88%,\n      rgba(14,10,12,.55) 94%,\n      rgba(8,6,10,.18) 98%,\n      rgba(8,6,10,0) 100%);\n  background-blend-mode:screen,normal,normal;\n  -webkit-mask:linear-gradient(to bottom, transparent 50%, #000 68%, #000 100%);\n  mask:linear-gradient(to bottom, transparent 50%, #000 68%, #000 100%);\n  transform:rotate(-16deg);\n  filter:blur(.3px) drop-shadow(0 0 3px rgba(255,170,80,.45));\n  opacity:.95;\n  animation:dg-nebula-disk-spin 6.2s linear infinite;\n}\n@supports (mask-composite: intersect){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before{\n    -webkit-mask-image:radial-gradient(circle 16px at 50% 50%, transparent 0, transparent 13.6px, #000 15px, #000 100%),radial-gradient(ellipse farthest-side at 50% 50%, #000 0%, #000 66%, rgba(0,0,0,.6) 82%, transparent 98%);\n    -webkit-mask-composite:source-in;\n    mask-image:radial-gradient(circle 16px at 50% 50%, transparent 0, transparent 13.6px, #000 15px, #000 100%),radial-gradient(ellipse farthest-side at 50% 50%, #000 0%, #000 66%, rgba(0,0,0,.6) 82%, transparent 98%);\n    mask-composite:intersect;\n  }\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{\n    -webkit-mask-image:linear-gradient(to bottom, transparent 50%, #000 68%, #000 100%),radial-gradient(ellipse farthest-side at 50% 50%, #000 0%, #000 66%, rgba(0,0,0,.6) 82%, transparent 98%);\n    -webkit-mask-composite:source-in;\n    mask-image:linear-gradient(to bottom, transparent 50%, #000 68%, #000 100%),radial-gradient(ellipse farthest-side at 50% 50%, #000 0%, #000 66%, rgba(0,0,0,.6) 82%, transparent 98%);\n    mask-composite:intersect;\n  }\n}\n@keyframes dg-nebula-breathe{\n  0%,100%{box-shadow:inset 0 0 0 1.6px rgba(255,250,236,.96),inset 0 0 0 2.8px rgba(255,226,176,.62),inset 0 0 5px rgba(255,200,130,.42),0 0 5px 1px rgba(255,236,200,.75),0 0 12px 3px rgba(255,184,104,.5),0 0 20px 7px rgba(236,120,90,.32),0 0 28px 10px rgba(140,80,255,.28);}\n  50%{box-shadow:inset 0 0 0 1.6px rgba(255,252,242,1),inset 0 0 0 3px rgba(255,232,190,.72),inset 0 0 6px rgba(255,206,140,.5),0 0 7px 2px rgba(255,240,210,.9),0 0 15px 5px rgba(255,196,124,.65),0 0 24px 9px rgba(244,140,110,.45),0 0 32px 12px rgba(150,90,255,.38);}\n}\n@keyframes dg-nebula-disk-spin{to{--dg-disk-angle:360deg;}}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob,\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before,\n  body[data-dg-effort-skin][data-dg-effort-style=\"nebula\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{animation:none !important;}\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::before,\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"][data-dsh-claude-motion=\"reduced\"] .dsh-claude-effort-popover .dsh-claude-effort .dsh-claude-effort-knob::after{animation:none !important;}\n\n/* ===== composer trigger: tint the effort label with the active style ===== */\nbody[data-dg-effort-skin]{\n  --dg-trigger-ink:linear-gradient(90deg,#2563eb 0%,#4f46e5 48%,#9333ea 100%);\n  --dg-trigger-glow:rgba(109,77,242,.30);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(79,70,229,.36);\n  --dg-trigger-border-hover:rgba(79,70,229,.56);\n  --dg-trigger-ring:rgba(109,77,242,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme]{\n  --dg-trigger-ink:linear-gradient(90deg,#7cc4ff 0%,#a79bff 48%,#e0a6ff 100%);\n  --dg-trigger-glow:rgba(167,139,250,.45);\n  --dg-trigger-surface:rgba(167,139,250,.06);\n  --dg-trigger-surface-hover:rgba(167,139,250,.09);\n  --dg-trigger-border:rgba(167,139,250,.38);\n  --dg-trigger-border-hover:rgba(196,181,253,.62);\n  --dg-trigger-ring:rgba(167,139,250,.20);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#0e7490 0%,#2563eb 48%,#047857 100%);\n  --dg-trigger-glow:rgba(8,145,178,.26);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(8,145,178,.38);\n  --dg-trigger-border-hover:rgba(8,145,178,.58);\n  --dg-trigger-ring:rgba(8,145,178,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"aurora\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#67e8f9 0%,#7dd3fc 48%,#6ee7b7 100%);\n  --dg-trigger-glow:rgba(103,232,249,.42);\n  --dg-trigger-surface:rgba(103,232,249,.06);\n  --dg-trigger-surface-hover:rgba(103,232,249,.09);\n  --dg-trigger-border:rgba(103,232,249,.36);\n  --dg-trigger-border-hover:rgba(165,243,252,.62);\n  --dg-trigger-ring:rgba(103,232,249,.18);\n}\nbody[data-dg-effort-skin][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#be185d 0%,#a21caf 48%,#7c3aed 100%);\n  --dg-trigger-glow:rgba(162,28,175,.26);\n  --dg-trigger-surface:rgba(255,255,255,.72);\n  --dg-trigger-surface-hover:rgba(255,255,255,.94);\n  --dg-trigger-border:rgba(162,28,175,.36);\n  --dg-trigger-border-hover:rgba(162,28,175,.56);\n  --dg-trigger-ring:rgba(162,28,175,.14);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme][data-dg-effort-style=\"nebula\"]{\n  --dg-trigger-ink:linear-gradient(90deg,#f9a8d4 0%,#e879f9 48%,#b69cff 100%);\n  --dg-trigger-glow:rgba(232,121,249,.44);\n  --dg-trigger-surface:rgba(232,121,249,.06);\n  --dg-trigger-surface-hover:rgba(232,121,249,.09);\n  --dg-trigger-border:rgba(232,121,249,.36);\n  --dg-trigger-border-hover:rgba(249,168,212,.62);\n  --dg-trigger-ring:rgba(232,121,249,.18);\n}\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  body[data-dg-effort-skin] .dsh-claude-effort-btn .dsh-claude-effort-btn-label{\n    color:transparent;\n    -webkit-text-fill-color:transparent;\n    background-image:var(--dg-trigger-ink);\n    -webkit-background-clip:text;\n    background-clip:text;\n    background-repeat:no-repeat;\n    filter:drop-shadow(0 0 6px var(--dg-trigger-glow));\n  }\n}\n\n/* ===== v2 standalone effort entry: themed pill trigger (independent class names only) ===== */\nbody[data-dg-effort-skin] .dg-effort-entry-trigger{\n  display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;max-width:100%;height:28px;margin:0 4px;padding:0 9px;\n  border:1px solid var(--dg-trigger-border,rgba(127,127,140,.24));border-radius:999px;\n  background:var(--dg-trigger-surface,rgba(255,255,255,.72));\n  color:var(--dsw-alias-label-secondary,#5f5f6b);\n  font-family:inherit;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;\n  box-shadow:0 1px 2px rgba(20,20,40,.05);\n  transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger:hover{\n  background:var(--dg-trigger-surface-hover,rgba(255,255,255,.94));\n  border-color:var(--dg-trigger-border-hover,rgba(127,127,140,.36));\n  color:var(--dsw-alias-label-primary,#1f1f24);\n  box-shadow:0 0 0 3px var(--dg-trigger-ring,rgba(127,127,140,.12)),0 1px 2px rgba(20,20,40,.06);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger:focus-visible{\n  outline:2px solid var(--dg-accent-strong,currentColor);outline-offset:3px;\n}\nbody[data-dg-effort-skin] .dg-effort-entry-value{font-weight:650;color:var(--dsw-alias-label-primary,#1f1f24);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger{\n  color:var(--dsw-alias-label-secondary,#b7b7c4);\n  background:var(--dg-trigger-surface,rgba(167,139,250,.06));\n  border-color:var(--dg-trigger-border,rgba(167,139,250,.38));\n  box-shadow:0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger:hover{\n  background:var(--dg-trigger-surface-hover,rgba(167,139,250,.09));\n  border-color:var(--dg-trigger-border-hover,rgba(196,181,253,.62));\n  color:var(--dsw-alias-label-primary,#f2f2f7);\n  box-shadow:0 0 0 3px var(--dg-trigger-ring,rgba(167,139,250,.20)),0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-value{color:var(--dsw-alias-label-primary,#f2f2f7);}\n\n/* Themed gradient value: only in the normal standalone state; solid fallback for read-only, locked, long names and forced colors. */\n@supports ((-webkit-background-clip:text) or (background-clip:text)){\n  @media (forced-colors: none){\n    body[data-dg-effort-skin] .dg-effort-entry-trigger:not([data-dg-effort-locked=\"true\"]):not([data-dg-effort-readonly=\"true\"]):not([data-dg-effort-long-value=\"true\"]) .dg-effort-entry-value{\n      color:transparent;-webkit-text-fill-color:transparent;\n      background-image:var(--dg-trigger-ink);\n      -webkit-background-clip:text;background-clip:text;\n      background-repeat:no-repeat;\n      filter:drop-shadow(0 0 4px var(--dg-trigger-glow));\n    }\n  }\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value{color:var(--dsw-alias-label-secondary,#5f5f6b);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value{color:var(--dsw-alias-label-secondary,#b7b7c4);}\n\n/* Visible state label in addition to color, so read-only and unsettled states are never color-only. */\nbody[data-dg-effort-skin] .dg-effort-entry-state{\n  display:inline-flex;align-items:center;flex:none;height:17px;margin-left:1px;padding:0 5px;border-radius:999px;\n  border:1px solid currentColor;color:var(--dsw-alias-label-secondary,#5f5f6b);font-size:10px;font-weight:650;line-height:1;letter-spacing:.02em;white-space:nowrap;\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-state{color:var(--dsw-alias-label-secondary,#b7b7c4);}\n\nbody[data-dg-effort-skin] .dg-effort-dialog{\n  position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:2147483000;width:min(360px,calc(100vw - 16px));max-width:calc(100vw - 16px);\n  padding:0;border:0;border-radius:0;background:transparent;color:var(--dsw-alias-label-primary,#1f1f24);box-shadow:none;\n  font-family:inherit;font-size:13px;line-height:1.5;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog *{box-sizing:border-box;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog{color:var(--dsw-alias-label-primary,#f2f2f7);}\nbody[data-dg-effort-skin] .dg-effort-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-title{font-size:13px;font-weight:650;letter-spacing:.01em;}\nbody[data-dg-effort-skin] .dg-effort-dialog-badge{\n  flex:none;padding:1px 7px;border-radius:999px;border:1px solid rgba(127,127,140,.28);\n  color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-current{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 9px;border-radius:8px;background:rgba(127,127,140,.10);}\nbody[data-dg-effort-skin] .dg-effort-dialog-caption{color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-value{font-size:13px;font-weight:650;text-align:right;overflow-wrap:anywhere;}\nbody[data-dg-effort-skin] .dg-effort-dialog-note{margin-top:5px;color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;}\nbody[data-dg-effort-skin] .dg-effort-levels{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-level{\n  padding:2px 9px;border-radius:999px;border:1px solid rgba(127,127,140,.24);background:transparent;color:var(--dsw-alias-label-secondary,#6b6b76);\n  font-family:inherit;font-size:11px;font-weight:500;line-height:1.4;white-space:nowrap;cursor:pointer;\n  transition:background-color .14s ease,border-color .14s ease,color .14s ease;\n}\nbody[data-dg-effort-skin] .dg-effort-level:hover:not(:disabled){background:rgba(127,127,140,.12);color:var(--dsw-alias-label-primary,#1f1f24);}\nbody[data-dg-effort-skin] .dg-effort-level:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7c6cff);outline-offset:1px;}\nbody[data-dg-effort-skin] .dg-effort-level:disabled{opacity:.55;cursor:not-allowed;}\nbody[data-dg-effort-skin] .dg-effort-level[data-current=\"true\"]{\n  border-color:rgba(124,108,255,.55);color:var(--dsw-alias-label-primary,#1f1f24);background:rgba(124,108,255,.10);font-weight:650;\n}\nbody[data-dg-effort-skin] .dg-effort-level[data-draft=\"true\"]{\n  border-color:#6d5df6;background:#6d5df6;color:#ffffff;font-weight:650;box-shadow:0 1px 3px rgba(76,58,180,.28);\n}\nbody[data-dg-effort-skin] .dg-effort-level[data-draft=\"true\"][data-current=\"true\"]{border-color:#6d5df6;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level{color:var(--dsw-alias-label-secondary,#b7b7c4);border-color:rgba(255,255,255,.16);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level:hover:not(:disabled){background:rgba(255,255,255,.09);color:var(--dsw-alias-label-primary,#f2f2f7);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level[data-current=\"true\"]{color:var(--dsw-alias-label-primary,#f2f2f7);background:rgba(124,108,255,.18);border-color:rgba(160,148,255,.55);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-level[data-draft=\"true\"]{border-color:#8b7cff;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status{\n  margin-top:7px;padding:6px 8px;border-radius:7px;font-size:12px;line-height:1.45;overflow-wrap:anywhere;\n  border:1px solid transparent;background:rgba(127,127,140,.10);color:var(--dsw-alias-label-secondary,#5f5f6b);\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"info\"]{border-color:rgba(96,120,255,.28);background:rgba(96,120,255,.09);}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"ok\"]{border-color:rgba(22,163,74,.30);background:rgba(22,163,74,.10);color:#166534;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"warn\"]{border-color:rgba(217,119,6,.32);background:rgba(217,119,6,.10);color:#92400e;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-tone=\"error\"]{border-color:rgba(220,38,38,.30);background:rgba(220,38,38,.08);color:#991b1b;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"ok\"]{color:#86efac;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"warn\"]{color:#fcd34d;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-status[data-tone=\"error\"]{color:#fca5a5;}\nbody[data-dg-effort-skin] .dg-effort-dialog-status[data-dg-effort-hidden=\"true\"],\nbody[data-dg-effort-skin] .dg-effort-dialog-hint[data-dg-effort-hidden=\"true\"]{visibility:hidden;}\nbody[data-dg-effort-skin] .dg-effort-dialog-hint-area{margin-top:7px;min-height:1.45em;font-size:12px;line-height:1.45;}\nbody[data-dg-effort-skin] .dg-effort-dialog-hint{margin:0;color:var(--dsw-alias-label-tertiary,#7a7a86);font-size:12px;line-height:1.45;}\nbody[data-dg-effort-skin] .dg-effort-dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-close,\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm{\n  height:27px;padding:0 11px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2,rgba(20,20,30,.16));\n  background:transparent;color:inherit;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;\n}\nbody[data-dg-effort-skin] .dg-effort-dialog-close:hover{background:rgba(127,127,140,.12);}\nbody[data-dg-effort-skin] .dg-effort-dialog-close:focus-visible,\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#7c6cff);outline-offset:1px;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm{border-color:#6d5df6;background:#6d5df6;color:#ffffff;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:hover:not(:disabled){background:#5c4be8;border-color:#5c4be8;}\nbody[data-dg-effort-skin] .dg-effort-dialog-confirm:disabled{opacity:.45;cursor:not-allowed;background:rgba(124,108,255,.16);border-color:rgba(124,108,255,.26);color:var(--dsw-alias-label-secondary,#6b6b76);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-close{border-color:var(--dsw-alias-border-l2,rgba(255,255,255,.2));}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-close:hover{background:rgba(255,255,255,.09);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-dialog-confirm:disabled{color:var(--dsw-alias-label-secondary,#b7b7c4);background:rgba(124,108,255,.14);border-color:rgba(160,148,255,.24);}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n  border-color:rgba(217,119,6,.46);background:rgba(217,119,6,.08);\n  box-shadow:0 1px 2px rgba(120,53,15,.06);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]:hover{\n  border-color:rgba(180,83,9,.60);background:rgba(217,119,6,.12);\n  box-shadow:0 0 0 3px rgba(217,119,6,.12),0 1px 2px rgba(120,53,15,.08);\n}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{color:#b45309;}\nbody[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:#92400e;border-color:rgba(146,64,14,.55);}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n  border-color:rgba(252,211,77,.36);background:rgba(252,211,77,.10);\n  box-shadow:0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]:hover{\n  border-color:rgba(252,211,77,.60);background:rgba(252,211,77,.15);\n  box-shadow:0 0 0 3px rgba(252,211,77,.14),0 1px 2px rgba(0,0,0,.25);\n}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{color:#fcd34d;}\nbody[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:#fcd34d;border-color:rgba(252,211,77,.55);}\n\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dg-effort-entry-trigger{transition:none;}\n}\n@media (forced-colors: active){\n  body[data-dg-effort-skin] .dg-effort-entry-trigger,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"],\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"]{\n    background:ButtonFace;border-color:ButtonText;color:ButtonText;box-shadow:none;\n  }\n  body[data-dg-effort-skin] .dg-effort-entry-trigger:hover,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger:hover{border-color:Highlight;color:ButtonText;box-shadow:none;}\n  body[data-dg-effort-skin] .dg-effort-entry-trigger .dg-effort-entry-value,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-readonly=\"true\"] .dg-effort-entry-value,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-value{\n    color:ButtonText;-webkit-text-fill-color:ButtonText;background-image:none;filter:none;\n  }\n  body[data-dg-effort-skin] .dg-effort-entry-state,\n  body[data-dg-effort-skin][data-ds-dark-theme] .dg-effort-entry-state,\n  body[data-dg-effort-skin] .dg-effort-entry-trigger[data-dg-effort-locked=\"true\"] .dg-effort-entry-state{color:ButtonText;border-color:ButtonText;}\n}\n\n/* ===== v2 standalone themed slider: GPT / Aurora / Nebula reuse the existing card variables and particle engines ===== */\nbody[data-dg-effort-skin] .dg-effort-visual{position:relative;width:min(360px,calc(100vw - 16px)) !important;max-width:calc(100vw - 16px) !important;color:var(--dsw-alias-label-primary,#1f1f24);font-family:inherit;font-size:13px;line-height:1.5;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-head{position:relative;display:block;height:46px;min-width:0;padding:0 26px;margin:0;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-visual-value{\n  position:absolute;left:0;right:0;top:0;display:block;text-align:center;font-size:23px;line-height:31px;font-weight:650;letter-spacing:.01em;\n  color:var(--dg-accent) !important;text-shadow:0 0 22px var(--dg-value-glow);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-default] .dg-effort-visual-value,\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-empty] .dg-effort-visual-value{color:var(--dg-model-color) !important;text-shadow:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-badge{\n  position:absolute;right:0;top:4px;z-index:6;padding:1px 7px;border-radius:999px;border:1px solid var(--dg-card-border,rgba(127,127,140,.28));\n  background:rgba(127,127,140,.10);color:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));font-size:9px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-track{cursor:default;touch-action:none;user-select:none;-webkit-user-select:none;height:44px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-interactive=\"true\"] .dsh-claude-effort-track{cursor:pointer;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-track{cursor:grabbing;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging]{user-select:none;-webkit-user-select:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-range{\n  position:absolute;left:0;top:50%;width:100%;height:38px;margin:-19px 0 0;padding:0;z-index:8;opacity:0;pointer-events:none;\n  -webkit-appearance:none;appearance:none;background:transparent;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-track:has(.dg-effort-range:focus-visible){outline:2px solid var(--dg-accent-strong) !important;outline-offset:3px;border-radius:999px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-ticks{position:absolute;inset:0;z-index:4;pointer-events:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick{\n  position:absolute;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;\n  background:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));opacity:.55;\n  transition:width .15s ease-out,height .15s ease-out,margin .15s ease-out,opacity .15s ease-out,background-color .15s ease-out;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick[data-active=\"true\"]{\n  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;opacity:1;background:var(--dg-accent-strong);box-shadow:0 0 8px var(--dg-value-glow);\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label{\n  position:absolute;bottom:1px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\n  color:var(--dg-model-color,var(--dsw-alias-label-tertiary,#7a7a86));font-size:9px;font-weight:600;line-height:1;letter-spacing:.02em;opacity:.74;\n}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label[data-dg-effort-tick-label=\"first\"]{left:0;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick-label[data-dg-effort-tick-label=\"last\"]{right:0;text-align:right;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dense] .dg-effort-tick-label{display:none;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-fill{transition:width .15s ease-out;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-knob{transition:left .15s ease-out;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-knob{z-index:5 !important;}\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-fill,\nbody[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort[data-dragging] .dsh-claude-effort-knob{transition:none !important;}\n@media (prefers-reduced-motion: reduce){\n  body[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-fill,\n  body[data-dg-effort-skin] .dg-effort-visual .dsh-claude-effort-knob,\n  body[data-dg-effort-skin] .dg-effort-visual .dg-effort-tick{transition:none !important;}\n}\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dsh-claude-effort-fill,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dsh-claude-effort-knob,\nbody[data-dg-effort-skin][data-dsh-claude-motion=\"reduced\"] .dg-effort-visual .dg-effort-tick{transition:none !important;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-visual-meta{display:block;margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-current{padding:6px 9px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-status{margin-top:6px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-levels{margin-top:7px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-hint-area{margin-top:6px;}\nbody[data-dg-effort-skin] .dg-effort-visual .dg-effort-dialog-actions{margin-top:7px;}\n";
 window.__ModuleLoader__.load({
   id: 'dsh-effort-gpt-skin',
   factory(require) {
@@ -9,6 +9,10 @@ window.__ModuleLoader__.load({
     const STYLE_ATTR = 'data-dg-effort-style';
     const VALID = ['gpt', 'aurora', 'nebula'];
     const STYLE_NAMES = { gpt: 'GPT', aurora: 'Aurora', nebula: 'Nebula' };
+    const LIGHTNING_VALID = ['arc', 'plasma'];
+    const LIGHTNING_NAMES = { arc: 'Arc', plasma: 'Plasma' };
+    const LIGHTNING_STORAGE_KEY = 'dsh-effort-gpt-skin:lightning';
+    const LIGHTNING_CONFIG_KEY = 'dsh-effort-gpt-skin:lightning-config';
     const EFFORT_LABEL_SELECTOR = '.dsh-claude-effort-btn-label, .dsh-claude-effort-value, .dsh-claude-effort-value-preview';
     const STYLE_STORAGE_KEY = 'dsh-effort-gpt-skin:style';
     const CONFIG_STORAGE_KEY = 'dsh-effort-gpt-skin:config';
@@ -23,6 +27,23 @@ window.__ModuleLoader__.load({
       dark: [[124, 200, 255], [143, 170, 255], [168, 148, 255], [198, 148, 255], [228, 170, 255]],
       light: [[164, 218, 255], [158, 192, 255], [178, 168, 255], [204, 156, 255], [232, 170, 255]],
     };
+
+    // Glow ramp stays more saturated than the dust ramp so light mode keeps contrast on the blue track.
+    const GPT_GLOW_RAMP = {
+      dark: [[60, 235, 255], [70, 180, 255], [128, 140, 255], [196, 120, 255], [255, 120, 225]],
+      light: [[0, 156, 255], [40, 120, 255], [124, 86, 255], [188, 66, 255], [255, 58, 198]],
+    };
+
+    const PLASMA_COLORS = [
+      [192, 124, 255],
+      [76, 224, 255],
+      [92, 150, 255],
+      [255, 112, 226],
+      [255, 118, 170],
+      [255, 208, 104],
+      [98, 246, 196],
+      [255, 152, 84],
+    ];
 
     const NEBULA_CLOUD_COLORS = [[168, 85, 247], [232, 121, 249], [99, 102, 241], [217, 70, 239], [124, 58, 237], [56, 189, 248], [236, 72, 153], [139, 92, 246], [192, 38, 211]];
 
@@ -55,6 +76,10 @@ window.__ModuleLoader__.load({
 
     function normaliseStyle(value) {
       return VALID.includes(value) ? value : 'gpt';
+    }
+
+    function normaliseLightning(value) {
+      return LIGHTNING_VALID.includes(value) ? value : 'arc';
     }
 
     // Higher priority wins a shared display label; other ids keep their source name.
@@ -258,10 +283,34 @@ window.__ModuleLoader__.load({
       return st.ramp[Math.min(st.ramp.length - 1, Math.floor(t * st.ramp.length))];
     }
 
+    function glowAt(st, x) {
+      const ramp = st.glowRamp && st.glowRamp.length > 0 ? st.glowRamp : st.ramp;
+      if (!ramp || ramp.length === 0) return '#ffffff';
+      const t = clamp(x / Math.max(1, st.width), 0, 1);
+      return ramp[Math.min(ramp.length - 1, Math.floor(t * ramp.length))];
+    }
+
     function svgNode(tag, attributes) {
       const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
       for (const key of Object.keys(attributes)) node.setAttribute(key, attributes[key]);
       return node;
+    }
+
+    function buildLightningToggle() {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'dg-lightning-toggle';
+      button.setAttribute('data-dg-effort-lightning-toggle', '');
+      return button;
+    }
+
+    function labelLightningToggle(st) {
+      if (!st.modeToggle) return;
+      const name = LIGHTNING_NAMES[normaliseLightning(st.lightning)] || LIGHTNING_NAMES.arc;
+      st.modeToggle.textContent = name;
+      st.modeToggle.title = 'GPT lightning mode: ' + name + ' - click to switch';
+      st.modeToggle.setAttribute('aria-label', 'Switch GPT lightning mode, current ' + name);
+      st.modeToggle.style.display = st.style === 'gpt' ? '' : 'none';
     }
 
     function buildStyleToggle() {
@@ -344,22 +393,27 @@ window.__ModuleLoader__.load({
       return !!body && body.hasAttribute('data-ds-dark-theme');
     }
 
-    function createController(popover, readStyle, cycleStyle) {
+    function createController(popover, readStyle, cycleStyle, readLightning, cycleLightning) {
       const root = popover.querySelector('.dsh-claude-effort');
       const track = popover.querySelector('.dsh-claude-effort-track');
       if (!root || !track) return null;
-      for (const stale of root.querySelectorAll('.dg-bolt, .dg-style-toggle, .dg-model')) stale.remove();
+      for (const stale of root.querySelectorAll('.dg-bolt, .dg-style-toggle, .dg-model, .dg-lightning-toggle')) stale.remove();
       for (const stale of track.querySelectorAll('.dg-canvas')) stale.remove();
       const toggle = buildStyleToggle();
+      const modeToggle = buildLightningToggle();
       const model = buildModel();
       const canvas = document.createElement('canvas');
       canvas.className = 'dg-canvas';
       canvas.setAttribute('aria-hidden', 'true');
       root.appendChild(toggle);
+      root.appendChild(modeToggle);
       root.appendChild(model);
       track.appendChild(canvas);
       const st = {
-        popover, root, track, canvas, toggle, readStyle,
+        popover, root, track, canvas, toggle, modeToggle, readStyle,
+        readLightning: typeof readLightning === 'function' ? readLightning : () => 'arc',
+        cycleLightning: typeof cycleLightning === 'function' ? cycleLightning : () => 'arc',
+        lightning: normaliseLightning(typeof readLightning === 'function' ? readLightning() : 'arc'),
         observed: false,
         ctx: canvas.getContext('2d'),
         model,
@@ -368,18 +422,27 @@ window.__ModuleLoader__.load({
         dark: isDarkTheme(),
         raf: 0, last: 0, time: 0,
         width: 0, height: HEIGHT, dpr: 1, sizeKey: '',
-        particles: [], meteors: [], sparks: [], rings: [], ramp: [], clouds: [], arcs: [], arcClock: 0,
+        particles: [], meteors: [], sparks: [], rings: [], ramp: [], glowRamp: [], clouds: [], arcs: [], embers: [], arcClock: 0, strikeGap: 0.18,
         meteorClock: 0, sparkClock: 0, ringClock: 0,
         tick: 0, intensity: 0.2, apex: false, dragging: false,
         fill: null, knob: null, modelNameText: '',
         warned: false, disposed: false,
       };
       labelToggle(st, st.style);
+      labelLightningToggle(st);
       toggle.addEventListener('pointerdown', (event) => event.stopPropagation());
       toggle.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
         cycleStyle();
+      });
+      modeToggle.addEventListener('pointerdown', (event) => event.stopPropagation());
+      modeToggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        st.lightning = normaliseLightning(st.cycleLightning());
+        st.sizeKey = '';
+        labelLightningToggle(st);
       });
       return st;
     }
@@ -412,9 +475,14 @@ window.__ModuleLoader__.load({
       st.sparks = [];
       st.rings = [];
       st.arcs = [];
+      st.embers = [];
       st.arcClock = 0;
+      st.strikeGap = 0.18;
+      st.clusterSlot = 0;
       st.clouds = [];
       st.ramp = st.style === 'gpt' ? buildRamp(GPT_RAMP[st.dark ? 'dark' : 'light'], 48) : [];
+      st.glowRamp = st.style === 'gpt' ? buildRamp(GPT_GLOW_RAMP[st.dark ? 'dark' : 'light'], 48) : [];
+      st.lightning = normaliseLightning(st.lightning);
       if (st.style === 'nebula') {
         for (let i = 0; i < 44; i += 1) {
           st.particles.push({
@@ -451,7 +519,7 @@ window.__ModuleLoader__.load({
         }
       } else {
         const aurora = st.style === 'aurora';
-        const count = aurora ? 0 : 52;
+        const count = aurora ? 0 : 26;
         for (let i = 0; i < count; i += 1) {
           const baseY = rand(5, h - 5);
           st.particles.push({
@@ -677,275 +745,684 @@ window.__ModuleLoader__.load({
       ctx.globalAlpha = 1;
     }
 
-    function makeLightningBranch(w, h, origin, dirX, dirY, length, depth) {
-      const count = Math.max(2, Math.round(length / rand(5.5, 8)));
-      const pts = [{ x: origin.x, y: origin.y }];
-      let x = origin.x;
-      let y = origin.y;
-      for (let i = 1; i <= count; i += 1) {
-        x += (length / count) * dirX * rand(0.6, 1.15) + rand(-1.3, 1.3);
-        y += (length / count) * dirY * rand(0.6, 1.25) + rand(-2.2, 2.2);
-        pts.push({ x: clamp(x, 1.5, w - 1.5), y: clamp(y, 4, h - 4) });
-      }
-      return { pts, depth };
+    function foldBoltY(y, h) {
+      const lo = 1.4;
+      const hi = h - 1.4;
+      let v = y;
+      if (v < lo) v = lo + (lo - v) * 0.55;
+      else if (v > hi) v = hi - (v - hi) * 0.55;
+      return clamp(v, lo, hi);
     }
 
-    function addLightningForks(st, branches, pts, w, h, originY, primaryMin, primaryMax) {
-      const center = h / 2;
-      const count = primaryMin + ((Math.random() * (primaryMax - primaryMin + 1)) | 0);
-      for (let f = 0; f < count; f += 1) {
-        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((0.08 + Math.random() * 0.84) * (pts.length - 1))));
-        const origin = pts[idx];
-        const vertical = origin.y < originY ? -1 : 1;
-        const dirY = Math.random() < 0.72 ? vertical : -vertical;
-        const dirX = Math.random() < 0.5 ? -1 : 1;
-        const length = rand(9, 23);
-        const branch = makeLightningBranch(w, h, origin, dirX, dirY, length, 1);
-        branches.push(branch);
-        const forkAt = branch.pts[1 + ((Math.random() * Math.max(1, branch.pts.length - 2)) | 0)] || branch.pts[branch.pts.length - 1];
-        const secondary = makeLightningBranch(w, h, forkAt, dirX * rand(0.3, 0.95), -dirY * rand(0.2, 0.7), length * rand(0.42, 0.66), 2);
-        branches.push(secondary);
-        if (secondary.pts.length > 2 && Math.random() < 0.6) {
-          const twigAt = secondary.pts[1 + ((Math.random() * Math.max(1, secondary.pts.length - 2)) | 0)] || secondary.pts[secondary.pts.length - 1];
-          branches.push(makeLightningBranch(w, h, twigAt, dirX * rand(-0.4, 0.8), dirY * rand(0.35, 0.95), length * rand(0.22, 0.4), 3));
+    // Midpoint-displacement bolt: amplitude halves at each level so the silhouette
+    // stays sharp and jagged instead of drifting as smooth noise.
+    function lightningPath(from, to, roughness, depth, h) {
+      let pts = [{ x: from.x, y: from.y }, { x: to.x, y: to.y }];
+      const len = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+      let amp = Math.max(1.2, len * roughness);
+      for (let level = 0; level < depth; level += 1) {
+        const next = [pts[0]];
+        for (let i = 0; i < pts.length - 1; i += 1) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const seg = Math.hypot(dx, dy) || 1;
+          const offset = rand(-amp, amp) * (0.68 + Math.random() * 0.64);
+          const mx = (a.x + b.x) / 2 + (-dy / seg) * offset;
+          const my = foldBoltY((a.y + b.y) / 2 + (dx / seg) * offset, h);
+          next.push({ x: mx, y: my });
+          next.push(b);
         }
-        if (Math.random() < 0.55) {
-          const fork2 = branch.pts[Math.max(1, Math.min(branch.pts.length - 1, 1 + ((Math.random() * Math.max(1, branch.pts.length - 1)) | 0)))] || forkAt;
-          branches.push(makeLightningBranch(w, h, fork2, dirX * rand(-0.35, 0.75), dirY * rand(0.35, 0.95), length * rand(0.3, 0.52), 2));
+        pts = next;
+        amp *= 0.56;
+      }
+      return pts;
+    }
+
+    function addGptBranch(st, strike, anchor, angle, length, depth, at) {
+      const dir = clamp(angle, -1.24, 1.24);
+      const ex = clamp(anchor.x + Math.cos(dir) * length, 1, st.width - 1);
+      const ey = foldBoltY(anchor.y + Math.sin(dir) * length, st.height);
+      const pts = lightningPath(anchor, { x: ex, y: ey }, depth === 1 ? 0.16 : 0.13, depth === 1 ? 3 : 2, st.height);
+      strike.branches.push({ pts, depth, at: clamp(at, 0, 0.96) });
+      if (depth === 1) {
+        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.42, 0.68))));
+        const forkAngle = clamp(dir + (Math.random() < 0.5 ? -1 : 1) * rand(0.35, 0.72), -1.35, 1.35);
+        addGptBranch(st, strike, pts[idx], forkAngle, length * rand(0.42, 0.62), 2, at + rand(0.015, 0.05));
+        if (Math.random() < 0.32) {
+          const idx2 = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.2, 0.45))));
+          const fork2 = clamp(dir + (Math.random() < 0.5 ? -1 : 1) * rand(0.28, 0.6), -1.3, 1.3);
+          addGptBranch(st, strike, pts[idx2], fork2, length * rand(0.3, 0.46), 2, at + rand(0.01, 0.04));
         }
+      } else if (depth === 2 && Math.random() < 0.28) {
+        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.3, 0.6))));
+        const twig = clamp(dir + (Math.random() < 0.5 ? -1 : 1) * rand(0.25, 0.55), -1.35, 1.35);
+        addGptBranch(st, strike, pts[idx], twig, length * rand(0.4, 0.55), 3, at + rand(0.01, 0.03));
       }
-      return center;
     }
 
-    function spawnTrunkArc(st) {
+    function spawnGptStrike(st) {
       const w = st.width;
       const h = st.height;
-      const x0 = rand(1, 4);
-      const x1 = w - rand(1, 4);
-      const span = x1 - x0;
-      const count = Math.max(14, Math.round(span / rand(6.5, 9)));
-      const center = h / 2;
-      const swing = rand(4.2, 5.8);
-      const curve = rand(1.8, 3.1);
-      const twists = rand(1.4, 1.8);
-      const p1 = rand(0, TAU);
-      const p2 = rand(0, TAU);
-      const lean = rand(-1.6, 1.6);
-      let drift = 0;
-      const pts = [];
-      for (let i = 0; i <= count; i += 1) {
-        const k = i / count;
-        const envelope = 0.36 + 0.64 * Math.sin(k * Math.PI);
-        const twist = Math.sin(k * TAU * twists + p1) * swing + Math.sin(k * TAU * 3 + p2) * curve;
-        drift = clamp(drift + rand(-2.5, 2.5), -3.6, 3.6);
-        const y = clamp(center + (twist + drift + lean * (k - 0.5)) * envelope * 0.95 + rand(-0.8, 0.8), 4.2, h - 4.2);
-        pts.push({ x: x0 + span * k, y });
+      const knob = knobCenter(st);
+      const x0 = rand(-2, 3);
+      const x1 = Math.min(w - 2, Math.max(8, knob.x - rand(4, 9)));
+      const pts = lightningPath(
+        { x: x0, y: clamp(h / 2 + rand(-1.2, 1.2), 5, h - 5) },
+        { x: x1, y: clamp(h / 2 + rand(-1.6, 1.6), 5, h - 5) },
+        0.0125, 5, h,
+      );
+      const strike = {
+        kind: 'strike',
+        pts,
+        branches: [],
+        hotspots: [],
+        life: 0,
+        seed: rand(0, TAU),
+        lead: rand(0.09, 0.12),
+        restrikeAt: rand(0.075, 0.13),
+        restrikeGain: rand(0.55, 0.9),
+        embersSpawned: false,
+        x0, x1, max: 0,
+      };
+      strike.max = strike.lead + rand(0.58, 0.76);
+      const count = st.dragging ? 3 + (Math.random() < 0.45 ? 1 : 0) : 2 + (Math.random() < 0.55 ? 1 : 0);
+      for (let i = 0; i < count; i += 1) {
+        const at = rand(0.18, 0.84);
+        const idx = clamp(Math.round(at * (pts.length - 1)), 1, pts.length - 2);
+        const anchor = pts[idx];
+        const angle = (Math.random() < 0.5 ? -1 : 1) * rand(0.52, 1.12);
+        const length = rand(11, Math.max(16, Math.min(42, (x1 - x0) * 0.2)));
+        addGptBranch(st, strike, anchor, angle, length, 1, at);
+        if (strike.hotspots.length < 2) strike.hotspots.push({ x: anchor.x, y: anchor.y });
       }
-      const branches = [];
-      addLightningForks(st, branches, pts, w, h, center, 5, 7);
-      st.arcs.push({ kind: 'trunk', pts, branches, life: 0, max: rand(0.2, 0.29), seed: rand(0, TAU) });
+      strike.hotspots.push({ x: x1, y: clamp(pts[pts.length - 1].y, 3, h - 3) });
+      st.arcs.push(strike);
     }
 
-    function spawnBoltArc(st) {
-      const w = st.width;
-      const h = st.height;
-      const span = Math.min(rand(55, 130), w - 46);
-      const x0 = rand(8, Math.max(9, w - 40 - span));
-      const x1 = x0 + span;
-      const count = Math.max(8, Math.round(span / rand(6, 9)));
-      const center = h / 2;
-      const baseY = rand(8, h - 8);
-      const swing = rand(2.2, 4.3);
-      const p1 = rand(0, TAU);
-      const p2 = rand(0, TAU);
-      let drift = 0;
-      const pts = [];
-      for (let i = 0; i <= count; i += 1) {
-        const k = i / count;
-        const envelope = 0.28 + 0.72 * Math.sin(k * Math.PI);
-        drift = clamp(drift + rand(-2.4, 2.4), -3.2, 3.2);
-        const y = clamp(baseY + (Math.sin(k * TAU * rand(0.9, 1.35) + p1) * swing + Math.sin(k * TAU * 2.4 + p2) * 1.4 + drift) * envelope, 4.2, h - 4.2);
-        pts.push({ x: x0 + span * k, y });
+    function tracePartialPath(ctx, pts, progress) {
+      if (progress <= 0) return;
+      const total = pts.length - 1;
+      if (total <= 0) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      if (progress >= 1) {
+        for (let i = 1; i <= total; i += 1) ctx.lineTo(pts[i].x, pts[i].y);
+        return;
       }
-      const branches = [];
-      addLightningForks(st, branches, pts, w, h, baseY, 2, 4);
-      st.arcs.push({ kind: 'bolt', pts, branches, life: 0, max: rand(0.15, 0.23), seed: rand(0, TAU) });
+      const exact = progress * total;
+      const whole = Math.floor(exact);
+      for (let i = 1; i <= whole; i += 1) ctx.lineTo(pts[i].x, pts[i].y);
+      const a = pts[whole];
+      const b = pts[Math.min(total, whole + 1)];
+      const frac = exact - whole;
+      ctx.lineTo(a.x + (b.x - a.x) * frac, a.y + (b.y - a.y) * frac);
     }
 
-    function spawnAuraArc(st) {
-      const w = st.width;
-      const h = st.height;
-      const aroundKnob = Math.random() < 0.62;
-      let x;
-      let y;
-      let angle;
-      if (aroundKnob) {
-        const knobX = w - 14;
-        angle = rand(1.75, 4.55);
-        const start = rand(9, 14);
-        x = clamp(knobX + Math.cos(angle) * start, 4, w - 4);
-        y = clamp(h / 2 + Math.sin(angle) * start, 4.5, h - 4.5);
+    function pointAlong(pts, progress) {
+      const total = pts.length - 1;
+      const exact = clamp(progress, 0, 1) * total;
+      const whole = Math.min(total - 1, Math.floor(exact));
+      const a = pts[whole];
+      const b = pts[whole + 1];
+      const frac = exact - whole;
+      return { x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac };
+    }
+
+    function strokeBoltCore(ctx, pts, progress, baseWidth, alpha) {
+      const total = pts.length - 1;
+      if (total <= 0 || progress <= 0 || alpha <= 0.005) return;
+      const exact = progress >= 1 ? total : progress * total;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineCap = 'round';
+      for (let j = 0; j < total; j += 1) {
+        if (j > exact) break;
+        const localEnd = Math.min(1, exact - j);
+        if (localEnd <= 0) break;
+        const a = pts[j];
+        const b = pts[j + 1];
+        const mid = (j + 0.5) / total;
+        const taper = 0.32 + 0.68 * Math.pow(Math.sin(Math.PI * clamp(mid, 0.03, 0.97)), 0.55);
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.lineWidth = Math.max(0.18, baseWidth * taper);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(a.x + (b.x - a.x) * localEnd, a.y + (b.y - a.y) * localEnd);
+        ctx.stroke();
+      }
+    }
+
+    function drawGptStrike(st, ctx, strike, dt) {
+      strike.life += dt;
+      const t = strike.life;
+      if (t >= strike.max) return false;
+      const progress = clamp(t / strike.lead, 0, 1);
+      const since = Math.max(0, t - strike.lead);
+      let env;
+      if (t < strike.lead) {
+        env = 0.35 + 0.65 * progress;
       } else {
-        x = rand(10, Math.max(12, w - 44));
-        y = Math.random() < 0.5 ? rand(5, 8) : h - rand(5, 8);
-        angle = (y < h / 2 ? 1 : -1) * rand(0.4, 1.2) + (Math.random() < 0.5 ? 0 : Math.PI);
+        env = Math.exp(-since * 8.4);
+        if (since > strike.restrikeAt) env += strike.restrikeGain * Math.exp(-(since - strike.restrikeAt) * 17);
+        env *= 0.86 + 0.14 * Math.sin(since * 170 + strike.seed) * Math.sin(since * 53 + strike.seed * 1.7);
       }
-      const length = rand(12, 28);
-      const steps = Math.max(3, Math.round(length / rand(4, 6)));
-      const stepLength = length / steps;
-      const pts = [{ x, y }];
-      let cx = x;
-      let cy = y;
-      let heading = angle;
-      for (let i = 1; i <= steps; i += 1) {
-        heading += rand(-0.95, 0.95);
-        cx += Math.cos(heading) * stepLength;
-        cy += Math.sin(heading) * stepLength * 0.8;
-        const px = clamp(cx, 2, w - 2);
-        const py = clamp(cy, 4.2, h - 4.2);
-        pts.push({ x: px, y: py });
-      }
-      const branches = [];
-      if (pts.length > 2) {
-        const at = pts[1 + ((Math.random() * (pts.length - 2)) | 0)];
-        branches.push(makeLightningBranch(w, h, at, Math.random() < 0.5 ? -1 : 1, Math.random() < 0.5 ? -1 : 1, rand(4, 9), 2));
-      }
-      st.arcs.push({ kind: 'aura', pts, branches, life: 0, max: rand(0.1, 0.18), seed: rand(0, TAU) });
-    }
+      const after = t < strike.lead ? 0 : Math.exp(-since * 3.1) * 0.26;
+      const glowA = clamp(env + after, 0, 1.4);
+      const coreA = clamp(env, 0, 1);
+      if (glowA < 0.01) return true;
 
-    function spawnDartArc(st) {
-      const w = st.width;
-      const h = st.height;
-      const x0 = rand(w * 0.08, w * 0.9);
-      const y0 = rand(h * 0.36, h * 0.64);
-      const up = Math.random() < 0.5;
-      let heading = (up ? -Math.PI / 2 : Math.PI / 2) + rand(-0.82, 0.82);
-      const steps = 3 + ((Math.random() * 3) | 0);
-      const segLength = rand(3.4, 6.2);
-      const pts = [{ x: x0, y: y0 }];
-      let cx = x0;
-      let cy = y0;
-      for (let i = 0; i < steps; i += 1) {
-        heading += rand(-0.5, 0.5);
-        cx += Math.cos(heading) * segLength;
-        cy += Math.sin(heading) * segLength;
-        pts.push({ x: clamp(cx, 2, w - 2), y: clamp(cy, 4, h - 4) });
-      }
-      const branches = [];
-      if (pts.length > 2 && Math.random() < 0.6) {
-        const origin = pts[1 + ((Math.random() * (pts.length - 2)) | 0)];
-        branches.push(makeLightningBranch(w, h, origin, Math.random() < 0.5 ? -1 : 1, up ? -1 : 1, rand(4, 8.5), 2));
-      }
-      st.arcs.push({ kind: 'dart', pts, branches, life: 0, max: rand(0.08, 0.16), seed: rand(0, TAU) });
-    }
+      const x0 = strike.x0;
+      const x1 = strike.x1;
+      const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+      grad.addColorStop(0, rampAt(st, x0));
+      grad.addColorStop(0.35, rampAt(st, x0 + (x1 - x0) * 0.35));
+      grad.addColorStop(0.68, rampAt(st, x0 + (x1 - x0) * 0.68));
+      grad.addColorStop(1, rampAt(st, x1));
 
-    function drawGptLightning(st, ctx, dt) {
-      st.arcClock += dt;
-      const interval = st.dragging ? 0.1 : 0.15;
-      let guard = 0;
-      while (st.arcClock > interval && guard < 3 && st.arcs.length < 9) {
-        st.arcClock -= interval;
-        guard += 1;
-        const trunks = st.arcs.filter((arc) => arc.kind === 'trunk').length;
-        const darts = st.arcs.filter((arc) => arc.kind === 'dart').length;
-        const roll = Math.random();
-        if (trunks === 0 && roll < 0.58) spawnTrunkArc(st);
-        else if (darts < 2 && roll < 0.84) spawnDartArc(st);
-        else if (roll < 0.92) spawnBoltArc(st);
-        else spawnAuraArc(st);
-      }
-      if (st.arcs.length === 0) return;
       ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+
+      ctx.strokeStyle = grad;
+      ctx.globalAlpha = clamp(0.12 * glowA, 0, 1);
+      ctx.lineWidth = 9.5;
+      tracePartialPath(ctx, strike.pts, progress);
+      ctx.stroke();
+      ctx.globalAlpha = clamp(0.22 * glowA, 0, 1);
+      ctx.lineWidth = 4.2;
+      tracePartialPath(ctx, strike.pts, progress);
+      ctx.stroke();
+      if (coreA > 0.01) strokeBoltCore(ctx, strike.pts, progress, 1.25, 0.94 * coreA);
+
+      for (const branch of strike.branches) {
+        if (progress <= branch.at) continue;
+        const bp = t < strike.lead ? clamp((progress - branch.at) / 0.22, 0, 1) : 1;
+        if (bp <= 0) continue;
+        const depthScale = branch.depth === 1 ? 0.95 : branch.depth === 2 ? 0.6 : 0.4;
+        const depthGlow = branch.depth === 1 ? 1 : branch.depth === 2 ? 0.68 : 0.42;
+        const depthCore = branch.depth === 1 ? 0.82 : branch.depth === 2 ? 0.58 : 0.36;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = clamp(0.11 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 7.2 * depthScale;
+        tracePartialPath(ctx, branch.pts, bp);
+        ctx.stroke();
+        ctx.globalAlpha = clamp(0.2 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 3 * depthScale;
+        tracePartialPath(ctx, branch.pts, bp);
+        ctx.stroke();
+        if (coreA > 0.01) strokeBoltCore(ctx, branch.pts, bp, depthScale * 0.95, depthCore * coreA);
+      }
+
+      if (env > 0.04) {
+        for (const spot of strike.hotspots) {
+          const r = 7.5 + 2.5 * Math.sin(strike.seed + spot.x * 0.05);
+          const g = ctx.createRadialGradient(spot.x, spot.y, 0, spot.x, spot.y, r);
+          g.addColorStop(0, 'rgba(255,255,255,' + (0.55 * env) + ')');
+          g.addColorStop(0.35, 'rgba(190,220,255,' + (0.28 * env) + ')');
+          g.addColorStop(1, 'rgba(160,190,255,0)');
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(spot.x, spot.y, r, 0, TAU);
+          ctx.fill();
+        }
+      }
+
+      if (t < strike.lead && progress < 1) {
+        const head = pointAlong(strike.pts, progress);
+        const hr = 3.2 + 1.6 * Math.sin(progress * Math.PI);
+        const hg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, hr);
+        hg.addColorStop(0, 'rgba(255,255,255,0.95)');
+        hg.addColorStop(0.4, 'rgba(190,225,255,0.6)');
+        hg.addColorStop(1, 'rgba(150,190,255,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, hr, 0, TAU);
+        ctx.fill();
+      }
+
+      ctx.restore();
+      return true;
+    }
+
+    function spawnGptEmbers(st, strike, palette) {
+      for (const spot of strike.hotspots) {
+        const n = Math.random() < 0.75 ? 2 : 1;
+        for (let i = 0; i < n; i += 1) {
+          if (st.embers.length >= 24) return;
+          const angle = rand(0, TAU);
+          const speed = rand(12, 46) * (st.dragging ? 1.15 : 1);
+          st.embers.push({
+            x: spot.x + rand(-2, 2),
+            y: clamp(spot.y + rand(-2, 2), 2, st.height - 2),
+            vx: Math.cos(angle) * speed + rand(4, 16),
+            vy: Math.sin(angle) * speed * 0.55 - rand(0, 10),
+            life: 0,
+            max: rand(0.26, 0.52),
+            size: rand(0.45, 0.95),
+            color: pick(palette.spark),
+          });
+        }
+      }
+    }
+
+    function drawGptEmbers(st, ctx, dt) {
+      if (!st.embers || st.embers.length === 0) return;
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      for (let i = st.embers.length - 1; i >= 0; i -= 1) {
+        const e = st.embers[i];
+        e.life += dt;
+        if (e.life >= e.max) {
+          st.embers.splice(i, 1);
+          continue;
+        }
+        e.x += e.vx * dt;
+        e.y = clamp(e.y + e.vy * dt, 1, st.height - 1);
+        e.vx *= 0.985;
+        e.vy *= 0.985;
+        const fade = 1 - e.life / e.max;
+        ctx.globalAlpha = clamp(fade * fade * 0.55, 0, 1);
+        ctx.fillStyle = e.color;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.size * 2.1, 0, TAU);
+        ctx.fill();
+        ctx.globalAlpha = clamp(fade * 0.95, 0, 1);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.size, 0, TAU);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawGptChargeLane(st, ctx, t, w, h) {
+      const k = knobCenter(st);
+      const x0 = 3;
+      const x1 = Math.max(x0 + 10, Math.min(w - 2, k.x - 9));
+      const g = ctx.createLinearGradient(x0, 0, x1, 0);
+      g.addColorStop(0, rampAt(st, x0));
+      g.addColorStop(0.5, rampAt(st, (x0 + x1) / 2));
+      g.addColorStop(1, rampAt(st, x1));
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = g;
+      ctx.globalAlpha = st.dark ? 0.16 : 0.11;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(x0, h / 2);
+      ctx.lineTo(x1, h / 2);
+      ctx.stroke();
+
+      const p = ((t / 1.35) + 0.17) % 1;
+      const head = x0 + (x1 - x0) * p;
+      const tail = Math.max(x0, head - 26);
+      const pg = ctx.createLinearGradient(tail, 0, head + 1, 0);
+      pg.addColorStop(0, 'rgba(255,255,255,0)');
+      pg.addColorStop(0.7, rampAt(st, head));
+      pg.addColorStop(1, 'rgba(255,255,255,0.95)');
+      ctx.globalAlpha = (st.dark ? 0.55 : 0.42) * (0.55 + 0.45 * st.intensity);
+      ctx.strokeStyle = pg;
+      ctx.lineWidth = 1.35;
+      ctx.beginPath();
+      ctx.moveTo(tail, h / 2);
+      ctx.lineTo(head, h / 2);
+      ctx.stroke();
+      const hg = ctx.createRadialGradient(head, h / 2, 0, head, h / 2, 4.2);
+      hg.addColorStop(0, 'rgba(255,255,255,0.75)');
+      hg.addColorStop(0.45, 'rgba(180,215,255,0.32)');
+      hg.addColorStop(1, 'rgba(150,190,255,0)');
+      ctx.globalAlpha = Math.min(1, 0.55 + 0.35 * st.intensity);
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(head, h / 2, 4.2, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function buildFieldGradient(st, ctx, w) {
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, glowAt(st, 0));
+      grad.addColorStop(0.35, glowAt(st, w * 0.35));
+      grad.addColorStop(0.68, glowAt(st, w * 0.68));
+      grad.addColorStop(1, glowAt(st, w));
+      return grad;
+    }
+
+    function strokeRadialCore(ctx, pts, progress, baseWidth, alpha, color) {
+      const total = pts.length - 1;
+      if (total <= 0 || progress <= 0 || alpha <= 0.005) return;
+      const exact = progress >= 1 ? total : progress * total;
+      ctx.strokeStyle = color || '#ffffff';
+      ctx.lineCap = 'round';
+      for (let j = 0; j < total; j += 1) {
+        if (j > exact) break;
+        const localEnd = Math.min(1, exact - j);
+        if (localEnd <= 0) break;
+        const a = pts[j];
+        const b = pts[j + 1];
+        const mid = (j + 0.5) / total;
+        const taper = 0.26 + 0.74 * Math.pow(1 - mid, 0.85);
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.lineWidth = Math.max(0.16, baseWidth * taper);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(a.x + (b.x - a.x) * localEnd, a.y + (b.y - a.y) * localEnd);
+        ctx.stroke();
+      }
+    }
+
+    function addClusterBolt(st, cluster, angle, length, depth) {
+      const from = { x: cluster.x + rand(-1, 1), y: cluster.y + rand(-1, 1) };
+      const ex = clamp(from.x + Math.cos(angle) * length, 2, st.width - 2);
+      const ey = foldBoltY(from.y + Math.sin(angle) * length, st.height);
+      const pts = lightningPath(from, { x: ex, y: ey }, 0.17, depth, st.height);
+      cluster.bolts.push({ pts, depth });
+      if (depth === 3 && Math.random() < 0.5) {
+        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.3, 0.62))));
+        const forkAngle = angle + (Math.random() < 0.5 ? -1 : 1) * rand(0.45, 0.95);
+        const forkLength = length * rand(0.45, 0.65);
+        const fx = clamp(pts[idx].x + Math.cos(forkAngle) * forkLength, 2, st.width - 2);
+        const fy = foldBoltY(pts[idx].y + Math.sin(forkAngle) * forkLength, st.height);
+        cluster.bolts.push({ pts: lightningPath(pts[idx], { x: fx, y: fy }, 0.15, 2, st.height), depth: 2 });
+      }
+    }
+
+    function spawnGptCluster(st) {
+      const w = st.width;
+      const h = st.height;
+      const knob = knobCenter(st);
+      const minX = 18;
+      const maxX = Math.max(minX + 1, Math.min(w - 18, knob.x - 6));
+      const span = maxX - minX;
+      const slots = st.dragging ? 20 : 12;
+      st.clusterSlot = (Number.isFinite(st.clusterSlot) ? st.clusterSlot : 0) + 1;
+      const slot = (st.clusterSlot * 7) % slots;
+      const jitter = (span / slots) * rand(-0.18, 0.18);
+      const bestX = clamp(minX + span * ((slot + 0.5) / slots) + jitter, minX, maxX);
+      const big = Math.random() < 0.32;
+      const cluster = {
+        kind: 'cluster',
+        x: bestX,
+        y: clamp(h / 2 + rand(-4.5, 4.5), 6, h - 6),
+        color: pick(PLASMA_COLORS),
+        bolts: [],
+        life: 0,
+        max: 0,
+        seed: rand(0, TAU),
+        lead: rand(0.165, 0.255),
+        restrikeAt: rand(0.18, 0.36),
+        restrikeGain: rand(0.45, 0.85),
+        big,
+        star: big || Math.random() < 0.45,
+        embersSpawned: false,
+      };
+      cluster.max = cluster.lead + rand(1.02, 1.5) + (big ? 0.21 : 0);
+      cluster.coreColor = rgbString(mixRgb(cluster.color, [255, 255, 255], 0.34));
+      const count = (big ? 7 : 5) + (st.dragging ? 1 : 0);
+      for (let i = 0; i < count; i += 1) {
+        const angle = Math.random() < 0.66
+          ? (Math.random() < 0.5 ? -Math.PI / 2 : Math.PI / 2) + rand(-0.95, 0.95)
+          : rand(0, TAU);
+        const length = (big ? rand(30, 56) : rand(20, 38)) * (st.dragging ? 1.05 : 1);
+        addClusterBolt(st, cluster, angle, length, 3);
+      }
+      st.arcs.push(cluster);
+    }
+
+    function spawnClusterEmbers(st, cluster, palette) {
+      if (!Array.isArray(st.embers)) st.embers = [];
+      const n = cluster.big ? 4 : 2 + (Math.random() < 0.5 ? 1 : 0);
+      for (let i = 0; i < n; i += 1) {
+        if (st.embers.length >= 48) return;
+        const angle = rand(0, TAU);
+        const speed = rand(12, cluster.big ? 52 : 34) * (st.dragging ? 1.15 : 1);
+        st.embers.push({
+          x: cluster.x + rand(-2, 2),
+          y: clamp(cluster.y + rand(-2, 2), 2, st.height - 2),
+          vx: Math.cos(angle) * speed + rand(-6, 10),
+          vy: Math.sin(angle) * speed * 0.65 - rand(0, 8),
+          life: 0,
+          max: rand(0.18, 0.36),
+          size: rand(0.35, cluster.big ? 0.85 : 0.7),
+          color: pick(palette.spark),
+        });
+      }
+    }
+
+    function drawGptCluster(st, ctx, cluster, dt, grad) {
+      cluster.life += dt;
+      const t = cluster.life;
+      if (t >= cluster.max) return false;
+      const progress = clamp(t / cluster.lead, 0, 1);
+      const since = Math.max(0, t - cluster.lead);
+      let env;
+      if (t < cluster.lead) {
+        env = 0.42 + 0.58 * progress;
+      } else {
+        env = Math.exp(-since * 3.5);
+        if (since > cluster.restrikeAt) env += cluster.restrikeGain * Math.exp(-(since - cluster.restrikeAt) * 6.7);
+        env *= 0.85 + 0.15 * Math.sin(since * 50 + cluster.seed) * Math.sin(since * 15.7 + cluster.seed * 1.4);
+      }
+      const after = t < cluster.lead ? 0 : Math.exp(-since * 1.4) * 0.22;
+      const glowA = clamp(env + after, 0, 1.3);
+      const coreA = clamp(env, 0, 1);
+      if (glowA < 0.012) return true;
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const sizeMul = cluster.big ? 1.18 : 1;
+      const baseColor = cluster.color || [255, 214, 92];
+      const coreColor = cluster.coreColor || rgbString(mixRgb(baseColor, [255, 255, 255], 0.34));
+      for (const bolt of cluster.bolts) {
+        const depthScale = bolt.depth === 3 ? 1 : 0.68;
+        const depthGlow = bolt.depth === 3 ? 1 : 0.75;
+        const depthCore = bolt.depth === 3 ? 0.9 : 0.65;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = clamp(0.22 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 22 * depthScale * sizeMul;
+        tracePartialPath(ctx, bolt.pts, progress);
+        ctx.stroke();
+        ctx.globalAlpha = clamp(0.42 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 9.2 * depthScale * sizeMul;
+        tracePartialPath(ctx, bolt.pts, progress);
+        ctx.stroke();
+        if (coreA > 0.01) strokeRadialCore(ctx, bolt.pts, progress, depthScale * (cluster.big ? 3.2 : 2.7), depthCore * coreA, coreColor);
+      }
+      ctx.restore();
+      return true;
+    }
+
+    function drawGptArcField(st, ctx, dt) {
+      st.arcClock += dt;
+      const cap = st.dragging ? 20 : 16;
+      if (st.arcClock >= st.strikeGap && st.arcs.length < cap) {
+        st.arcClock = 0;
+        st.strikeGap = st.dragging ? rand(0.066, 0.102) : rand(0.102, 0.15);
+        spawnGptCluster(st);
+      }
+      let grad = null;
+      if (st.arcs.length > 0) grad = buildFieldGradient(st, ctx, st.width);
+      const palette = paletteOf(st);
       for (let i = st.arcs.length - 1; i >= 0; i -= 1) {
-        const arc = st.arcs[i];
-        arc.life += dt;
-        if (arc.life >= arc.max) {
+        const cluster = st.arcs[i];
+        if (cluster.kind !== 'cluster') {
           st.arcs.splice(i, 1);
           continue;
         }
-        const flicker = 0.72 + 0.28 * Math.sin(arc.life * 88 + arc.seed);
-        const fade = Math.sin(Math.min(1, arc.life / arc.max) * Math.PI) * flicker;
-        if (fade <= 0.005) continue;
-        const xs = arc.pts.map((p) => p.x);
-        const x0 = Math.min(...xs);
-        const x1 = Math.max(...xs);
-        const gradient = ctx.createLinearGradient(x0, 0, x1, 0);
-        gradient.addColorStop(0, rampAt(st, x0));
-        gradient.addColorStop(0.5, rampAt(st, (x0 + x1) / 2));
-        gradient.addColorStop(1, rampAt(st, x1));
-        ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
-        const traceWhole = (points) => {
-          ctx.beginPath();
-          points.forEach((point, index) => {
-            if (index === 0) ctx.moveTo(point.x, point.y);
-            else ctx.lineTo(point.x, point.y);
-          });
-          ctx.stroke();
+        if (!cluster.embersSpawned && cluster.life >= cluster.lead * 0.8) {
+          cluster.embersSpawned = true;
+          spawnClusterEmbers(st, cluster, palette);
+        }
+        if (!drawGptCluster(st, ctx, cluster, dt, grad)) st.arcs.splice(i, 1);
+      }
+      drawGptEmbers(st, ctx, dt);
+    }
+
+    function spawnGptBurst(st) {
+      const w = st.width;
+      const h = st.height;
+      const knob = knobCenter(st);
+      const maxX = Math.max(18, Math.min(w - 16, knob.x - 8));
+      const x = rand(14, Math.max(16, maxX));
+      const y = clamp(h / 2 + rand(-6.2, 6.2), 4.5, h - 4.5);
+      const burst = {
+        kind: 'burst',
+        x, y,
+        rays: [],
+        life: 0,
+        seed: rand(0, TAU),
+        color: pick(PLASMA_COLORS),
+        ring: Math.random() < 0.22,
+        embersSpawned: false,
+        max: rand(1.36, 2.4),
+      };
+      burst.coreColor = rgbString(mixRgb(burst.color, [255, 255, 255], 0.34));
+      const rayCount = 5 + ((Math.random() * 3) | 0);
+      const baseAngle = rand(0, TAU);
+      for (let i = 0; i < rayCount; i += 1) {
+        const angle = baseAngle + (i / rayCount) * TAU + rand(-0.4, 0.4);
+        const len = rand(7.2, 16.4) * (st.dragging ? 1.08 : 1);
+        const to = {
+          x: clamp(x + Math.cos(angle) * len, 2, w - 2),
+          y: foldBoltY(y + Math.sin(angle) * len, h),
         };
-        if (arc.kind === 'trunk') {
-          ctx.strokeStyle = gradient;
-          ctx.globalAlpha = 0.24 * fade;
-          ctx.lineWidth = 5.4;
-          traceWhole(arc.pts);
-          ctx.globalAlpha = 0.46 * fade;
-          ctx.lineWidth = 2.9;
-          traceWhole(arc.pts);
-          ctx.strokeStyle = '#ffffff';
-          ctx.globalAlpha = 0.96 * fade;
-          ctx.lineWidth = 1.55;
-          traceWhole(arc.pts);
-        } else {
-          const base = arc.kind === 'bolt' ? 1.15 : arc.kind === 'dart' ? 0.82 : 0.85;
-          const tip = arc.kind === 'bolt' ? 0.5 : arc.kind === 'dart' ? 0.1 : 0.18;
-          const total = arc.pts.length - 1;
-          for (let j = 0; j < total; j += 1) {
-            const mid = (j + 0.5) / total;
-            const width = base + (tip - base) * mid;
-            ctx.strokeStyle = gradient;
-            ctx.globalAlpha = 0.26 * fade;
-            ctx.lineWidth = width * 2.7 + 1.2;
-            ctx.beginPath();
-            ctx.moveTo(arc.pts[j].x, arc.pts[j].y);
-            ctx.lineTo(arc.pts[j + 1].x, arc.pts[j + 1].y);
-            ctx.stroke();
-            ctx.strokeStyle = '#ffffff';
-            ctx.globalAlpha = 0.88 * fade;
-            ctx.lineWidth = Math.max(0.2, width);
-            ctx.beginPath();
-            ctx.moveTo(arc.pts[j].x, arc.pts[j].y);
-            ctx.lineTo(arc.pts[j + 1].x, arc.pts[j + 1].y);
-            ctx.stroke();
-          }
-        }
-        for (const branch of arc.branches) {
-          const base = branch.depth === 1 ? 1.05 : branch.depth === 2 ? 0.7 : 0.45;
-          const tip = branch.depth === 1 ? 0.22 : branch.depth === 2 ? 0.16 : 0.1;
-          const glow = branch.depth === 1 ? 0.28 : branch.depth === 2 ? 0.22 : 0.16;
-          const core = branch.depth === 1 ? 0.86 : branch.depth === 2 ? 0.74 : 0.58;
-          const total = branch.pts.length - 1;
-          for (let j = 0; j < total; j += 1) {
-            const mid = (j + 0.5) / total;
-            const width = base + (tip - base) * mid;
-            ctx.strokeStyle = gradient;
-            ctx.globalAlpha = glow * fade;
-            ctx.lineWidth = width * 2.6 + 1.1;
-            ctx.beginPath();
-            ctx.moveTo(branch.pts[j].x, branch.pts[j].y);
-            ctx.lineTo(branch.pts[j + 1].x, branch.pts[j + 1].y);
-            ctx.stroke();
-            ctx.strokeStyle = '#ffffff';
-            ctx.globalAlpha = core * fade;
-            ctx.lineWidth = Math.max(0.16, width);
-            ctx.beginPath();
-            ctx.moveTo(branch.pts[j].x, branch.pts[j].y);
-            ctx.lineTo(branch.pts[j + 1].x, branch.pts[j + 1].y);
-            ctx.stroke();
-          }
-        }
+        burst.rays.push({ pts: lightningPath({ x, y }, to, 0.2, 2, h), depth: 2 });
+      }
+      const extras = 2;
+      for (let i = 0; i < extras; i += 1) {
+        const angle = rand(0, TAU);
+        const len = rand(4.4, 10.4);
+        const to = { x: clamp(x + Math.cos(angle) * len, 2, w - 2), y: foldBoltY(y + Math.sin(angle) * len, h) };
+        burst.rays.push({ pts: lightningPath({ x, y }, to, 0.2, 1, h), depth: 1 });
+      }
+      st.arcs.push(burst);
+    }
+
+    function spawnBurstEmbers(st, burst, palette) {
+      if (!Array.isArray(st.embers)) st.embers = [];
+      const n = 1 + (Math.random() < 0.5 ? 1 : 0);
+      for (let i = 0; i < n; i += 1) {
+        if (st.embers.length >= 32) return;
+        const angle = rand(0, TAU);
+        const speed = rand(10, 30);
+        st.embers.push({
+          x: burst.x + rand(-1.5, 1.5),
+          y: clamp(burst.y + rand(-1.5, 1.5), 2, st.height - 2),
+          vx: Math.cos(angle) * speed + rand(-4, 8),
+          vy: Math.sin(angle) * speed * 0.65 - rand(0, 8),
+          life: 0,
+          max: rand(0.16, 0.28),
+          size: rand(0.5, 1.0),
+          color: pick(palette.spark),
+        });
+      }
+    }
+
+    function drawGptBurst(st, ctx, burst, dt, grad) {
+      burst.life += dt;
+      const t = burst.life;
+      if (t >= burst.max) return false;
+      const rise = clamp(t / 0.05, 0, 1);
+      const k = clamp(t / burst.max, 0, 1);
+      let env = rise * Math.pow(1 - k, 1.45);
+      env *= 0.78 + 0.22 * Math.sin(t * 45 + burst.seed) * Math.sin(t * 16 + burst.seed * 1.3);
+      env = clamp(env, 0, 1.2);
+      if (env < 0.012) return true;
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const progress = clamp(t / 0.06, 0, 1);
+      for (const ray of burst.rays) {
+        const scale = ray.depth === 1 ? 0.55 : 1;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = clamp(0.16 * env * scale, 0, 1);
+        ctx.lineWidth = 8.8 * scale;
+        tracePartialPath(ctx, ray.pts, progress);
+        ctx.stroke();
+        ctx.globalAlpha = clamp(0.32 * env * scale, 0, 1);
+        ctx.lineWidth = 3.6 * scale;
+        tracePartialPath(ctx, ray.pts, progress);
+        ctx.stroke();
+        strokeRadialCore(ctx, ray.pts, progress, 1.9 * scale, Math.min(1, 1.05 * env), burst.coreColor);
+      }
+      const flareR = 11.2 * (0.65 + 0.35 * env);
+      const burstColor = burst.color || PLASMA_COLORS[0];
+      const hot = mixRgb(burstColor, [255, 255, 255], 0.9);
+      const light = mixRgb(burstColor, [255, 255, 255], 0.55);
+      const mid = mixRgb(burstColor, [255, 255, 255], 0.2);
+      const flare = ctx.createRadialGradient(burst.x, burst.y, 0, burst.x, burst.y, flareR);
+      flare.addColorStop(0, rgbString(hot, clamp(1.0 * Math.min(1, 1.15 * env), 0, 1)));
+      flare.addColorStop(0.18, rgbString(light, clamp(0.95 * env, 0, 1)));
+      flare.addColorStop(0.42, rgbString(mid, clamp(0.72 * env, 0, 1)));
+      flare.addColorStop(0.75, rgbString(burstColor, clamp(0.34 * env, 0, 1)));
+      flare.addColorStop(1, rgbString(burstColor, 0));
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = flare;
+      ctx.beginPath();
+      ctx.arc(burst.x, burst.y, flareR, 0, TAU);
+      ctx.fill();
+      const star = burst.seed > 4.4 ? 0.8 : 0;
+      if (star > 0 && env > 0.06) {
+        const rayLen = 10.4 * (0.7 + 0.35 * env);
+        ctx.globalAlpha = clamp(0.96 * env, 0, 1);
+        ctx.strokeStyle = burst.coreColor || '#ffffff';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(burst.x - rayLen, burst.y);
+        ctx.lineTo(burst.x + rayLen, burst.y);
+        ctx.moveTo(burst.x, burst.y - rayLen * 0.72);
+        ctx.lineTo(burst.x, burst.y + rayLen * 0.72);
+        ctx.stroke();
+      }
+      if (burst.ring) {
+        const ringR = 2.5 + k * 14;
+        ctx.globalAlpha = clamp((1 - k) * 0.42 * rise, 0, 1);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.ellipse(burst.x, burst.y, ringR * 1.15, ringR * 0.72, 0, 0, TAU);
+        ctx.stroke();
       }
       ctx.restore();
+      return true;
+    }
+
+    function drawGptPlasmaField(st, ctx, dt) {
+      st.arcClock += dt;
+      const cap = st.dragging ? 22 : 18;
+      if (st.arcClock >= st.strikeGap && st.arcs.length < cap) {
+        st.arcClock = 0;
+        st.strikeGap = st.dragging ? rand(0.0667, 0.1133) : rand(0.10, 0.1667);
+        spawnGptBurst(st);
+      }
+      let grad = null;
+      if (st.arcs.length > 0) grad = buildFieldGradient(st, ctx, st.width);
+      const palette = paletteOf(st);
+      for (let i = st.arcs.length - 1; i >= 0; i -= 1) {
+        const burst = st.arcs[i];
+        if (burst.kind !== 'burst') {
+          st.arcs.splice(i, 1);
+          continue;
+        }
+        if (!burst.embersSpawned && burst.life >= 0.018) {
+          burst.embersSpawned = true;
+          spawnBurstEmbers(st, burst, palette);
+        }
+        if (!drawGptBurst(st, ctx, burst, dt, grad)) st.arcs.splice(i, 1);
+      }
+      drawGptEmbers(st, ctx, dt);
+    }
+
+    function drawGptLightning(st, ctx, dt) {
+      if (st.lightning === 'plasma') drawGptPlasmaField(st, ctx, dt);
+      else drawGptArcField(st, ctx, dt);
     }
 
     function stepGpt(st, ctx, dt, palette) {
@@ -969,11 +1446,18 @@ window.__ModuleLoader__.load({
         ramp: true,
       });
 
-      if (!apex) return;
+      if (!apex) {
+        if (st.arcs.length > 0) st.arcs = [];
+        if (st.embers && st.embers.length > 0) st.embers = [];
+        st.arcClock = 0;
+        st.strikeGap = 0.18;
+        return;
+      }
+      if (st.lightning !== 'plasma') drawGptChargeLane(st, ctx, st.time, w, h);
       st.meteorClock += dt;
-      const spawnEvery = st.dragging ? 0.24 : 0.42;
+      const spawnEvery = st.dragging ? 0.55 : 0.95;
       let guard = 0;
-      while (st.meteorClock > spawnEvery && guard < 2 && st.meteors.length < 4) {
+      while (st.meteorClock > spawnEvery && guard < 2 && st.meteors.length < 2) {
         st.meteorClock -= spawnEvery;
         guard += 1;
         st.meteors.push({
@@ -997,7 +1481,7 @@ window.__ModuleLoader__.load({
         gradient.addColorStop(0, 'rgba(255,255,255,0.62)');
         gradient.addColorStop(0.3, meteor.color);
         gradient.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalAlpha = 0.58;
+        ctx.globalAlpha = 0.4;
         ctx.strokeStyle = gradient;
         ctx.lineWidth = meteor.size;
         ctx.beginPath();
@@ -1249,7 +1733,15 @@ window.__ModuleLoader__.load({
         if (styleNow !== st.style) st.style = styleNow;
         st.dark = darkNow;
         st.sizeKey = '';
+        labelLightningToggle(st);
       }
+      const lightningNow = normaliseLightning(st.readLightning());
+      if (lightningNow !== st.lightning) {
+        st.lightning = lightningNow;
+        st.sizeKey = '';
+        labelLightningToggle(st);
+      }
+      if (st.tick % 30 === 0) labelLightningToggle(st);
       resize(st);
 
       const root = st.root;
@@ -1329,6 +1821,12 @@ window.__ModuleLoader__.load({
         st.dark = darkNow;
         st.sizeKey = '';
       }
+      let lightningNow = 'arc';
+      try { lightningNow = normaliseLightning(st.readLightning()); } catch { lightningNow = 'arc'; }
+      if (lightningNow !== st.lightning) {
+        st.lightning = lightningNow;
+        st.sizeKey = '';
+      }
       resize(st);
       const root = st.root;
       st.apex = root.hasAttribute('data-apex');
@@ -1387,6 +1885,7 @@ window.__ModuleLoader__.load({
         ? opts.readStyle
         : () => normaliseStyle(doc && doc.body ? doc.body.getAttribute(STYLE_ATTR) : 'gpt');
       const getFraction = typeof opts.getFraction === 'function' ? opts.getFraction : () => 0;
+      const readLightning = typeof opts.readLightning === 'function' ? opts.readLightning : () => 'arc';
       let ctx = null;
       try {
         ctx = typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
@@ -1395,15 +1894,18 @@ window.__ModuleLoader__.load({
       }
       let initial = 'gpt';
       try { initial = normaliseStyle(readStyle()); } catch { initial = 'gpt'; }
+      let initialLightning = 'arc';
+      try { initialLightning = normaliseLightning(readLightning()); } catch { initialLightning = 'arc'; }
       const st = {
         doc, host, root, track, canvas,
         resolveNodes: typeof opts.resolveNodes === 'function' ? opts.resolveNodes : null,
-        readStyle, getFraction, ctx,
+        readStyle, readLightning, getFraction, ctx,
         style: initial,
+        lightning: initialLightning,
         dark: isDarkTheme(doc),
         raf: 0, last: 0, time: 0,
         width: 0, height: HEIGHT, dpr: 1, sizeKey: '',
-        particles: [], meteors: [], sparks: [], rings: [], ramp: [], clouds: [], arcs: [], arcClock: 0,
+        particles: [], meteors: [], sparks: [], rings: [], ramp: [], glowRamp: [], clouds: [], arcs: [], embers: [], arcClock: 0, strikeGap: 0.18,
         meteorClock: 0, sparkClock: 0, ringClock: 0,
         tick: 0, intensity: 0.2, apex: false, dragging: false,
         fill: null, knob: null, warned: false, disposed: false,
@@ -1432,8 +1934,15 @@ window.__ModuleLoader__.load({
       return st;
     }
 
-    function mount(readStyle, cycleStyle, effortBridge) {
+    function mount(readStyle, cycleStyle, readLightning, cycleLightning, effortBridge) {
+      // Backward compatibility for older 3-argument callers/tests: (readStyle, cycleStyle, effortBridge).
+      if (readLightning && typeof readLightning === 'object' && cycleLightning === undefined && effortBridge === undefined) {
+        effortBridge = readLightning;
+        readLightning = undefined;
+      }
       if (!document.head || !document.body) return { setStyle() {}, dispose() {} };
+      const readLightningMode = typeof readLightning === 'function' ? readLightning : () => 'arc';
+      const cycleLightningMode = typeof cycleLightning === 'function' ? cycleLightning : () => readLightningMode();
       let styleElement = document.getElementById(STYLE_ID);
       if (!styleElement) {
         styleElement = document.createElement('style');
@@ -1579,6 +2088,8 @@ window.__ModuleLoader__.load({
         for (const st of controllers.values()) {
           st.sizeKey = '';
           labelToggle(st, next);
+          st.style = next;
+          labelLightningToggle(st);
           if (st.popover.getAttribute('data-open') === 'true') {
             stopAnimating(st);
             startAnimating(st);
@@ -1603,7 +2114,7 @@ window.__ModuleLoader__.load({
           if (typeof popover.closest === 'function' && popover.closest('[data-dg-effort-dialog]')) continue;
           let st = controllers.get(popover);
           if (!st) {
-            st = createController(popover, readStyle, nextStyle);
+            st = createController(popover, readStyle, nextStyle, readLightningMode, cycleLightningMode);
             if (!st) continue;
             controllers.set(popover, st);
           }
@@ -1682,7 +2193,11 @@ window.__ModuleLoader__.load({
           if (disposed) return;
           const styleNow = normaliseStyle(readStyle());
           if (document.body.getAttribute(STYLE_ATTR) !== styleNow) document.body.setAttribute(STYLE_ATTR, styleNow);
-          for (const st of controllers.values()) labelToggle(st, styleNow);
+          for (const st of controllers.values()) {
+            st.style = styleNow;
+            labelToggle(st, styleNow);
+            labelLightningToggle(st);
+          }
         },
         dispose() {
           if (disposed) return;
@@ -1695,7 +2210,7 @@ window.__ModuleLoader__.load({
           if (schemeQuery && schemeQuery.removeEventListener) schemeQuery.removeEventListener('change', onMotionChange);
           for (const st of controllers.values()) destroy(st);
           controllers.clear();
-          for (const node of document.querySelectorAll('.dsh-claude-effort-popover .dg-bolt, .dsh-claude-effort-popover .dg-style-toggle, .dsh-claude-effort-popover .dg-model, .dsh-claude-effort-popover .dg-canvas')) {
+          for (const node of document.querySelectorAll('.dsh-claude-effort-popover .dg-bolt, .dsh-claude-effort-popover .dg-style-toggle, .dsh-claude-effort-popover .dg-lightning-toggle, .dsh-claude-effort-popover .dg-model, .dsh-claude-effort-popover .dg-canvas')) {
             if (typeof node.closest === 'function' && node.closest('[data-dg-effort-dialog]')) continue;
             node.remove();
           }
@@ -3061,6 +3576,22 @@ window.__ModuleLoader__.load({
           }
           setGateTick((value) => value + 1);
         };
+        const readVisualLightning = () => {
+          try {
+            if (styleControls && typeof styleControls.readLightning === 'function') return normaliseLightning(styleControls.readLightning());
+          } catch { /* fall back to the default mode */ }
+          return 'arc';
+        };
+        const visualLightningName = LIGHTNING_NAMES[readVisualLightning()] || LIGHTNING_NAMES.arc;
+        const visualIsGpt = readVisualStyle() === 'gpt';
+        const cycleVisualLightning = () => {
+          try {
+            if (styleControls && typeof styleControls.cycleLightning === 'function') styleControls.cycleLightning();
+          } catch { /* a failed cycle leaves the current mode untouched */ }
+          const visual = visualRef.current;
+          if (visual) visual.sizeKey = '';
+          setGateTick((value) => value + 1);
+        };
 
         const assignTrigger = R.useCallback((node) => {
           triggerRef.current = node;
@@ -3278,6 +3809,7 @@ window.__ModuleLoader__.load({
               canvas: visualCanvasRef.current,
             }),
             readStyle: readVisualStyle,
+            readLightning: readVisualLightning,
             getFraction: () => visualFractionRef.current,
           });
           if (!visual) return undefined;
@@ -3493,6 +4025,11 @@ window.__ModuleLoader__.load({
           if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
           cycleVisualStyle();
         };
+        const onLightningToggleClick = (event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+          cycleVisualLightning();
+        };
         // The Confirm button's onClick is the only place that hands a choice to the shared controller.
         const onConfirmClick = (event) => {
           if (event && typeof event.preventDefault === 'function') event.preventDefault();
@@ -3652,6 +4189,14 @@ window.__ModuleLoader__.load({
                       title: 'Effort slider style: ' + visualStyleName + ' - click to switch',
                       onClick: onStyleToggleClick,
                     }, styleToggleIcon),
+                    visualIsGpt ? h('button', {
+                      type: 'button',
+                      className: 'dg-lightning-toggle',
+                      'data-dg-effort-lightning-toggle': '',
+                      'aria-label': 'Switch GPT lightning mode, current ' + visualLightningName,
+                      title: 'GPT lightning mode: ' + visualLightningName + ' - click to switch',
+                      onClick: onLightningToggleClick,
+                    }, visualLightningName) : null,
                     h('div', { className: 'dg-effort-visual-value', 'data-dg-effort-preview-label': '', 'aria-live': 'polite' }, previewLabel),
                     h('div', { className: 'dg-model', hidden: !view.modelName, 'aria-hidden': 'true' },
                       h('span', { className: 'dg-model-name' }, view.modelName || ''),
@@ -3823,6 +4368,7 @@ window.__ModuleLoader__.load({
         const directoryHub = createDirectoryHub();
         const effortWrite = createEffortWriteService(directoryHub);
         const ref = config && typeof config === 'object' ? config.style : undefined;
+        const lightningRef = config && typeof config === 'object' ? config.lightning : undefined;
         const readConfigured = () => {
           try {
             if (ref && typeof ref.get === 'function') return normaliseStyle(ref.get());
@@ -3853,10 +4399,39 @@ window.__ModuleLoader__.load({
           document.body.setAttribute(STYLE_ATTR, next);
           return next;
         };
+        const readConfiguredLightning = () => {
+          try {
+            if (lightningRef && typeof lightningRef.get === 'function') return normaliseLightning(lightningRef.get());
+            if (typeof lightningRef === 'string') return normaliseLightning(lightningRef);
+          } catch {
+            // A missing synced reference falls back to the default mode.
+          }
+          return 'arc';
+        };
+        let configuredLightning = readConfiguredLightning();
+        let lightningOverride = null;
+        try {
+          const stored = window.localStorage.getItem(LIGHTNING_STORAGE_KEY);
+          const lastConfig = window.localStorage.getItem(LIGHTNING_CONFIG_KEY);
+          lightningOverride = LIGHTNING_VALID.includes(stored) ? stored : null;
+          if (lightningOverride !== null && lastConfig !== null && lastConfig !== configuredLightning) lightningOverride = null;
+          if (lightningOverride === null) window.localStorage.removeItem(LIGHTNING_STORAGE_KEY);
+          window.localStorage.setItem(LIGHTNING_CONFIG_KEY, configuredLightning);
+        } catch {
+          lightningOverride = null;
+        }
+        const readLightning = () => normaliseLightning(lightningOverride !== null ? lightningOverride : configuredLightning);
+        const cycleLightning = () => {
+          const current = readLightning();
+          const next = LIGHTNING_VALID[(LIGHTNING_VALID.indexOf(current) + 1) % LIGHTNING_VALID.length];
+          lightningOverride = next;
+          try { window.localStorage.setItem(LIGHTNING_STORAGE_KEY, next); } catch { /* storage is optional */ }
+          return next;
+        };
         const boot = () => {
           let cleanup = () => {};
           const start = () => {
-            const api = mount(readStyle, cycleStyle, effortBridge);
+            const api = mount(readStyle, cycleStyle, readLightning, cycleLightning, effortBridge);
             let unsubscribe = () => {};
             try {
               if (ref && typeof ref.subscribe === 'function') {
@@ -3866,6 +4441,17 @@ window.__ModuleLoader__.load({
                   try {
                     window.localStorage.removeItem(STYLE_STORAGE_KEY);
                     window.localStorage.setItem(CONFIG_STORAGE_KEY, configured);
+                  } catch { /* storage is optional */ }
+                  api.setStyle();
+                });
+              }
+              if (lightningRef && typeof lightningRef.subscribe === 'function') {
+                lightningRef.subscribe(() => {
+                  configuredLightning = readConfiguredLightning();
+                  lightningOverride = null;
+                  try {
+                    window.localStorage.removeItem(LIGHTNING_STORAGE_KEY);
+                    window.localStorage.setItem(LIGHTNING_CONFIG_KEY, configuredLightning);
                   } catch { /* storage is optional */ }
                   api.setStyle();
                 });
@@ -3912,7 +4498,7 @@ window.__ModuleLoader__.load({
         }
         const reactApi = loadEffortReact();
         if (reactApi && ctx && typeof ctx.inject === 'function') {
-          const components = createEffortEntryComponent(reactApi, directoryHub, effortWrite, { readStyle, cycleStyle });
+          const components = createEffortEntryComponent(reactApi, directoryHub, effortWrite, { readStyle, cycleStyle, readLightning, cycleLightning });
           try {
             ctx.inject(['slots'], (scope) => {
               const slots = scope && scope.slots;

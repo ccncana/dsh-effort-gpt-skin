@@ -8,6 +8,10 @@ window.__ModuleLoader__.load({
     const STYLE_ATTR = 'data-dg-effort-style';
     const VALID = ['gpt', 'aurora', 'nebula'];
     const STYLE_NAMES = { gpt: 'GPT', aurora: 'Aurora', nebula: 'Nebula' };
+    const LIGHTNING_VALID = ['arc', 'plasma'];
+    const LIGHTNING_NAMES = { arc: 'Arc', plasma: 'Plasma' };
+    const LIGHTNING_STORAGE_KEY = 'dsh-effort-gpt-skin:lightning';
+    const LIGHTNING_CONFIG_KEY = 'dsh-effort-gpt-skin:lightning-config';
     const EFFORT_LABEL_SELECTOR = '.dsh-claude-effort-btn-label, .dsh-claude-effort-value, .dsh-claude-effort-value-preview';
     const STYLE_STORAGE_KEY = 'dsh-effort-gpt-skin:style';
     const CONFIG_STORAGE_KEY = 'dsh-effort-gpt-skin:config';
@@ -22,6 +26,23 @@ window.__ModuleLoader__.load({
       dark: [[124, 200, 255], [143, 170, 255], [168, 148, 255], [198, 148, 255], [228, 170, 255]],
       light: [[164, 218, 255], [158, 192, 255], [178, 168, 255], [204, 156, 255], [232, 170, 255]],
     };
+
+    // Glow ramp stays more saturated than the dust ramp so light mode keeps contrast on the blue track.
+    const GPT_GLOW_RAMP = {
+      dark: [[60, 235, 255], [70, 180, 255], [128, 140, 255], [196, 120, 255], [255, 120, 225]],
+      light: [[0, 156, 255], [40, 120, 255], [124, 86, 255], [188, 66, 255], [255, 58, 198]],
+    };
+
+    const PLASMA_COLORS = [
+      [192, 124, 255],
+      [76, 224, 255],
+      [92, 150, 255],
+      [255, 112, 226],
+      [255, 118, 170],
+      [255, 208, 104],
+      [98, 246, 196],
+      [255, 152, 84],
+    ];
 
     const NEBULA_CLOUD_COLORS = [[168, 85, 247], [232, 121, 249], [99, 102, 241], [217, 70, 239], [124, 58, 237], [56, 189, 248], [236, 72, 153], [139, 92, 246], [192, 38, 211]];
 
@@ -54,6 +75,10 @@ window.__ModuleLoader__.load({
 
     function normaliseStyle(value) {
       return VALID.includes(value) ? value : 'gpt';
+    }
+
+    function normaliseLightning(value) {
+      return LIGHTNING_VALID.includes(value) ? value : 'arc';
     }
 
     // Higher priority wins a shared display label; other ids keep their source name.
@@ -257,10 +282,34 @@ window.__ModuleLoader__.load({
       return st.ramp[Math.min(st.ramp.length - 1, Math.floor(t * st.ramp.length))];
     }
 
+    function glowAt(st, x) {
+      const ramp = st.glowRamp && st.glowRamp.length > 0 ? st.glowRamp : st.ramp;
+      if (!ramp || ramp.length === 0) return '#ffffff';
+      const t = clamp(x / Math.max(1, st.width), 0, 1);
+      return ramp[Math.min(ramp.length - 1, Math.floor(t * ramp.length))];
+    }
+
     function svgNode(tag, attributes) {
       const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
       for (const key of Object.keys(attributes)) node.setAttribute(key, attributes[key]);
       return node;
+    }
+
+    function buildLightningToggle() {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'dg-lightning-toggle';
+      button.setAttribute('data-dg-effort-lightning-toggle', '');
+      return button;
+    }
+
+    function labelLightningToggle(st) {
+      if (!st.modeToggle) return;
+      const name = LIGHTNING_NAMES[normaliseLightning(st.lightning)] || LIGHTNING_NAMES.arc;
+      st.modeToggle.textContent = name;
+      st.modeToggle.title = 'GPT lightning mode: ' + name + ' - click to switch';
+      st.modeToggle.setAttribute('aria-label', 'Switch GPT lightning mode, current ' + name);
+      st.modeToggle.style.display = st.style === 'gpt' ? '' : 'none';
     }
 
     function buildStyleToggle() {
@@ -343,22 +392,27 @@ window.__ModuleLoader__.load({
       return !!body && body.hasAttribute('data-ds-dark-theme');
     }
 
-    function createController(popover, readStyle, cycleStyle) {
+    function createController(popover, readStyle, cycleStyle, readLightning, cycleLightning) {
       const root = popover.querySelector('.dsh-claude-effort');
       const track = popover.querySelector('.dsh-claude-effort-track');
       if (!root || !track) return null;
-      for (const stale of root.querySelectorAll('.dg-bolt, .dg-style-toggle, .dg-model')) stale.remove();
+      for (const stale of root.querySelectorAll('.dg-bolt, .dg-style-toggle, .dg-model, .dg-lightning-toggle')) stale.remove();
       for (const stale of track.querySelectorAll('.dg-canvas')) stale.remove();
       const toggle = buildStyleToggle();
+      const modeToggle = buildLightningToggle();
       const model = buildModel();
       const canvas = document.createElement('canvas');
       canvas.className = 'dg-canvas';
       canvas.setAttribute('aria-hidden', 'true');
       root.appendChild(toggle);
+      root.appendChild(modeToggle);
       root.appendChild(model);
       track.appendChild(canvas);
       const st = {
-        popover, root, track, canvas, toggle, readStyle,
+        popover, root, track, canvas, toggle, modeToggle, readStyle,
+        readLightning: typeof readLightning === 'function' ? readLightning : () => 'arc',
+        cycleLightning: typeof cycleLightning === 'function' ? cycleLightning : () => 'arc',
+        lightning: normaliseLightning(typeof readLightning === 'function' ? readLightning() : 'arc'),
         observed: false,
         ctx: canvas.getContext('2d'),
         model,
@@ -367,18 +421,27 @@ window.__ModuleLoader__.load({
         dark: isDarkTheme(),
         raf: 0, last: 0, time: 0,
         width: 0, height: HEIGHT, dpr: 1, sizeKey: '',
-        particles: [], meteors: [], sparks: [], rings: [], ramp: [], clouds: [], arcs: [], arcClock: 0,
+        particles: [], meteors: [], sparks: [], rings: [], ramp: [], glowRamp: [], clouds: [], arcs: [], embers: [], arcClock: 0, strikeGap: 0.18,
         meteorClock: 0, sparkClock: 0, ringClock: 0,
         tick: 0, intensity: 0.2, apex: false, dragging: false,
         fill: null, knob: null, modelNameText: '',
         warned: false, disposed: false,
       };
       labelToggle(st, st.style);
+      labelLightningToggle(st);
       toggle.addEventListener('pointerdown', (event) => event.stopPropagation());
       toggle.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
         cycleStyle();
+      });
+      modeToggle.addEventListener('pointerdown', (event) => event.stopPropagation());
+      modeToggle.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        st.lightning = normaliseLightning(st.cycleLightning());
+        st.sizeKey = '';
+        labelLightningToggle(st);
       });
       return st;
     }
@@ -411,9 +474,14 @@ window.__ModuleLoader__.load({
       st.sparks = [];
       st.rings = [];
       st.arcs = [];
+      st.embers = [];
       st.arcClock = 0;
+      st.strikeGap = 0.18;
+      st.clusterSlot = 0;
       st.clouds = [];
       st.ramp = st.style === 'gpt' ? buildRamp(GPT_RAMP[st.dark ? 'dark' : 'light'], 48) : [];
+      st.glowRamp = st.style === 'gpt' ? buildRamp(GPT_GLOW_RAMP[st.dark ? 'dark' : 'light'], 48) : [];
+      st.lightning = normaliseLightning(st.lightning);
       if (st.style === 'nebula') {
         for (let i = 0; i < 44; i += 1) {
           st.particles.push({
@@ -450,7 +518,7 @@ window.__ModuleLoader__.load({
         }
       } else {
         const aurora = st.style === 'aurora';
-        const count = aurora ? 0 : 52;
+        const count = aurora ? 0 : 26;
         for (let i = 0; i < count; i += 1) {
           const baseY = rand(5, h - 5);
           st.particles.push({
@@ -676,275 +744,684 @@ window.__ModuleLoader__.load({
       ctx.globalAlpha = 1;
     }
 
-    function makeLightningBranch(w, h, origin, dirX, dirY, length, depth) {
-      const count = Math.max(2, Math.round(length / rand(5.5, 8)));
-      const pts = [{ x: origin.x, y: origin.y }];
-      let x = origin.x;
-      let y = origin.y;
-      for (let i = 1; i <= count; i += 1) {
-        x += (length / count) * dirX * rand(0.6, 1.15) + rand(-1.3, 1.3);
-        y += (length / count) * dirY * rand(0.6, 1.25) + rand(-2.2, 2.2);
-        pts.push({ x: clamp(x, 1.5, w - 1.5), y: clamp(y, 4, h - 4) });
-      }
-      return { pts, depth };
+    function foldBoltY(y, h) {
+      const lo = 1.4;
+      const hi = h - 1.4;
+      let v = y;
+      if (v < lo) v = lo + (lo - v) * 0.55;
+      else if (v > hi) v = hi - (v - hi) * 0.55;
+      return clamp(v, lo, hi);
     }
 
-    function addLightningForks(st, branches, pts, w, h, originY, primaryMin, primaryMax) {
-      const center = h / 2;
-      const count = primaryMin + ((Math.random() * (primaryMax - primaryMin + 1)) | 0);
-      for (let f = 0; f < count; f += 1) {
-        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((0.08 + Math.random() * 0.84) * (pts.length - 1))));
-        const origin = pts[idx];
-        const vertical = origin.y < originY ? -1 : 1;
-        const dirY = Math.random() < 0.72 ? vertical : -vertical;
-        const dirX = Math.random() < 0.5 ? -1 : 1;
-        const length = rand(9, 23);
-        const branch = makeLightningBranch(w, h, origin, dirX, dirY, length, 1);
-        branches.push(branch);
-        const forkAt = branch.pts[1 + ((Math.random() * Math.max(1, branch.pts.length - 2)) | 0)] || branch.pts[branch.pts.length - 1];
-        const secondary = makeLightningBranch(w, h, forkAt, dirX * rand(0.3, 0.95), -dirY * rand(0.2, 0.7), length * rand(0.42, 0.66), 2);
-        branches.push(secondary);
-        if (secondary.pts.length > 2 && Math.random() < 0.6) {
-          const twigAt = secondary.pts[1 + ((Math.random() * Math.max(1, secondary.pts.length - 2)) | 0)] || secondary.pts[secondary.pts.length - 1];
-          branches.push(makeLightningBranch(w, h, twigAt, dirX * rand(-0.4, 0.8), dirY * rand(0.35, 0.95), length * rand(0.22, 0.4), 3));
+    // Midpoint-displacement bolt: amplitude halves at each level so the silhouette
+    // stays sharp and jagged instead of drifting as smooth noise.
+    function lightningPath(from, to, roughness, depth, h) {
+      let pts = [{ x: from.x, y: from.y }, { x: to.x, y: to.y }];
+      const len = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+      let amp = Math.max(1.2, len * roughness);
+      for (let level = 0; level < depth; level += 1) {
+        const next = [pts[0]];
+        for (let i = 0; i < pts.length - 1; i += 1) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const seg = Math.hypot(dx, dy) || 1;
+          const offset = rand(-amp, amp) * (0.68 + Math.random() * 0.64);
+          const mx = (a.x + b.x) / 2 + (-dy / seg) * offset;
+          const my = foldBoltY((a.y + b.y) / 2 + (dx / seg) * offset, h);
+          next.push({ x: mx, y: my });
+          next.push(b);
         }
-        if (Math.random() < 0.55) {
-          const fork2 = branch.pts[Math.max(1, Math.min(branch.pts.length - 1, 1 + ((Math.random() * Math.max(1, branch.pts.length - 1)) | 0)))] || forkAt;
-          branches.push(makeLightningBranch(w, h, fork2, dirX * rand(-0.35, 0.75), dirY * rand(0.35, 0.95), length * rand(0.3, 0.52), 2));
+        pts = next;
+        amp *= 0.56;
+      }
+      return pts;
+    }
+
+    function addGptBranch(st, strike, anchor, angle, length, depth, at) {
+      const dir = clamp(angle, -1.24, 1.24);
+      const ex = clamp(anchor.x + Math.cos(dir) * length, 1, st.width - 1);
+      const ey = foldBoltY(anchor.y + Math.sin(dir) * length, st.height);
+      const pts = lightningPath(anchor, { x: ex, y: ey }, depth === 1 ? 0.16 : 0.13, depth === 1 ? 3 : 2, st.height);
+      strike.branches.push({ pts, depth, at: clamp(at, 0, 0.96) });
+      if (depth === 1) {
+        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.42, 0.68))));
+        const forkAngle = clamp(dir + (Math.random() < 0.5 ? -1 : 1) * rand(0.35, 0.72), -1.35, 1.35);
+        addGptBranch(st, strike, pts[idx], forkAngle, length * rand(0.42, 0.62), 2, at + rand(0.015, 0.05));
+        if (Math.random() < 0.32) {
+          const idx2 = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.2, 0.45))));
+          const fork2 = clamp(dir + (Math.random() < 0.5 ? -1 : 1) * rand(0.28, 0.6), -1.3, 1.3);
+          addGptBranch(st, strike, pts[idx2], fork2, length * rand(0.3, 0.46), 2, at + rand(0.01, 0.04));
         }
+      } else if (depth === 2 && Math.random() < 0.28) {
+        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.3, 0.6))));
+        const twig = clamp(dir + (Math.random() < 0.5 ? -1 : 1) * rand(0.25, 0.55), -1.35, 1.35);
+        addGptBranch(st, strike, pts[idx], twig, length * rand(0.4, 0.55), 3, at + rand(0.01, 0.03));
       }
-      return center;
     }
 
-    function spawnTrunkArc(st) {
+    function spawnGptStrike(st) {
       const w = st.width;
       const h = st.height;
-      const x0 = rand(1, 4);
-      const x1 = w - rand(1, 4);
-      const span = x1 - x0;
-      const count = Math.max(14, Math.round(span / rand(6.5, 9)));
-      const center = h / 2;
-      const swing = rand(4.2, 5.8);
-      const curve = rand(1.8, 3.1);
-      const twists = rand(1.4, 1.8);
-      const p1 = rand(0, TAU);
-      const p2 = rand(0, TAU);
-      const lean = rand(-1.6, 1.6);
-      let drift = 0;
-      const pts = [];
-      for (let i = 0; i <= count; i += 1) {
-        const k = i / count;
-        const envelope = 0.36 + 0.64 * Math.sin(k * Math.PI);
-        const twist = Math.sin(k * TAU * twists + p1) * swing + Math.sin(k * TAU * 3 + p2) * curve;
-        drift = clamp(drift + rand(-2.5, 2.5), -3.6, 3.6);
-        const y = clamp(center + (twist + drift + lean * (k - 0.5)) * envelope * 0.95 + rand(-0.8, 0.8), 4.2, h - 4.2);
-        pts.push({ x: x0 + span * k, y });
+      const knob = knobCenter(st);
+      const x0 = rand(-2, 3);
+      const x1 = Math.min(w - 2, Math.max(8, knob.x - rand(4, 9)));
+      const pts = lightningPath(
+        { x: x0, y: clamp(h / 2 + rand(-1.2, 1.2), 5, h - 5) },
+        { x: x1, y: clamp(h / 2 + rand(-1.6, 1.6), 5, h - 5) },
+        0.0125, 5, h,
+      );
+      const strike = {
+        kind: 'strike',
+        pts,
+        branches: [],
+        hotspots: [],
+        life: 0,
+        seed: rand(0, TAU),
+        lead: rand(0.09, 0.12),
+        restrikeAt: rand(0.075, 0.13),
+        restrikeGain: rand(0.55, 0.9),
+        embersSpawned: false,
+        x0, x1, max: 0,
+      };
+      strike.max = strike.lead + rand(0.58, 0.76);
+      const count = st.dragging ? 3 + (Math.random() < 0.45 ? 1 : 0) : 2 + (Math.random() < 0.55 ? 1 : 0);
+      for (let i = 0; i < count; i += 1) {
+        const at = rand(0.18, 0.84);
+        const idx = clamp(Math.round(at * (pts.length - 1)), 1, pts.length - 2);
+        const anchor = pts[idx];
+        const angle = (Math.random() < 0.5 ? -1 : 1) * rand(0.52, 1.12);
+        const length = rand(11, Math.max(16, Math.min(42, (x1 - x0) * 0.2)));
+        addGptBranch(st, strike, anchor, angle, length, 1, at);
+        if (strike.hotspots.length < 2) strike.hotspots.push({ x: anchor.x, y: anchor.y });
       }
-      const branches = [];
-      addLightningForks(st, branches, pts, w, h, center, 5, 7);
-      st.arcs.push({ kind: 'trunk', pts, branches, life: 0, max: rand(0.2, 0.29), seed: rand(0, TAU) });
+      strike.hotspots.push({ x: x1, y: clamp(pts[pts.length - 1].y, 3, h - 3) });
+      st.arcs.push(strike);
     }
 
-    function spawnBoltArc(st) {
-      const w = st.width;
-      const h = st.height;
-      const span = Math.min(rand(55, 130), w - 46);
-      const x0 = rand(8, Math.max(9, w - 40 - span));
-      const x1 = x0 + span;
-      const count = Math.max(8, Math.round(span / rand(6, 9)));
-      const center = h / 2;
-      const baseY = rand(8, h - 8);
-      const swing = rand(2.2, 4.3);
-      const p1 = rand(0, TAU);
-      const p2 = rand(0, TAU);
-      let drift = 0;
-      const pts = [];
-      for (let i = 0; i <= count; i += 1) {
-        const k = i / count;
-        const envelope = 0.28 + 0.72 * Math.sin(k * Math.PI);
-        drift = clamp(drift + rand(-2.4, 2.4), -3.2, 3.2);
-        const y = clamp(baseY + (Math.sin(k * TAU * rand(0.9, 1.35) + p1) * swing + Math.sin(k * TAU * 2.4 + p2) * 1.4 + drift) * envelope, 4.2, h - 4.2);
-        pts.push({ x: x0 + span * k, y });
+    function tracePartialPath(ctx, pts, progress) {
+      if (progress <= 0) return;
+      const total = pts.length - 1;
+      if (total <= 0) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      if (progress >= 1) {
+        for (let i = 1; i <= total; i += 1) ctx.lineTo(pts[i].x, pts[i].y);
+        return;
       }
-      const branches = [];
-      addLightningForks(st, branches, pts, w, h, baseY, 2, 4);
-      st.arcs.push({ kind: 'bolt', pts, branches, life: 0, max: rand(0.15, 0.23), seed: rand(0, TAU) });
+      const exact = progress * total;
+      const whole = Math.floor(exact);
+      for (let i = 1; i <= whole; i += 1) ctx.lineTo(pts[i].x, pts[i].y);
+      const a = pts[whole];
+      const b = pts[Math.min(total, whole + 1)];
+      const frac = exact - whole;
+      ctx.lineTo(a.x + (b.x - a.x) * frac, a.y + (b.y - a.y) * frac);
     }
 
-    function spawnAuraArc(st) {
-      const w = st.width;
-      const h = st.height;
-      const aroundKnob = Math.random() < 0.62;
-      let x;
-      let y;
-      let angle;
-      if (aroundKnob) {
-        const knobX = w - 14;
-        angle = rand(1.75, 4.55);
-        const start = rand(9, 14);
-        x = clamp(knobX + Math.cos(angle) * start, 4, w - 4);
-        y = clamp(h / 2 + Math.sin(angle) * start, 4.5, h - 4.5);
+    function pointAlong(pts, progress) {
+      const total = pts.length - 1;
+      const exact = clamp(progress, 0, 1) * total;
+      const whole = Math.min(total - 1, Math.floor(exact));
+      const a = pts[whole];
+      const b = pts[whole + 1];
+      const frac = exact - whole;
+      return { x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac };
+    }
+
+    function strokeBoltCore(ctx, pts, progress, baseWidth, alpha) {
+      const total = pts.length - 1;
+      if (total <= 0 || progress <= 0 || alpha <= 0.005) return;
+      const exact = progress >= 1 ? total : progress * total;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineCap = 'round';
+      for (let j = 0; j < total; j += 1) {
+        if (j > exact) break;
+        const localEnd = Math.min(1, exact - j);
+        if (localEnd <= 0) break;
+        const a = pts[j];
+        const b = pts[j + 1];
+        const mid = (j + 0.5) / total;
+        const taper = 0.32 + 0.68 * Math.pow(Math.sin(Math.PI * clamp(mid, 0.03, 0.97)), 0.55);
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.lineWidth = Math.max(0.18, baseWidth * taper);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(a.x + (b.x - a.x) * localEnd, a.y + (b.y - a.y) * localEnd);
+        ctx.stroke();
+      }
+    }
+
+    function drawGptStrike(st, ctx, strike, dt) {
+      strike.life += dt;
+      const t = strike.life;
+      if (t >= strike.max) return false;
+      const progress = clamp(t / strike.lead, 0, 1);
+      const since = Math.max(0, t - strike.lead);
+      let env;
+      if (t < strike.lead) {
+        env = 0.35 + 0.65 * progress;
       } else {
-        x = rand(10, Math.max(12, w - 44));
-        y = Math.random() < 0.5 ? rand(5, 8) : h - rand(5, 8);
-        angle = (y < h / 2 ? 1 : -1) * rand(0.4, 1.2) + (Math.random() < 0.5 ? 0 : Math.PI);
+        env = Math.exp(-since * 8.4);
+        if (since > strike.restrikeAt) env += strike.restrikeGain * Math.exp(-(since - strike.restrikeAt) * 17);
+        env *= 0.86 + 0.14 * Math.sin(since * 170 + strike.seed) * Math.sin(since * 53 + strike.seed * 1.7);
       }
-      const length = rand(12, 28);
-      const steps = Math.max(3, Math.round(length / rand(4, 6)));
-      const stepLength = length / steps;
-      const pts = [{ x, y }];
-      let cx = x;
-      let cy = y;
-      let heading = angle;
-      for (let i = 1; i <= steps; i += 1) {
-        heading += rand(-0.95, 0.95);
-        cx += Math.cos(heading) * stepLength;
-        cy += Math.sin(heading) * stepLength * 0.8;
-        const px = clamp(cx, 2, w - 2);
-        const py = clamp(cy, 4.2, h - 4.2);
-        pts.push({ x: px, y: py });
-      }
-      const branches = [];
-      if (pts.length > 2) {
-        const at = pts[1 + ((Math.random() * (pts.length - 2)) | 0)];
-        branches.push(makeLightningBranch(w, h, at, Math.random() < 0.5 ? -1 : 1, Math.random() < 0.5 ? -1 : 1, rand(4, 9), 2));
-      }
-      st.arcs.push({ kind: 'aura', pts, branches, life: 0, max: rand(0.1, 0.18), seed: rand(0, TAU) });
-    }
+      const after = t < strike.lead ? 0 : Math.exp(-since * 3.1) * 0.26;
+      const glowA = clamp(env + after, 0, 1.4);
+      const coreA = clamp(env, 0, 1);
+      if (glowA < 0.01) return true;
 
-    function spawnDartArc(st) {
-      const w = st.width;
-      const h = st.height;
-      const x0 = rand(w * 0.08, w * 0.9);
-      const y0 = rand(h * 0.36, h * 0.64);
-      const up = Math.random() < 0.5;
-      let heading = (up ? -Math.PI / 2 : Math.PI / 2) + rand(-0.82, 0.82);
-      const steps = 3 + ((Math.random() * 3) | 0);
-      const segLength = rand(3.4, 6.2);
-      const pts = [{ x: x0, y: y0 }];
-      let cx = x0;
-      let cy = y0;
-      for (let i = 0; i < steps; i += 1) {
-        heading += rand(-0.5, 0.5);
-        cx += Math.cos(heading) * segLength;
-        cy += Math.sin(heading) * segLength;
-        pts.push({ x: clamp(cx, 2, w - 2), y: clamp(cy, 4, h - 4) });
-      }
-      const branches = [];
-      if (pts.length > 2 && Math.random() < 0.6) {
-        const origin = pts[1 + ((Math.random() * (pts.length - 2)) | 0)];
-        branches.push(makeLightningBranch(w, h, origin, Math.random() < 0.5 ? -1 : 1, up ? -1 : 1, rand(4, 8.5), 2));
-      }
-      st.arcs.push({ kind: 'dart', pts, branches, life: 0, max: rand(0.08, 0.16), seed: rand(0, TAU) });
-    }
+      const x0 = strike.x0;
+      const x1 = strike.x1;
+      const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+      grad.addColorStop(0, rampAt(st, x0));
+      grad.addColorStop(0.35, rampAt(st, x0 + (x1 - x0) * 0.35));
+      grad.addColorStop(0.68, rampAt(st, x0 + (x1 - x0) * 0.68));
+      grad.addColorStop(1, rampAt(st, x1));
 
-    function drawGptLightning(st, ctx, dt) {
-      st.arcClock += dt;
-      const interval = st.dragging ? 0.1 : 0.15;
-      let guard = 0;
-      while (st.arcClock > interval && guard < 3 && st.arcs.length < 9) {
-        st.arcClock -= interval;
-        guard += 1;
-        const trunks = st.arcs.filter((arc) => arc.kind === 'trunk').length;
-        const darts = st.arcs.filter((arc) => arc.kind === 'dart').length;
-        const roll = Math.random();
-        if (trunks === 0 && roll < 0.58) spawnTrunkArc(st);
-        else if (darts < 2 && roll < 0.84) spawnDartArc(st);
-        else if (roll < 0.92) spawnBoltArc(st);
-        else spawnAuraArc(st);
-      }
-      if (st.arcs.length === 0) return;
       ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+
+      ctx.strokeStyle = grad;
+      ctx.globalAlpha = clamp(0.12 * glowA, 0, 1);
+      ctx.lineWidth = 9.5;
+      tracePartialPath(ctx, strike.pts, progress);
+      ctx.stroke();
+      ctx.globalAlpha = clamp(0.22 * glowA, 0, 1);
+      ctx.lineWidth = 4.2;
+      tracePartialPath(ctx, strike.pts, progress);
+      ctx.stroke();
+      if (coreA > 0.01) strokeBoltCore(ctx, strike.pts, progress, 1.25, 0.94 * coreA);
+
+      for (const branch of strike.branches) {
+        if (progress <= branch.at) continue;
+        const bp = t < strike.lead ? clamp((progress - branch.at) / 0.22, 0, 1) : 1;
+        if (bp <= 0) continue;
+        const depthScale = branch.depth === 1 ? 0.95 : branch.depth === 2 ? 0.6 : 0.4;
+        const depthGlow = branch.depth === 1 ? 1 : branch.depth === 2 ? 0.68 : 0.42;
+        const depthCore = branch.depth === 1 ? 0.82 : branch.depth === 2 ? 0.58 : 0.36;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = clamp(0.11 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 7.2 * depthScale;
+        tracePartialPath(ctx, branch.pts, bp);
+        ctx.stroke();
+        ctx.globalAlpha = clamp(0.2 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 3 * depthScale;
+        tracePartialPath(ctx, branch.pts, bp);
+        ctx.stroke();
+        if (coreA > 0.01) strokeBoltCore(ctx, branch.pts, bp, depthScale * 0.95, depthCore * coreA);
+      }
+
+      if (env > 0.04) {
+        for (const spot of strike.hotspots) {
+          const r = 7.5 + 2.5 * Math.sin(strike.seed + spot.x * 0.05);
+          const g = ctx.createRadialGradient(spot.x, spot.y, 0, spot.x, spot.y, r);
+          g.addColorStop(0, 'rgba(255,255,255,' + (0.55 * env) + ')');
+          g.addColorStop(0.35, 'rgba(190,220,255,' + (0.28 * env) + ')');
+          g.addColorStop(1, 'rgba(160,190,255,0)');
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(spot.x, spot.y, r, 0, TAU);
+          ctx.fill();
+        }
+      }
+
+      if (t < strike.lead && progress < 1) {
+        const head = pointAlong(strike.pts, progress);
+        const hr = 3.2 + 1.6 * Math.sin(progress * Math.PI);
+        const hg = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, hr);
+        hg.addColorStop(0, 'rgba(255,255,255,0.95)');
+        hg.addColorStop(0.4, 'rgba(190,225,255,0.6)');
+        hg.addColorStop(1, 'rgba(150,190,255,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, hr, 0, TAU);
+        ctx.fill();
+      }
+
+      ctx.restore();
+      return true;
+    }
+
+    function spawnGptEmbers(st, strike, palette) {
+      for (const spot of strike.hotspots) {
+        const n = Math.random() < 0.75 ? 2 : 1;
+        for (let i = 0; i < n; i += 1) {
+          if (st.embers.length >= 24) return;
+          const angle = rand(0, TAU);
+          const speed = rand(12, 46) * (st.dragging ? 1.15 : 1);
+          st.embers.push({
+            x: spot.x + rand(-2, 2),
+            y: clamp(spot.y + rand(-2, 2), 2, st.height - 2),
+            vx: Math.cos(angle) * speed + rand(4, 16),
+            vy: Math.sin(angle) * speed * 0.55 - rand(0, 10),
+            life: 0,
+            max: rand(0.26, 0.52),
+            size: rand(0.45, 0.95),
+            color: pick(palette.spark),
+          });
+        }
+      }
+    }
+
+    function drawGptEmbers(st, ctx, dt) {
+      if (!st.embers || st.embers.length === 0) return;
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      for (let i = st.embers.length - 1; i >= 0; i -= 1) {
+        const e = st.embers[i];
+        e.life += dt;
+        if (e.life >= e.max) {
+          st.embers.splice(i, 1);
+          continue;
+        }
+        e.x += e.vx * dt;
+        e.y = clamp(e.y + e.vy * dt, 1, st.height - 1);
+        e.vx *= 0.985;
+        e.vy *= 0.985;
+        const fade = 1 - e.life / e.max;
+        ctx.globalAlpha = clamp(fade * fade * 0.55, 0, 1);
+        ctx.fillStyle = e.color;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.size * 2.1, 0, TAU);
+        ctx.fill();
+        ctx.globalAlpha = clamp(fade * 0.95, 0, 1);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.size, 0, TAU);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawGptChargeLane(st, ctx, t, w, h) {
+      const k = knobCenter(st);
+      const x0 = 3;
+      const x1 = Math.max(x0 + 10, Math.min(w - 2, k.x - 9));
+      const g = ctx.createLinearGradient(x0, 0, x1, 0);
+      g.addColorStop(0, rampAt(st, x0));
+      g.addColorStop(0.5, rampAt(st, (x0 + x1) / 2));
+      g.addColorStop(1, rampAt(st, x1));
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = g;
+      ctx.globalAlpha = st.dark ? 0.16 : 0.11;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(x0, h / 2);
+      ctx.lineTo(x1, h / 2);
+      ctx.stroke();
+
+      const p = ((t / 1.35) + 0.17) % 1;
+      const head = x0 + (x1 - x0) * p;
+      const tail = Math.max(x0, head - 26);
+      const pg = ctx.createLinearGradient(tail, 0, head + 1, 0);
+      pg.addColorStop(0, 'rgba(255,255,255,0)');
+      pg.addColorStop(0.7, rampAt(st, head));
+      pg.addColorStop(1, 'rgba(255,255,255,0.95)');
+      ctx.globalAlpha = (st.dark ? 0.55 : 0.42) * (0.55 + 0.45 * st.intensity);
+      ctx.strokeStyle = pg;
+      ctx.lineWidth = 1.35;
+      ctx.beginPath();
+      ctx.moveTo(tail, h / 2);
+      ctx.lineTo(head, h / 2);
+      ctx.stroke();
+      const hg = ctx.createRadialGradient(head, h / 2, 0, head, h / 2, 4.2);
+      hg.addColorStop(0, 'rgba(255,255,255,0.75)');
+      hg.addColorStop(0.45, 'rgba(180,215,255,0.32)');
+      hg.addColorStop(1, 'rgba(150,190,255,0)');
+      ctx.globalAlpha = Math.min(1, 0.55 + 0.35 * st.intensity);
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(head, h / 2, 4.2, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function buildFieldGradient(st, ctx, w) {
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, glowAt(st, 0));
+      grad.addColorStop(0.35, glowAt(st, w * 0.35));
+      grad.addColorStop(0.68, glowAt(st, w * 0.68));
+      grad.addColorStop(1, glowAt(st, w));
+      return grad;
+    }
+
+    function strokeRadialCore(ctx, pts, progress, baseWidth, alpha, color) {
+      const total = pts.length - 1;
+      if (total <= 0 || progress <= 0 || alpha <= 0.005) return;
+      const exact = progress >= 1 ? total : progress * total;
+      ctx.strokeStyle = color || '#ffffff';
+      ctx.lineCap = 'round';
+      for (let j = 0; j < total; j += 1) {
+        if (j > exact) break;
+        const localEnd = Math.min(1, exact - j);
+        if (localEnd <= 0) break;
+        const a = pts[j];
+        const b = pts[j + 1];
+        const mid = (j + 0.5) / total;
+        const taper = 0.26 + 0.74 * Math.pow(1 - mid, 0.85);
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.lineWidth = Math.max(0.16, baseWidth * taper);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(a.x + (b.x - a.x) * localEnd, a.y + (b.y - a.y) * localEnd);
+        ctx.stroke();
+      }
+    }
+
+    function addClusterBolt(st, cluster, angle, length, depth) {
+      const from = { x: cluster.x + rand(-1, 1), y: cluster.y + rand(-1, 1) };
+      const ex = clamp(from.x + Math.cos(angle) * length, 2, st.width - 2);
+      const ey = foldBoltY(from.y + Math.sin(angle) * length, st.height);
+      const pts = lightningPath(from, { x: ex, y: ey }, 0.17, depth, st.height);
+      cluster.bolts.push({ pts, depth });
+      if (depth === 3 && Math.random() < 0.5) {
+        const idx = Math.max(1, Math.min(pts.length - 2, Math.round((pts.length - 1) * rand(0.3, 0.62))));
+        const forkAngle = angle + (Math.random() < 0.5 ? -1 : 1) * rand(0.45, 0.95);
+        const forkLength = length * rand(0.45, 0.65);
+        const fx = clamp(pts[idx].x + Math.cos(forkAngle) * forkLength, 2, st.width - 2);
+        const fy = foldBoltY(pts[idx].y + Math.sin(forkAngle) * forkLength, st.height);
+        cluster.bolts.push({ pts: lightningPath(pts[idx], { x: fx, y: fy }, 0.15, 2, st.height), depth: 2 });
+      }
+    }
+
+    function spawnGptCluster(st) {
+      const w = st.width;
+      const h = st.height;
+      const knob = knobCenter(st);
+      const minX = 18;
+      const maxX = Math.max(minX + 1, Math.min(w - 18, knob.x - 6));
+      const span = maxX - minX;
+      const slots = st.dragging ? 20 : 12;
+      st.clusterSlot = (Number.isFinite(st.clusterSlot) ? st.clusterSlot : 0) + 1;
+      const slot = (st.clusterSlot * 7) % slots;
+      const jitter = (span / slots) * rand(-0.18, 0.18);
+      const bestX = clamp(minX + span * ((slot + 0.5) / slots) + jitter, minX, maxX);
+      const big = Math.random() < 0.32;
+      const cluster = {
+        kind: 'cluster',
+        x: bestX,
+        y: clamp(h / 2 + rand(-4.5, 4.5), 6, h - 6),
+        color: pick(PLASMA_COLORS),
+        bolts: [],
+        life: 0,
+        max: 0,
+        seed: rand(0, TAU),
+        lead: rand(0.165, 0.255),
+        restrikeAt: rand(0.18, 0.36),
+        restrikeGain: rand(0.45, 0.85),
+        big,
+        star: big || Math.random() < 0.45,
+        embersSpawned: false,
+      };
+      cluster.max = cluster.lead + rand(1.02, 1.5) + (big ? 0.21 : 0);
+      cluster.coreColor = rgbString(mixRgb(cluster.color, [255, 255, 255], 0.34));
+      const count = (big ? 7 : 5) + (st.dragging ? 1 : 0);
+      for (let i = 0; i < count; i += 1) {
+        const angle = Math.random() < 0.66
+          ? (Math.random() < 0.5 ? -Math.PI / 2 : Math.PI / 2) + rand(-0.95, 0.95)
+          : rand(0, TAU);
+        const length = (big ? rand(30, 56) : rand(20, 38)) * (st.dragging ? 1.05 : 1);
+        addClusterBolt(st, cluster, angle, length, 3);
+      }
+      st.arcs.push(cluster);
+    }
+
+    function spawnClusterEmbers(st, cluster, palette) {
+      if (!Array.isArray(st.embers)) st.embers = [];
+      const n = cluster.big ? 4 : 2 + (Math.random() < 0.5 ? 1 : 0);
+      for (let i = 0; i < n; i += 1) {
+        if (st.embers.length >= 48) return;
+        const angle = rand(0, TAU);
+        const speed = rand(12, cluster.big ? 52 : 34) * (st.dragging ? 1.15 : 1);
+        st.embers.push({
+          x: cluster.x + rand(-2, 2),
+          y: clamp(cluster.y + rand(-2, 2), 2, st.height - 2),
+          vx: Math.cos(angle) * speed + rand(-6, 10),
+          vy: Math.sin(angle) * speed * 0.65 - rand(0, 8),
+          life: 0,
+          max: rand(0.18, 0.36),
+          size: rand(0.35, cluster.big ? 0.85 : 0.7),
+          color: pick(palette.spark),
+        });
+      }
+    }
+
+    function drawGptCluster(st, ctx, cluster, dt, grad) {
+      cluster.life += dt;
+      const t = cluster.life;
+      if (t >= cluster.max) return false;
+      const progress = clamp(t / cluster.lead, 0, 1);
+      const since = Math.max(0, t - cluster.lead);
+      let env;
+      if (t < cluster.lead) {
+        env = 0.42 + 0.58 * progress;
+      } else {
+        env = Math.exp(-since * 3.5);
+        if (since > cluster.restrikeAt) env += cluster.restrikeGain * Math.exp(-(since - cluster.restrikeAt) * 6.7);
+        env *= 0.85 + 0.15 * Math.sin(since * 50 + cluster.seed) * Math.sin(since * 15.7 + cluster.seed * 1.4);
+      }
+      const after = t < cluster.lead ? 0 : Math.exp(-since * 1.4) * 0.22;
+      const glowA = clamp(env + after, 0, 1.3);
+      const coreA = clamp(env, 0, 1);
+      if (glowA < 0.012) return true;
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const sizeMul = cluster.big ? 1.18 : 1;
+      const baseColor = cluster.color || [255, 214, 92];
+      const coreColor = cluster.coreColor || rgbString(mixRgb(baseColor, [255, 255, 255], 0.34));
+      for (const bolt of cluster.bolts) {
+        const depthScale = bolt.depth === 3 ? 1 : 0.68;
+        const depthGlow = bolt.depth === 3 ? 1 : 0.75;
+        const depthCore = bolt.depth === 3 ? 0.9 : 0.65;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = clamp(0.22 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 22 * depthScale * sizeMul;
+        tracePartialPath(ctx, bolt.pts, progress);
+        ctx.stroke();
+        ctx.globalAlpha = clamp(0.42 * glowA * depthGlow, 0, 1);
+        ctx.lineWidth = 9.2 * depthScale * sizeMul;
+        tracePartialPath(ctx, bolt.pts, progress);
+        ctx.stroke();
+        if (coreA > 0.01) strokeRadialCore(ctx, bolt.pts, progress, depthScale * (cluster.big ? 3.2 : 2.7), depthCore * coreA, coreColor);
+      }
+      ctx.restore();
+      return true;
+    }
+
+    function drawGptArcField(st, ctx, dt) {
+      st.arcClock += dt;
+      const cap = st.dragging ? 20 : 16;
+      if (st.arcClock >= st.strikeGap && st.arcs.length < cap) {
+        st.arcClock = 0;
+        st.strikeGap = st.dragging ? rand(0.066, 0.102) : rand(0.102, 0.15);
+        spawnGptCluster(st);
+      }
+      let grad = null;
+      if (st.arcs.length > 0) grad = buildFieldGradient(st, ctx, st.width);
+      const palette = paletteOf(st);
       for (let i = st.arcs.length - 1; i >= 0; i -= 1) {
-        const arc = st.arcs[i];
-        arc.life += dt;
-        if (arc.life >= arc.max) {
+        const cluster = st.arcs[i];
+        if (cluster.kind !== 'cluster') {
           st.arcs.splice(i, 1);
           continue;
         }
-        const flicker = 0.72 + 0.28 * Math.sin(arc.life * 88 + arc.seed);
-        const fade = Math.sin(Math.min(1, arc.life / arc.max) * Math.PI) * flicker;
-        if (fade <= 0.005) continue;
-        const xs = arc.pts.map((p) => p.x);
-        const x0 = Math.min(...xs);
-        const x1 = Math.max(...xs);
-        const gradient = ctx.createLinearGradient(x0, 0, x1, 0);
-        gradient.addColorStop(0, rampAt(st, x0));
-        gradient.addColorStop(0.5, rampAt(st, (x0 + x1) / 2));
-        gradient.addColorStop(1, rampAt(st, x1));
-        ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
-        const traceWhole = (points) => {
-          ctx.beginPath();
-          points.forEach((point, index) => {
-            if (index === 0) ctx.moveTo(point.x, point.y);
-            else ctx.lineTo(point.x, point.y);
-          });
-          ctx.stroke();
+        if (!cluster.embersSpawned && cluster.life >= cluster.lead * 0.8) {
+          cluster.embersSpawned = true;
+          spawnClusterEmbers(st, cluster, palette);
+        }
+        if (!drawGptCluster(st, ctx, cluster, dt, grad)) st.arcs.splice(i, 1);
+      }
+      drawGptEmbers(st, ctx, dt);
+    }
+
+    function spawnGptBurst(st) {
+      const w = st.width;
+      const h = st.height;
+      const knob = knobCenter(st);
+      const maxX = Math.max(18, Math.min(w - 16, knob.x - 8));
+      const x = rand(14, Math.max(16, maxX));
+      const y = clamp(h / 2 + rand(-6.2, 6.2), 4.5, h - 4.5);
+      const burst = {
+        kind: 'burst',
+        x, y,
+        rays: [],
+        life: 0,
+        seed: rand(0, TAU),
+        color: pick(PLASMA_COLORS),
+        ring: Math.random() < 0.22,
+        embersSpawned: false,
+        max: rand(1.36, 2.4),
+      };
+      burst.coreColor = rgbString(mixRgb(burst.color, [255, 255, 255], 0.34));
+      const rayCount = 5 + ((Math.random() * 3) | 0);
+      const baseAngle = rand(0, TAU);
+      for (let i = 0; i < rayCount; i += 1) {
+        const angle = baseAngle + (i / rayCount) * TAU + rand(-0.4, 0.4);
+        const len = rand(7.2, 16.4) * (st.dragging ? 1.08 : 1);
+        const to = {
+          x: clamp(x + Math.cos(angle) * len, 2, w - 2),
+          y: foldBoltY(y + Math.sin(angle) * len, h),
         };
-        if (arc.kind === 'trunk') {
-          ctx.strokeStyle = gradient;
-          ctx.globalAlpha = 0.24 * fade;
-          ctx.lineWidth = 5.4;
-          traceWhole(arc.pts);
-          ctx.globalAlpha = 0.46 * fade;
-          ctx.lineWidth = 2.9;
-          traceWhole(arc.pts);
-          ctx.strokeStyle = '#ffffff';
-          ctx.globalAlpha = 0.96 * fade;
-          ctx.lineWidth = 1.55;
-          traceWhole(arc.pts);
-        } else {
-          const base = arc.kind === 'bolt' ? 1.15 : arc.kind === 'dart' ? 0.82 : 0.85;
-          const tip = arc.kind === 'bolt' ? 0.5 : arc.kind === 'dart' ? 0.1 : 0.18;
-          const total = arc.pts.length - 1;
-          for (let j = 0; j < total; j += 1) {
-            const mid = (j + 0.5) / total;
-            const width = base + (tip - base) * mid;
-            ctx.strokeStyle = gradient;
-            ctx.globalAlpha = 0.26 * fade;
-            ctx.lineWidth = width * 2.7 + 1.2;
-            ctx.beginPath();
-            ctx.moveTo(arc.pts[j].x, arc.pts[j].y);
-            ctx.lineTo(arc.pts[j + 1].x, arc.pts[j + 1].y);
-            ctx.stroke();
-            ctx.strokeStyle = '#ffffff';
-            ctx.globalAlpha = 0.88 * fade;
-            ctx.lineWidth = Math.max(0.2, width);
-            ctx.beginPath();
-            ctx.moveTo(arc.pts[j].x, arc.pts[j].y);
-            ctx.lineTo(arc.pts[j + 1].x, arc.pts[j + 1].y);
-            ctx.stroke();
-          }
-        }
-        for (const branch of arc.branches) {
-          const base = branch.depth === 1 ? 1.05 : branch.depth === 2 ? 0.7 : 0.45;
-          const tip = branch.depth === 1 ? 0.22 : branch.depth === 2 ? 0.16 : 0.1;
-          const glow = branch.depth === 1 ? 0.28 : branch.depth === 2 ? 0.22 : 0.16;
-          const core = branch.depth === 1 ? 0.86 : branch.depth === 2 ? 0.74 : 0.58;
-          const total = branch.pts.length - 1;
-          for (let j = 0; j < total; j += 1) {
-            const mid = (j + 0.5) / total;
-            const width = base + (tip - base) * mid;
-            ctx.strokeStyle = gradient;
-            ctx.globalAlpha = glow * fade;
-            ctx.lineWidth = width * 2.6 + 1.1;
-            ctx.beginPath();
-            ctx.moveTo(branch.pts[j].x, branch.pts[j].y);
-            ctx.lineTo(branch.pts[j + 1].x, branch.pts[j + 1].y);
-            ctx.stroke();
-            ctx.strokeStyle = '#ffffff';
-            ctx.globalAlpha = core * fade;
-            ctx.lineWidth = Math.max(0.16, width);
-            ctx.beginPath();
-            ctx.moveTo(branch.pts[j].x, branch.pts[j].y);
-            ctx.lineTo(branch.pts[j + 1].x, branch.pts[j + 1].y);
-            ctx.stroke();
-          }
-        }
+        burst.rays.push({ pts: lightningPath({ x, y }, to, 0.2, 2, h), depth: 2 });
+      }
+      const extras = 2;
+      for (let i = 0; i < extras; i += 1) {
+        const angle = rand(0, TAU);
+        const len = rand(4.4, 10.4);
+        const to = { x: clamp(x + Math.cos(angle) * len, 2, w - 2), y: foldBoltY(y + Math.sin(angle) * len, h) };
+        burst.rays.push({ pts: lightningPath({ x, y }, to, 0.2, 1, h), depth: 1 });
+      }
+      st.arcs.push(burst);
+    }
+
+    function spawnBurstEmbers(st, burst, palette) {
+      if (!Array.isArray(st.embers)) st.embers = [];
+      const n = 1 + (Math.random() < 0.5 ? 1 : 0);
+      for (let i = 0; i < n; i += 1) {
+        if (st.embers.length >= 32) return;
+        const angle = rand(0, TAU);
+        const speed = rand(10, 30);
+        st.embers.push({
+          x: burst.x + rand(-1.5, 1.5),
+          y: clamp(burst.y + rand(-1.5, 1.5), 2, st.height - 2),
+          vx: Math.cos(angle) * speed + rand(-4, 8),
+          vy: Math.sin(angle) * speed * 0.65 - rand(0, 8),
+          life: 0,
+          max: rand(0.16, 0.28),
+          size: rand(0.5, 1.0),
+          color: pick(palette.spark),
+        });
+      }
+    }
+
+    function drawGptBurst(st, ctx, burst, dt, grad) {
+      burst.life += dt;
+      const t = burst.life;
+      if (t >= burst.max) return false;
+      const rise = clamp(t / 0.05, 0, 1);
+      const k = clamp(t / burst.max, 0, 1);
+      let env = rise * Math.pow(1 - k, 1.45);
+      env *= 0.78 + 0.22 * Math.sin(t * 45 + burst.seed) * Math.sin(t * 16 + burst.seed * 1.3);
+      env = clamp(env, 0, 1.2);
+      if (env < 0.012) return true;
+      ctx.save();
+      ctx.globalCompositeOperation = st.dark ? 'lighter' : 'source-over';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const progress = clamp(t / 0.06, 0, 1);
+      for (const ray of burst.rays) {
+        const scale = ray.depth === 1 ? 0.55 : 1;
+        ctx.strokeStyle = grad;
+        ctx.globalAlpha = clamp(0.16 * env * scale, 0, 1);
+        ctx.lineWidth = 8.8 * scale;
+        tracePartialPath(ctx, ray.pts, progress);
+        ctx.stroke();
+        ctx.globalAlpha = clamp(0.32 * env * scale, 0, 1);
+        ctx.lineWidth = 3.6 * scale;
+        tracePartialPath(ctx, ray.pts, progress);
+        ctx.stroke();
+        strokeRadialCore(ctx, ray.pts, progress, 1.9 * scale, Math.min(1, 1.05 * env), burst.coreColor);
+      }
+      const flareR = 11.2 * (0.65 + 0.35 * env);
+      const burstColor = burst.color || PLASMA_COLORS[0];
+      const hot = mixRgb(burstColor, [255, 255, 255], 0.9);
+      const light = mixRgb(burstColor, [255, 255, 255], 0.55);
+      const mid = mixRgb(burstColor, [255, 255, 255], 0.2);
+      const flare = ctx.createRadialGradient(burst.x, burst.y, 0, burst.x, burst.y, flareR);
+      flare.addColorStop(0, rgbString(hot, clamp(1.0 * Math.min(1, 1.15 * env), 0, 1)));
+      flare.addColorStop(0.18, rgbString(light, clamp(0.95 * env, 0, 1)));
+      flare.addColorStop(0.42, rgbString(mid, clamp(0.72 * env, 0, 1)));
+      flare.addColorStop(0.75, rgbString(burstColor, clamp(0.34 * env, 0, 1)));
+      flare.addColorStop(1, rgbString(burstColor, 0));
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = flare;
+      ctx.beginPath();
+      ctx.arc(burst.x, burst.y, flareR, 0, TAU);
+      ctx.fill();
+      const star = burst.seed > 4.4 ? 0.8 : 0;
+      if (star > 0 && env > 0.06) {
+        const rayLen = 10.4 * (0.7 + 0.35 * env);
+        ctx.globalAlpha = clamp(0.96 * env, 0, 1);
+        ctx.strokeStyle = burst.coreColor || '#ffffff';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(burst.x - rayLen, burst.y);
+        ctx.lineTo(burst.x + rayLen, burst.y);
+        ctx.moveTo(burst.x, burst.y - rayLen * 0.72);
+        ctx.lineTo(burst.x, burst.y + rayLen * 0.72);
+        ctx.stroke();
+      }
+      if (burst.ring) {
+        const ringR = 2.5 + k * 14;
+        ctx.globalAlpha = clamp((1 - k) * 0.42 * rise, 0, 1);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.ellipse(burst.x, burst.y, ringR * 1.15, ringR * 0.72, 0, 0, TAU);
+        ctx.stroke();
       }
       ctx.restore();
+      return true;
+    }
+
+    function drawGptPlasmaField(st, ctx, dt) {
+      st.arcClock += dt;
+      const cap = st.dragging ? 22 : 18;
+      if (st.arcClock >= st.strikeGap && st.arcs.length < cap) {
+        st.arcClock = 0;
+        st.strikeGap = st.dragging ? rand(0.0667, 0.1133) : rand(0.10, 0.1667);
+        spawnGptBurst(st);
+      }
+      let grad = null;
+      if (st.arcs.length > 0) grad = buildFieldGradient(st, ctx, st.width);
+      const palette = paletteOf(st);
+      for (let i = st.arcs.length - 1; i >= 0; i -= 1) {
+        const burst = st.arcs[i];
+        if (burst.kind !== 'burst') {
+          st.arcs.splice(i, 1);
+          continue;
+        }
+        if (!burst.embersSpawned && burst.life >= 0.018) {
+          burst.embersSpawned = true;
+          spawnBurstEmbers(st, burst, palette);
+        }
+        if (!drawGptBurst(st, ctx, burst, dt, grad)) st.arcs.splice(i, 1);
+      }
+      drawGptEmbers(st, ctx, dt);
+    }
+
+    function drawGptLightning(st, ctx, dt) {
+      if (st.lightning === 'plasma') drawGptPlasmaField(st, ctx, dt);
+      else drawGptArcField(st, ctx, dt);
     }
 
     function stepGpt(st, ctx, dt, palette) {
@@ -968,11 +1445,18 @@ window.__ModuleLoader__.load({
         ramp: true,
       });
 
-      if (!apex) return;
+      if (!apex) {
+        if (st.arcs.length > 0) st.arcs = [];
+        if (st.embers && st.embers.length > 0) st.embers = [];
+        st.arcClock = 0;
+        st.strikeGap = 0.18;
+        return;
+      }
+      if (st.lightning !== 'plasma') drawGptChargeLane(st, ctx, st.time, w, h);
       st.meteorClock += dt;
-      const spawnEvery = st.dragging ? 0.24 : 0.42;
+      const spawnEvery = st.dragging ? 0.55 : 0.95;
       let guard = 0;
-      while (st.meteorClock > spawnEvery && guard < 2 && st.meteors.length < 4) {
+      while (st.meteorClock > spawnEvery && guard < 2 && st.meteors.length < 2) {
         st.meteorClock -= spawnEvery;
         guard += 1;
         st.meteors.push({
@@ -996,7 +1480,7 @@ window.__ModuleLoader__.load({
         gradient.addColorStop(0, 'rgba(255,255,255,0.62)');
         gradient.addColorStop(0.3, meteor.color);
         gradient.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalAlpha = 0.58;
+        ctx.globalAlpha = 0.4;
         ctx.strokeStyle = gradient;
         ctx.lineWidth = meteor.size;
         ctx.beginPath();
@@ -1248,7 +1732,15 @@ window.__ModuleLoader__.load({
         if (styleNow !== st.style) st.style = styleNow;
         st.dark = darkNow;
         st.sizeKey = '';
+        labelLightningToggle(st);
       }
+      const lightningNow = normaliseLightning(st.readLightning());
+      if (lightningNow !== st.lightning) {
+        st.lightning = lightningNow;
+        st.sizeKey = '';
+        labelLightningToggle(st);
+      }
+      if (st.tick % 30 === 0) labelLightningToggle(st);
       resize(st);
 
       const root = st.root;
@@ -1328,6 +1820,12 @@ window.__ModuleLoader__.load({
         st.dark = darkNow;
         st.sizeKey = '';
       }
+      let lightningNow = 'arc';
+      try { lightningNow = normaliseLightning(st.readLightning()); } catch { lightningNow = 'arc'; }
+      if (lightningNow !== st.lightning) {
+        st.lightning = lightningNow;
+        st.sizeKey = '';
+      }
       resize(st);
       const root = st.root;
       st.apex = root.hasAttribute('data-apex');
@@ -1386,6 +1884,7 @@ window.__ModuleLoader__.load({
         ? opts.readStyle
         : () => normaliseStyle(doc && doc.body ? doc.body.getAttribute(STYLE_ATTR) : 'gpt');
       const getFraction = typeof opts.getFraction === 'function' ? opts.getFraction : () => 0;
+      const readLightning = typeof opts.readLightning === 'function' ? opts.readLightning : () => 'arc';
       let ctx = null;
       try {
         ctx = typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
@@ -1394,15 +1893,18 @@ window.__ModuleLoader__.load({
       }
       let initial = 'gpt';
       try { initial = normaliseStyle(readStyle()); } catch { initial = 'gpt'; }
+      let initialLightning = 'arc';
+      try { initialLightning = normaliseLightning(readLightning()); } catch { initialLightning = 'arc'; }
       const st = {
         doc, host, root, track, canvas,
         resolveNodes: typeof opts.resolveNodes === 'function' ? opts.resolveNodes : null,
-        readStyle, getFraction, ctx,
+        readStyle, readLightning, getFraction, ctx,
         style: initial,
+        lightning: initialLightning,
         dark: isDarkTheme(doc),
         raf: 0, last: 0, time: 0,
         width: 0, height: HEIGHT, dpr: 1, sizeKey: '',
-        particles: [], meteors: [], sparks: [], rings: [], ramp: [], clouds: [], arcs: [], arcClock: 0,
+        particles: [], meteors: [], sparks: [], rings: [], ramp: [], glowRamp: [], clouds: [], arcs: [], embers: [], arcClock: 0, strikeGap: 0.18,
         meteorClock: 0, sparkClock: 0, ringClock: 0,
         tick: 0, intensity: 0.2, apex: false, dragging: false,
         fill: null, knob: null, warned: false, disposed: false,
@@ -1431,8 +1933,15 @@ window.__ModuleLoader__.load({
       return st;
     }
 
-    function mount(readStyle, cycleStyle, effortBridge) {
+    function mount(readStyle, cycleStyle, readLightning, cycleLightning, effortBridge) {
+      // Backward compatibility for older 3-argument callers/tests: (readStyle, cycleStyle, effortBridge).
+      if (readLightning && typeof readLightning === 'object' && cycleLightning === undefined && effortBridge === undefined) {
+        effortBridge = readLightning;
+        readLightning = undefined;
+      }
       if (!document.head || !document.body) return { setStyle() {}, dispose() {} };
+      const readLightningMode = typeof readLightning === 'function' ? readLightning : () => 'arc';
+      const cycleLightningMode = typeof cycleLightning === 'function' ? cycleLightning : () => readLightningMode();
       let styleElement = document.getElementById(STYLE_ID);
       if (!styleElement) {
         styleElement = document.createElement('style');
@@ -1578,6 +2087,8 @@ window.__ModuleLoader__.load({
         for (const st of controllers.values()) {
           st.sizeKey = '';
           labelToggle(st, next);
+          st.style = next;
+          labelLightningToggle(st);
           if (st.popover.getAttribute('data-open') === 'true') {
             stopAnimating(st);
             startAnimating(st);
@@ -1602,7 +2113,7 @@ window.__ModuleLoader__.load({
           if (typeof popover.closest === 'function' && popover.closest('[data-dg-effort-dialog]')) continue;
           let st = controllers.get(popover);
           if (!st) {
-            st = createController(popover, readStyle, nextStyle);
+            st = createController(popover, readStyle, nextStyle, readLightningMode, cycleLightningMode);
             if (!st) continue;
             controllers.set(popover, st);
           }
@@ -1681,7 +2192,11 @@ window.__ModuleLoader__.load({
           if (disposed) return;
           const styleNow = normaliseStyle(readStyle());
           if (document.body.getAttribute(STYLE_ATTR) !== styleNow) document.body.setAttribute(STYLE_ATTR, styleNow);
-          for (const st of controllers.values()) labelToggle(st, styleNow);
+          for (const st of controllers.values()) {
+            st.style = styleNow;
+            labelToggle(st, styleNow);
+            labelLightningToggle(st);
+          }
         },
         dispose() {
           if (disposed) return;
@@ -1694,7 +2209,7 @@ window.__ModuleLoader__.load({
           if (schemeQuery && schemeQuery.removeEventListener) schemeQuery.removeEventListener('change', onMotionChange);
           for (const st of controllers.values()) destroy(st);
           controllers.clear();
-          for (const node of document.querySelectorAll('.dsh-claude-effort-popover .dg-bolt, .dsh-claude-effort-popover .dg-style-toggle, .dsh-claude-effort-popover .dg-model, .dsh-claude-effort-popover .dg-canvas')) {
+          for (const node of document.querySelectorAll('.dsh-claude-effort-popover .dg-bolt, .dsh-claude-effort-popover .dg-style-toggle, .dsh-claude-effort-popover .dg-lightning-toggle, .dsh-claude-effort-popover .dg-model, .dsh-claude-effort-popover .dg-canvas')) {
             if (typeof node.closest === 'function' && node.closest('[data-dg-effort-dialog]')) continue;
             node.remove();
           }
@@ -3060,6 +3575,22 @@ window.__ModuleLoader__.load({
           }
           setGateTick((value) => value + 1);
         };
+        const readVisualLightning = () => {
+          try {
+            if (styleControls && typeof styleControls.readLightning === 'function') return normaliseLightning(styleControls.readLightning());
+          } catch { /* fall back to the default mode */ }
+          return 'arc';
+        };
+        const visualLightningName = LIGHTNING_NAMES[readVisualLightning()] || LIGHTNING_NAMES.arc;
+        const visualIsGpt = readVisualStyle() === 'gpt';
+        const cycleVisualLightning = () => {
+          try {
+            if (styleControls && typeof styleControls.cycleLightning === 'function') styleControls.cycleLightning();
+          } catch { /* a failed cycle leaves the current mode untouched */ }
+          const visual = visualRef.current;
+          if (visual) visual.sizeKey = '';
+          setGateTick((value) => value + 1);
+        };
 
         const assignTrigger = R.useCallback((node) => {
           triggerRef.current = node;
@@ -3277,6 +3808,7 @@ window.__ModuleLoader__.load({
               canvas: visualCanvasRef.current,
             }),
             readStyle: readVisualStyle,
+            readLightning: readVisualLightning,
             getFraction: () => visualFractionRef.current,
           });
           if (!visual) return undefined;
@@ -3492,6 +4024,11 @@ window.__ModuleLoader__.load({
           if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
           cycleVisualStyle();
         };
+        const onLightningToggleClick = (event) => {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault();
+          if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+          cycleVisualLightning();
+        };
         // The Confirm button's onClick is the only place that hands a choice to the shared controller.
         const onConfirmClick = (event) => {
           if (event && typeof event.preventDefault === 'function') event.preventDefault();
@@ -3651,6 +4188,14 @@ window.__ModuleLoader__.load({
                       title: 'Effort slider style: ' + visualStyleName + ' - click to switch',
                       onClick: onStyleToggleClick,
                     }, styleToggleIcon),
+                    visualIsGpt ? h('button', {
+                      type: 'button',
+                      className: 'dg-lightning-toggle',
+                      'data-dg-effort-lightning-toggle': '',
+                      'aria-label': 'Switch GPT lightning mode, current ' + visualLightningName,
+                      title: 'GPT lightning mode: ' + visualLightningName + ' - click to switch',
+                      onClick: onLightningToggleClick,
+                    }, visualLightningName) : null,
                     h('div', { className: 'dg-effort-visual-value', 'data-dg-effort-preview-label': '', 'aria-live': 'polite' }, previewLabel),
                     h('div', { className: 'dg-model', hidden: !view.modelName, 'aria-hidden': 'true' },
                       h('span', { className: 'dg-model-name' }, view.modelName || ''),
@@ -3822,6 +4367,7 @@ window.__ModuleLoader__.load({
         const directoryHub = createDirectoryHub();
         const effortWrite = createEffortWriteService(directoryHub);
         const ref = config && typeof config === 'object' ? config.style : undefined;
+        const lightningRef = config && typeof config === 'object' ? config.lightning : undefined;
         const readConfigured = () => {
           try {
             if (ref && typeof ref.get === 'function') return normaliseStyle(ref.get());
@@ -3852,10 +4398,39 @@ window.__ModuleLoader__.load({
           document.body.setAttribute(STYLE_ATTR, next);
           return next;
         };
+        const readConfiguredLightning = () => {
+          try {
+            if (lightningRef && typeof lightningRef.get === 'function') return normaliseLightning(lightningRef.get());
+            if (typeof lightningRef === 'string') return normaliseLightning(lightningRef);
+          } catch {
+            // A missing synced reference falls back to the default mode.
+          }
+          return 'arc';
+        };
+        let configuredLightning = readConfiguredLightning();
+        let lightningOverride = null;
+        try {
+          const stored = window.localStorage.getItem(LIGHTNING_STORAGE_KEY);
+          const lastConfig = window.localStorage.getItem(LIGHTNING_CONFIG_KEY);
+          lightningOverride = LIGHTNING_VALID.includes(stored) ? stored : null;
+          if (lightningOverride !== null && lastConfig !== null && lastConfig !== configuredLightning) lightningOverride = null;
+          if (lightningOverride === null) window.localStorage.removeItem(LIGHTNING_STORAGE_KEY);
+          window.localStorage.setItem(LIGHTNING_CONFIG_KEY, configuredLightning);
+        } catch {
+          lightningOverride = null;
+        }
+        const readLightning = () => normaliseLightning(lightningOverride !== null ? lightningOverride : configuredLightning);
+        const cycleLightning = () => {
+          const current = readLightning();
+          const next = LIGHTNING_VALID[(LIGHTNING_VALID.indexOf(current) + 1) % LIGHTNING_VALID.length];
+          lightningOverride = next;
+          try { window.localStorage.setItem(LIGHTNING_STORAGE_KEY, next); } catch { /* storage is optional */ }
+          return next;
+        };
         const boot = () => {
           let cleanup = () => {};
           const start = () => {
-            const api = mount(readStyle, cycleStyle, effortBridge);
+            const api = mount(readStyle, cycleStyle, readLightning, cycleLightning, effortBridge);
             let unsubscribe = () => {};
             try {
               if (ref && typeof ref.subscribe === 'function') {
@@ -3865,6 +4440,17 @@ window.__ModuleLoader__.load({
                   try {
                     window.localStorage.removeItem(STYLE_STORAGE_KEY);
                     window.localStorage.setItem(CONFIG_STORAGE_KEY, configured);
+                  } catch { /* storage is optional */ }
+                  api.setStyle();
+                });
+              }
+              if (lightningRef && typeof lightningRef.subscribe === 'function') {
+                lightningRef.subscribe(() => {
+                  configuredLightning = readConfiguredLightning();
+                  lightningOverride = null;
+                  try {
+                    window.localStorage.removeItem(LIGHTNING_STORAGE_KEY);
+                    window.localStorage.setItem(LIGHTNING_CONFIG_KEY, configuredLightning);
                   } catch { /* storage is optional */ }
                   api.setStyle();
                 });
@@ -3911,7 +4497,7 @@ window.__ModuleLoader__.load({
         }
         const reactApi = loadEffortReact();
         if (reactApi && ctx && typeof ctx.inject === 'function') {
-          const components = createEffortEntryComponent(reactApi, directoryHub, effortWrite, { readStyle, cycleStyle });
+          const components = createEffortEntryComponent(reactApi, directoryHub, effortWrite, { readStyle, cycleStyle, readLightning, cycleLightning });
           try {
             ctx.inject(['slots'], (scope) => {
               const slots = scope && scope.slots;
